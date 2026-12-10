@@ -69,7 +69,7 @@ Every substantive knowledge entry should identify document ID, author, reviewer,
 - [Threat model](docs/THREAT-MODEL.md)
 - [Competitive handbook](docs/COMPETITIVE-HANDBOOK.md)
 - [Brand direction](docs/BRAND-DIRECTION.md)
-- [Content taxonomy](docs/CONTENT-TAXONOMY.md)\n- [Product roadmap](docs/PRODUCT-ROADMAP.md)\n- [Performance and accessibility standard](docs/PERFORMANCE-AND-ACCESSIBILITY.md)\n- [Academy curriculum](docs/ACADEMY-CURRICULUM.md)\n- [Map library register](docs/MAP-LIBRARY-REGISTER.md)\n- [Public player settings dataset](docs/PLAYER-SETTINGS-DATASET.md)\n- [Content operations](docs/CONTENT-OPERATIONS.md)
+- [Content taxonomy](docs/CONTENT-TAXONOMY.md)\n- [Product roadmap](docs/PRODUCT-ROADMAP.md)\n- [Performance and accessibility standard](docs/PERFORMANCE-AND-ACCESSIBILITY.md)\n- [Academy curriculum](docs/ACADEMY-CURRICULUM.md)\n- [Map library register](docs/MAP-LIBRARY-REGISTER.md)\n- [Map dossiers — Foundation notes](docs/MAP-DOSSIERS-FOUNDATION.md)\n- [Public player settings dataset](docs/PLAYER-SETTINGS-DATASET.md)\n- [Content operations](docs/CONTENT-OPERATIONS.md)
 
 ## Independence and intellectual property
 
