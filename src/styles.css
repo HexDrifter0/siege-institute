@@ -357,3 +357,5 @@ button,a{touch-action:manipulation}
 .practice-history article p{margin:8px 0 0;color:#9eaaa3;font-size:11px;line-height:1.6}
 @media(max-width:700px){.progress-panel{grid-template-columns:1fr auto}.progress-track{grid-column:1/-1;grid-row:2}.session-config{grid-template-columns:1fr}.practice-history article>div{align-items:flex-start;flex-direction:column}}
 @media print{.sidebar,.top,.footer,.filters,.session-options,.session-config,.session-notes,.session-actions,.practice-history{display:none!important}.page{margin:0;padding:0}.session-plan>div{break-inside:avoid;border:1px solid #bbb}.session-plan b,.session-plan span{color:#111}.block{break-inside:avoid}}
+
+.block-minutes{display:inline-block;margin-right:8px;color:var(--signal);font:10px ui-monospace,monospace}
