@@ -1,55 +1,39 @@
-# Content Operations and Editorial Workflow
+# Content Operations
 
-## Purpose
+## Canonical source
 
-Keep the Academy, Map Library, Research Register, Player Settings and Archive accurate as Rainbow Six Siege changes.
+The Siege Institute Notion workspace is the canonical editorial source for map dossiers, professional-player profiles and the project's structured knowledge. The public website is the presentation layer: it organises, searches and displays the information recorded in Notion.
 
-## Record lifecycle
+When updating the site:
+1. Read the relevant Notion page and its child pages.
+2. Preserve the source's terminology, tactical intent and relevant context.
+3. Transfer the content into the matching website record.
+4. Keep source links and the source's own date or season context.
+5. Update the website dataset and its documentation together.
 
-Draft → Editorial review → Game-version review → Published → Periodic review → Updated / Superseded / Archived.
+## Content areas
 
-## Required metadata
+- **Academy:** progressive lessons, objectives, core concepts, practical exercises and checkpoints.
+- **Map Library:** classification, tactical objective, attack and defence roles, operator references, round plan, common mistakes and adaptations.
+- **Player Reference:** historical ranking context, player profile, PC settings, ADS values, FOV, resolution, aspect ratio and published peripherals.
+- **Research:** mechanics, information, map control, utility, team systems, tempo, VOD review, operator roles and platform comparisons.
+- **Archive:** reusable record formats for maps, operators, strategies, analysis, scouting, player development and research.
 
-- Stable ID and title.
-- Content owner and reviewer.
-- Authoring and last-reviewed dates.
-- Game season/build and platform, when applicable.
-- Evidence state: Verified, Observed, Experimental or Not applicable.
-- Publication state: Draft, In Review, Published, Superseded or Archived.
-- Source links and access date.
-- Limitations and confidence.
-- Related records and change history.
+## Editorial principles
 
-## Review triggers
+- Treat Notion as the authoritative source when a corresponding record exists.
+- Do not replace Notion values with an alternate source merely because the values differ.
+- Do not invent missing settings, peripherals, statistics or affiliations.
+- If a field has no published value in the source, display a neutral dash or “Not published” for that field only.
+- Keep source attribution available through the record or its source link.
+- Do not add repetitive warnings to every page when the source context already communicates the scope.
+- Keep essential distinctions: historical ranking versus current form, PC versus console, tactical recommendation versus official statistic, and research hypothesis versus established mechanic.
+- Correct material errors in the canonical Notion record first, then propagate the change to the website.
 
-Review a record when:
-- Ubisoft publishes a patch affecting the mechanic, operator, map, weapon or playlist.
-- The map layout or site changes.
-- A player changes team, equipment or public settings.
-- A source updates or contradicts the current record.
-- A reader reports an error with supporting evidence.
-- A record has passed its scheduled review date.
+## Update triggers
 
-## Review cadence
+Refresh the website when the corresponding Notion record changes, when a new map or player page is added, or when a relevant official game update changes the context of an existing record.
 
-- Seasonal mechanics and map records: on each relevant patch, then monthly while active.
-- Player settings: every 90 days where possible; mark stale after 180 days without a reliable check.
-- Stable fundamentals: annual editorial review.
-- Governance, privacy and security: at least annually and after material product changes.
+## Data presentation
 
-## Corrections
-
-Never silently erase a material change. Preserve the previous value, record the correction date, explain the reason and link to the replacement. If an outdated claim may mislead a user, show a visible warning.
-
-## Content quality gate
-
-- [ ] The user problem is clear.
-- [ ] Claims are separated from opinion and hypothesis.
-- [ ] Source and date are present.
-- [ ] Game version and platform are present where relevant.
-- [ ] Missing data is labelled, not guessed.
-- [ ] No private team/player information is exposed.
-- [ ] Media rights and attribution are checked.
-- [ ] A second reviewer has checked high-impact claims.
-- [ ] Related lessons and records are linked.
-- [ ] Next review trigger is assigned.
+Use concise labels, readable values and direct links. Prioritise the information users came to find. Keep editorial process details in project documentation rather than turning them into repeated notices in the user interface.
