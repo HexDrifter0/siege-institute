@@ -24,7 +24,7 @@ export default function App(){
  const [session,setSession]=useState(['Mechanics','Decision-making','Team execution','Review']);
  const t=labels[lang];
  useEffect(()=>{document.title=lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.';},[lang]);
- const go=(p:Section)=>{setPage(p);setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:'smooth'});};
+ const go=(p:Section)=>{setPage(p);setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
  const filteredResearch=useMemo(()=>research.filter(r=>(filter==='All'||r[3]===filter)&&r.join(' ').toLowerCase().includes(q.toLowerCase())),[filter,q]);
  const filteredArchive=useMemo(()=>archive.filter(r=>(filter==='All'||r[2]===filter)&&r.join(' ').toLowerCase().includes(q.toLowerCase())),[filter,q]);
  const filteredMaps=useMemo(()=>maps.filter(m=>(filter==='All'||m.group===filter)&&[m.name,m.group,m.status,m.detail].join(' ').toLowerCase().includes(q.toLowerCase())),[filter,q]);
