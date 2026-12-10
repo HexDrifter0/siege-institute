@@ -43,11 +43,682 @@ const mapPlans:Record<string,{attackPicks:string[];defencePicks:string[];plan:st
   Lair:{attackPicks:['Ace','Thermite','Flores','Nomad','Buck'],defencePicks:['Azami','Kaid','Mute','Smoke','Wamai'],plan:'Use drones to clear connected rooms and coordinate sector control. Preserve utility for the final execution.',commonError:'Do not push corridors blind or allow the team to lose control of key routes.'},
   'Nighthaven Labs':{attackPicks:['Buck','Ace','Hibana','Iana','Nomad'],defencePicks:['Azami','Valkyrie','Kaid','Wamai','Mute'],plan:'Divide the map into sectors: clear, control rotations and execute with utility remaining.',commonError:'Do not overextend the roam or ignore rotation routes.'}
 };
-export const maps:MapRecord[]=[
-  {name:'Bank',group:'Y11S4 map update',status:'Updated Dec 2026',detail:'A targeted map update introduced a new attacker entry point behind the building, exterior cover and changes affecting second-floor defensive holds. Existing tactical notes must be revalidated against the updated layout.',attack:'Use role-based planning: identify the required hard-breach condition, vertical pressure, information, flank control and execution. Do not spend all breach resources before confirming the defensive setup.',defence:'Re-evaluate second-floor holds, rotations, reinforcements, denial and fallback positions against the updated geometry. Do not reuse pre-update setups without checking them in-game.',source:'https://news.ubisoft.com/en-gb/article/28fhVJ6bhKcr6znRfV8eRn/play-rainbow-six-siege-operation-vital-signal-doc-remaster-ranked-playlist-update-new-mbz19-and-more',...mapPlans.Bank},
-  ...['Border','Chalet','Clubhouse','Villa','Fortress','Kafe Dostoyevsky','Lair','Nighthaven Labs'].map(name=>({name,group:'Professional pool · Notion snapshot 16 Nov 2026',status:'Verify current pool',detail:'Tactical working notes adapted from the project Notion map dossiers reviewed on 16 November 2026. These are not confirmation of the current tournament pool or current best picks.',attack:'Build a site-specific plan after confirming the current layout, objective, bans and opponent setup. Assign access, information, utility, flank and execution responsibilities.',defence:'Build the site around required reinforcements, rotations, information, denial, space control and time management. Validate every placement in the current build.',source:'https://www.ubisoft.com/en-gb/game/rainbow-six/siege/game-info/maps',...mapPlans[name]})),
-  ...['Oregon','Coastline','Consulate','Kanal','Outback','Calypso Casino'].map(name=>({name,group:'Ranked additional · Y11S3 snapshot',status:'Verify current playlist',detail:'Included in the project workspace Ranked map reference for Operation Split Fire (Y11S3). Playlist membership may have changed since that snapshot.',attack:'Confirm the selected site and current map geometry. Build a plan around the site problem rather than a fixed operator list.',defence:'Confirm site, team roles, reinforcement requirements, rotation routes and the opponent’s likely access conditions.',source:'https://www.ubisoft.com/en-gb/game/rainbow-six/siege/game-info/maps'})),
-  ...['Emerald Plains','Favela','Hereford Base','House','Presidential Plane','Skyscraper','Stadium Alpha','Stadium Bravo','Theme Park','Tower','Yacht','Close Quarter'].map(name=>({name,group:'Extended map catalogue',status:'Catalogue entry',detail:'Retained in the project workspace map catalogue. Availability depends on playlist and current game rotation; verify in-game before using this record.',attack:'Use this record as a starting point only. Add a current site dossier, map callouts and tested routes before publishing tactical recommendations.',defence:'Use this record as a starting point only. Add current site setups, reinforcement logic, rotations and utility plans after validation.',source:'https://www.ubisoft.com/en-gb/game/rainbow-six/siege/game-info/maps'}))
+export const maps:MapRecord[] = [
+  {
+    "name": "Bank",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked · Y11S4",
+    "detail": "Prioriza apertura y control vertical. La actualización Y11S4 añadió una entrada de atacante detrás del edificio, cobertura exterior y cambios en las posiciones defensivas de segunda planta.",
+    "attack": "Abre una pared principal con Ace o Thermite; reserva Hibana para trampillas y Buck para presión vertical. Dokkaebi ayuda a localizar defensores antes de entrar.",
+    "defence": "Azami crea coberturas en zonas expuestas; Mute dificulta el dron inicial; Kaid protege paredes y trampillas y Smoke guarda sus botes para la ejecución.",
+    "attackPicks": [
+      "Ace",
+      "Thermite",
+      "Hibana",
+      "Buck",
+      "Dokkaebi"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Mute",
+      "Smoke",
+      "Kaid",
+      "Valkyrie"
+    ],
+    "plan": "Prioriza apertura y control vertical. No gastes todos los recursos de brecha antes de confirmar dónde está la defensa. En Y11S4, adapta los holds de segunda planta a la geometría actualizada.",
+    "commonError": "No atacar sin abrir la pared clave ni entrar sin información.",
+    "source": "https://app.notion.com/p/41a5e543432881fda9dee6323c5c7b1c"
+  },
+  {
+    "name": "Border",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked",
+    "detail": "Coordina apertura y flashes; conserva un jugador para vigilar el flanco durante la ejecución.",
+    "attack": "Usa Thermite/Ace para abrir la pared de ejecución; Ying fuerza a los anclajes a abandonar cobertura y Nomad protege la retaguardia. Buck castiga defensas bajo o sobre el objetivo.",
+    "defence": "Wamai/Jäger protegen posiciones de utilidad; Smoke retrasa la entrada final y Azami corta líneas de visión. Mute reduce el reconocimiento.",
+    "attackPicks": [
+      "Thermite",
+      "Ace",
+      "Ying",
+      "Nomad",
+      "Buck"
+    ],
+    "defencePicks": [
+      "Wamai",
+      "Jäger",
+      "Smoke",
+      "Azami",
+      "Mute"
+    ],
+    "plan": "Coordina apertura y flashes; conserva un jugador para vigilar el flanco durante la ejecución.",
+    "commonError": "No lanzar flashes sin limpiar ADS/MAG-NET ni descuidar los flancos.",
+    "source": "https://app.notion.com/p/41a5e54343288153b48be12a62d809e8"
+  },
+  {
+    "name": "Chalet",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked",
+    "detail": "Ataca con apertura coordinada y presión vertical; evita concentrar a todo el equipo en una sola puerta.",
+    "attack": "Maverick puede abrir líneas en superficies reforzadas si la defensa niega brecha; Ace/Thermite aportan apertura rápida. Buck presiona desde otro piso y Thatcher apoya contra electrónica.",
+    "defence": "Kaid/Bandit protegen las paredes importantes; alterna con Azami para sostener ángulos y Valkyrie para informar de aproximaciones. Smoke frena el plant.",
+    "attackPicks": [
+      "Maverick",
+      "Ace",
+      "Thermite",
+      "Buck",
+      "Thatcher"
+    ],
+    "defencePicks": [
+      "Kaid",
+      "Bandit",
+      "Azami",
+      "Valkyrie",
+      "Smoke"
+    ],
+    "plan": "Ataca con apertura coordinada y presión vertical; evita concentrar a todo el equipo en una sola puerta.",
+    "commonError": "No intentes abrir una pared electrificada sin plan de counter.",
+    "source": "https://app.notion.com/p/41a5e54343288110a9a8ec6c275162e6"
+  },
+  {
+    "name": "Clubhouse",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked",
+    "detail": "En CCTV/Cash, prepara la disputa por Garage y la pared exterior; en Church/Arsenal, valora la protección de trampillas y la presión vertical.",
+    "attack": "Maverick sirve para trabajar superficies reforzadas cuando la electricidad complica la apertura; Ace/Thermite abren grandes brechas. Buck genera presión vertical y Thatcher ayuda a limpiar dispositivos.",
+    "defence": "Bandit/Kaid protegen paredes y trampillas críticas; Azami construye coberturas y Smoke retrasa el execute. Mute dificulta el dron y el scouting.",
+    "attackPicks": [
+      "Maverick",
+      "Ace",
+      "Thermite",
+      "Buck",
+      "Thatcher"
+    ],
+    "defencePicks": [
+      "Bandit",
+      "Kaid",
+      "Azami",
+      "Smoke",
+      "Mute"
+    ],
+    "plan": "En CCTV/Cash, prepara la disputa por Garage y la pared exterior; en Church/Arsenal, valora la protección de trampillas y la presión vertical.",
+    "commonError": "No dejar Garage o las trampillas sin disputar cuando sean esenciales para el objetivo.",
+    "source": "https://app.notion.com/p/41a5e5434328817c8c83ff0ef981f534"
+  },
+  {
+    "name": "Villa",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked",
+    "detail": "Aprovecha la verticalidad y adapta el plan a los emplazamientos disponibles tras la actualización del mapa.",
+    "attack": "Buck es valioso para limpiar desde arriba/abajo; Ace/Hibana cubren paredes y trampillas. Nomad protege el flank y Iana aporta reconocimiento seguro.",
+    "defence": "Azami bloquea líneas y crea posiciones; Valkyrie aporta cámaras; Kaid protege superficies y Smoke/Wamai ayudan a aguantar la ejecución.",
+    "attackPicks": [
+      "Buck",
+      "Ace",
+      "Hibana",
+      "Nomad",
+      "Iana"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Valkyrie",
+      "Smoke",
+      "Kaid",
+      "Wamai"
+    ],
+    "plan": "Aprovecha la verticalidad y adapta el plan a los emplazamientos disponibles tras la actualización del mapa.",
+    "commonError": "No asumir que las antiguas rutas o salas siguen idénticas tras el rework.",
+    "source": "https://app.notion.com/p/41a5e543432881b588adc69839844578"
+  },
+  {
+    "name": "Fortress",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked",
+    "detail": "Prioriza drones y control de espacios antes de comprometerte a una entrada.",
+    "attack": "Combina hard breach con apertura de trampillas; Buck limpia posiciones verticales y Nomad cubre rotaciones exteriores.",
+    "defence": "Kaid protege superficies reforzadas; Mute reduce información; Azami y Smoke ayudan a mantener zonas y retrasar entradas.",
+    "attackPicks": [
+      "Ace",
+      "Thermite",
+      "Hibana",
+      "Buck",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Kaid",
+      "Azami",
+      "Mute",
+      "Smoke",
+      "Valkyrie"
+    ],
+    "plan": "Prioriza drones y control de espacios antes de comprometerte a una entrada.",
+    "commonError": "No ejecutar por una única ruta: el diseño favorece rutas y conexiones alternativas.",
+    "source": "https://app.notion.com/p/41a5e543432881508df7e57a59649488"
+  },
+  {
+    "name": "Kafe Dostoyevsky",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked",
+    "detail": "Gana control de la planta superior o inferior antes de entrar al objetivo; usa la verticalidad para desalojar anclajes.",
+    "attack": "Buck presiona desde plantas adyacentes; Hibana abre trampillas y Ace abre paredes. Nomad cubre flancos y Thatcher apoya la apertura.",
+    "defence": "Kaid protege trampillas y paredes; Mute niega drones; Valkyrie informa y Smoke controla escaleras/entradas. Azami refuerza posiciones.",
+    "attackPicks": [
+      "Buck",
+      "Hibana",
+      "Ace",
+      "Thatcher",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Kaid",
+      "Mute",
+      "Smoke",
+      "Valkyrie",
+      "Azami"
+    ],
+    "plan": "Gana control de la planta superior o inferior antes de entrar al objetivo; usa la verticalidad para desalojar anclajes.",
+    "commonError": "No entrar al objetivo sin controlar las posiciones verticales que dominan la sala.",
+    "source": "https://app.notion.com/p/41a5e543432881eabb44cb86bb7fcc2b"
+  },
+  {
+    "name": "Lair",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked",
+    "detail": "Usa drones para despejar salas conectadas y evita dispersar al equipo por los múltiples accesos.",
+    "attack": "Ace/Thermite crean la brecha; Flores elimina dispositivos desde una posición segura; Buck presiona verticalmente y Nomad protege el flanco.",
+    "defence": "Azami crea coberturas; Kaid protege superficies; Mute frena drones y Smoke/Wamai retrasan la ejecución.",
+    "attackPicks": [
+      "Ace",
+      "Thermite",
+      "Flores",
+      "Nomad",
+      "Buck"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Kaid",
+      "Mute",
+      "Smoke",
+      "Wamai"
+    ],
+    "plan": "Usa drones para despejar salas conectadas y evita dispersar al equipo por los múltiples accesos.",
+    "commonError": "No avanzar a ciegas por corredores ni dejar que el equipo pierda el control de rutas.",
+    "source": "https://app.notion.com/p/41a5e543432881eab377d986cf8e8590"
+  },
+  {
+    "name": "Nighthaven Labs",
+    "group": "Professional · Ranked",
+    "status": "Professional · Ranked",
+    "detail": "Divide el mapa en sectores: despeja, controla rotaciones y ejecuta con utilidad restante.",
+    "attack": "Buck aporta presión vertical; Ace/Hibana abren superficies; Iana explora y Nomad evita flanqueos.",
+    "defence": "Azami controla ángulos, Valkyrie aporta información, Kaid protege paredes y Wamai/Mute ayudan a conservar posiciones.",
+    "attackPicks": [
+      "Buck",
+      "Ace",
+      "Hibana",
+      "Iana",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Valkyrie",
+      "Kaid",
+      "Wamai",
+      "Mute"
+    ],
+    "plan": "Divide el mapa en sectores: despeja, controla rotaciones y ejecuta con utilidad restante.",
+    "commonError": "No sobreextenderse en el roaming ofensivo ni ignorar rutas de rotación.",
+    "source": "https://app.notion.com/p/41a5e543432881679002ef774dc64dd5"
+  },
+  {
+    "name": "Oregon",
+    "group": "Ranked additional · según rotación",
+    "status": "Ranked additional",
+    "detail": "Planifica la apertura antes de entrar y controla las plantas adyacentes al objetivo.",
+    "attack": "Thermite/Ace abren superficies; Hibana es útil para trampillas; Buck despeja verticalmente y Nomad vigila flancos.",
+    "defence": "Kaid protege trampillas y paredes; Smoke retrasa el plant; Mute frena drones y Azami/Jäger sostienen posiciones.",
+    "attackPicks": [
+      "Thermite",
+      "Ace",
+      "Hibana",
+      "Buck",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Smoke",
+      "Kaid",
+      "Mute",
+      "Azami",
+      "Jäger"
+    ],
+    "plan": "Planifica la apertura antes de entrar y controla las plantas adyacentes al objetivo.",
+    "commonError": "No gastar la utilidad de apertura antes de eliminar la denegación defensiva.",
+    "source": "https://app.notion.com/p/41a5e5434328818eb8c8e0a4ac2ab968"
+  },
+  {
+    "name": "Coastline",
+    "group": "Ranked additional · según rotación",
+    "status": "Ranked additional",
+    "detail": "El mapa permite rondas dinámicas: combina información y control de flancos con una ejecución rápida.",
+    "attack": "Iana y Dokkaebi aportan información; Ace abre superficies y Ying fuerza posiciones. Nomad protege los flancos.",
+    "defence": "Valkyrie ofrece cámaras, Azami corta ángulos, Lesion informa de pasos y Smoke retrasa entradas.",
+    "attackPicks": [
+      "Iana",
+      "Ace",
+      "Ying",
+      "Dokkaebi",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Valkyrie",
+      "Azami",
+      "Jäger",
+      "Lesion",
+      "Smoke"
+    ],
+    "plan": "El mapa permite rondas dinámicas: combina información y control de flancos con una ejecución rápida.",
+    "commonError": "No asumir que una entrada rápida sustituye el control de información.",
+    "source": "https://app.notion.com/p/41a5e5434328811bb813fbecbbf973c2"
+  },
+  {
+    "name": "Consulate",
+    "group": "Ranked additional · según rotación",
+    "status": "Ranked additional",
+    "detail": "Coordina la brecha con la limpieza de utilidades y mantén un jugador vigilando la retaguardia.",
+    "attack": "Thermite/Ace abren paredes importantes; Thatcher apoya contra electrónica y Buck crea presión vertical. Nomad cubre rotaciones.",
+    "defence": "Kaid/Bandit protegen paredes; Mute niega drones; Smoke y Azami sostienen el objetivo.",
+    "attackPicks": [
+      "Thermite",
+      "Ace",
+      "Buck",
+      "Thatcher",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Kaid",
+      "Bandit",
+      "Smoke",
+      "Azami",
+      "Mute"
+    ],
+    "plan": "Coordina la brecha con la limpieza de utilidades y mantén un jugador vigilando la retaguardia.",
+    "commonError": "No intentar abrir paredes electrificadas sin eliminar o evitar la denegación.",
+    "source": "https://app.notion.com/p/41a5e5434328814aaa27db8006b97c21"
+  },
+  {
+    "name": "Kanal",
+    "group": "Ranked additional · según rotación",
+    "status": "Ranked additional",
+    "detail": "Ten presente la separación entre edificios y los cambios de ruta; asegura el spawn y el trayecto antes de comprometerte.",
+    "attack": "Ace/Hibana abren superficies; Twitch puede eliminar dispositivos y Nomad controla los flancos. Buck aporta presión vertical.",
+    "defence": "Valkyrie informa sobre aproximaciones; Kaid protege paredes, Azami crea cobertura y Mute/Wamai ayudan a mantener posiciones.",
+    "attackPicks": [
+      "Ace",
+      "Hibana",
+      "Twitch",
+      "Nomad",
+      "Buck"
+    ],
+    "defencePicks": [
+      "Valkyrie",
+      "Kaid",
+      "Azami",
+      "Mute",
+      "Wamai"
+    ],
+    "plan": "Ten presente la separación entre edificios y los cambios de ruta; asegura el spawn y el trayecto antes de comprometerte.",
+    "commonError": "No rotar entre edificios sin cubrir el desplazamiento.",
+    "source": "https://app.notion.com/p/41a5e543432881ba8ae0c4e77d6cece0"
+  },
+  {
+    "name": "Outback",
+    "group": "Ranked additional · según rotación",
+    "status": "Ranked additional",
+    "detail": "Controla las salas conectadas al objetivo y evita que el equipo se fragmente.",
+    "attack": "Buck despeja verticalmente; Ace abre paredes; Iana explora y Nomad protege los flancos. Ying sirve para una entrada coordinada.",
+    "defence": "Azami crea posiciones seguras; Lesion aporta información; Smoke retrasa el plant y Jäger protege de proyectiles.",
+    "attackPicks": [
+      "Buck",
+      "Ace",
+      "Iana",
+      "Nomad",
+      "Ying"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Lesion",
+      "Smoke",
+      "Jäger",
+      "Kaid"
+    ],
+    "plan": "Controla las salas conectadas al objetivo y evita que el equipo se fragmente.",
+    "commonError": "No entrar sin drones ni ignorar las rotaciones interiores.",
+    "source": "https://app.notion.com/p/41a5e543432881c8a8e2dadf5e3fb097"
+  },
+  {
+    "name": "Calypso Casino",
+    "group": "Ranked additional · según rotación",
+    "status": "Ranked additional",
+    "detail": "Explora las rutas verticales y la red de drones; la actualización del mapa incluye nuevas conexiones y opciones de acceso.",
+    "attack": "Buck aprovecha la verticalidad; Ace aporta apertura, Flores elimina dispositivos y Dokkaebi facilita la localización. Nomad cubre rutas de flanco.",
+    "defence": "Azami modifica líneas de visión; Valkyrie informa; Mute protege contra drones; Kaid/Smoke ayudan a mantener el objetivo.",
+    "attackPicks": [
+      "Buck",
+      "Ace",
+      "Flores",
+      "Dokkaebi",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Valkyrie",
+      "Mute",
+      "Smoke",
+      "Kaid"
+    ],
+    "plan": "Explora las rutas verticales y la red de drones; la actualización del mapa incluye nuevas conexiones y opciones de acceso.",
+    "commonError": "No tratarlo como un mapa plano: comprueba siempre las rutas verticales.",
+    "source": "https://app.notion.com/p/41a5e5434328819bac32c27945b648aa"
+  },
+  {
+    "name": "Emerald Plains",
+    "group": "Otros mapas · disponibilidad según playlist",
+    "status": "Otros mapas",
+    "detail": "Divide el ataque por pisos y mantén drones vivos para evitar perder el control del recorrido.",
+    "attack": "Ace/Hibana abren superficies; Buck despeja verticalmente; Iana y Nomad aportan reconocimiento y control de flancos.",
+    "defence": "Azami construye coberturas; Valkyrie informa; Mute bloquea drones y Kaid protege superficies.",
+    "attackPicks": [
+      "Ace",
+      "Buck",
+      "Iana",
+      "Nomad",
+      "Hibana"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Valkyrie",
+      "Smoke",
+      "Mute",
+      "Kaid"
+    ],
+    "plan": "Divide el ataque por pisos y mantén drones vivos para evitar perder el control del recorrido.",
+    "commonError": "No avanzar por escaleras o pasillos sin limpiar las salas adyacentes.",
+    "source": "https://app.notion.com/p/41a5e54343288192a047c9968d3b81a4"
+  },
+  {
+    "name": "Favela",
+    "group": "Otros mapas · principalmente casual/playlist",
+    "status": "Otros mapas",
+    "detail": "Aprovecha la destrucción y la información para limpiar rutas antes de entrar.",
+    "attack": "Ash/Zofia presionan entradas; Buck abre superficies destructibles; Iana explora y Nomad cubre flancos.",
+    "defence": "Kapkan/Frost castigan entradas previsibles; Lesion informa; Valkyrie aporta cámaras y Smoke niega espacio.",
+    "attackPicks": [
+      "Ash",
+      "Buck",
+      "Iana",
+      "Zofia",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Kapkan",
+      "Lesion",
+      "Smoke",
+      "Valkyrie",
+      "Frost"
+    ],
+    "plan": "Aprovecha la destrucción y la información para limpiar rutas antes de entrar.",
+    "commonError": "No correr por puertas sin revisar trampas.",
+    "source": "https://app.notion.com/p/41a5e54343288181b3bac49d2c89e238"
+  },
+  {
+    "name": "Hereford Base",
+    "group": "Otros mapas · disponibilidad según playlist",
+    "status": "Otros mapas",
+    "detail": "Usa la verticalidad y despeja por sectores, sin perder el control de las escaleras.",
+    "attack": "Thermite/Hibana abren superficies; Buck limpia verticalmente; Ying fuerza posiciones y Nomad protege la retaguardia.",
+    "defence": "Smoke retrasa el execute; Kaid protege superficies; Kapkan castiga accesos y Mute niega drones.",
+    "attackPicks": [
+      "Thermite",
+      "Buck",
+      "Ying",
+      "Nomad",
+      "Hibana"
+    ],
+    "defencePicks": [
+      "Smoke",
+      "Kaid",
+      "Kapkan",
+      "Azami",
+      "Mute"
+    ],
+    "plan": "Usa la verticalidad y despeja por sectores, sin perder el control de las escaleras.",
+    "commonError": "No agruparse en una misma escalera o entrada.",
+    "source": "https://app.notion.com/p/41a5e5434328812e82e0d61f69a7c73a"
+  },
+  {
+    "name": "House",
+    "group": "Otros mapas · casual",
+    "status": "Otros mapas",
+    "detail": "En partidas casuales, prioriza limpiar habitaciones y vigilar ventanas y accesos.",
+    "attack": "Ash y Amaru favorecen entradas rápidas; Buck abre superficies y Ying/Iana ayudan a forzar o reconocer posiciones.",
+    "defence": "Kapkan/Frost preparan trampas; Ela y Lesion dificultan el avance; Valkyrie da información.",
+    "attackPicks": [
+      "Ash",
+      "Buck",
+      "Amaru",
+      "Ying",
+      "Iana"
+    ],
+    "defencePicks": [
+      "Kapkan",
+      "Frost",
+      "Ela",
+      "Valkyrie",
+      "Lesion"
+    ],
+    "plan": "En partidas casuales, prioriza limpiar habitaciones y vigilar ventanas y accesos.",
+    "commonError": "No confundir la velocidad de la ronda con entrar sin comprobar trampas.",
+    "source": "https://app.notion.com/p/41a5e543432881688889d5b39a92ab5e"
+  },
+  {
+    "name": "Presidential Plane",
+    "group": "Otros mapas · casual",
+    "status": "Otros mapas",
+    "detail": "La geometría estrecha favorece escudos, flashes y control de pasillos; avanza con apoyo y cobertura.",
+    "attack": "Montagne puede liderar avances en espacios estrechos; Ying y Blitz generan presión cercana; Fuze castiga posiciones detrás de cobertura.",
+    "defence": "Kapkan/Frost cubren puertas; Lesion detecta pasos y Smoke controla pasillos. Mute reduce información y ciertos dispositivos.",
+    "attackPicks": [
+      "Montagne",
+      "Blitz",
+      "Ying",
+      "Fuze",
+      "Thatcher"
+    ],
+    "defencePicks": [
+      "Kapkan",
+      "Frost",
+      "Smoke",
+      "Lesion",
+      "Mute"
+    ],
+    "plan": "La geometría estrecha favorece escudos, flashes y control de pasillos; avanza con apoyo y cobertura.",
+    "commonError": "No separar al escudero del equipo ni ignorar trampas en puertas.",
+    "source": "https://app.notion.com/p/41a5e543432881d39193ece60b99af8f"
+  },
+  {
+    "name": "Skyscraper",
+    "group": "Otros mapas · disponibilidad según playlist",
+    "status": "Otros mapas",
+    "detail": "Controla el exterior y los flancos antes de entrar; utiliza la presión vertical para desalojar posiciones.",
+    "attack": "Nomad protege flancos exteriores; Buck aporta verticalidad; Ace abre superficies y Dokkaebi/Iana ayudan a localizar defensores.",
+    "defence": "Azami controla ventanas y ángulos; Valkyrie informa; Smoke retrasa el plant y Wamai protege utilidad.",
+    "attackPicks": [
+      "Nomad",
+      "Buck",
+      "Ace",
+      "Dokkaebi",
+      "Iana"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Valkyrie",
+      "Smoke",
+      "Wamai",
+      "Lesion"
+    ],
+    "plan": "Controla el exterior y los flancos antes de entrar; utiliza la presión vertical para desalojar posiciones.",
+    "commonError": "No exponerse a runouts ni dejar ventanas y balcones sin vigilancia.",
+    "source": "https://app.notion.com/p/41a5e54343288170aaabcf88c2d9f180"
+  },
+  {
+    "name": "Stadium Alpha",
+    "group": "Mapa de playlist/evento",
+    "status": "Playlist / evento",
+    "detail": "Adapta la composición al modo y al emplazamiento activo; no des por hecho que se juega con reglas de Ranked.",
+    "attack": "Ace abre superficies; Buck aporta verticalidad; Ash presiona entradas e Iana explora. Nomad protege la retaguardia.",
+    "defence": "Azami crea coberturas; Jäger/Wamai protegen de proyectiles; Valkyrie informa y Smoke retrasa el avance.",
+    "attackPicks": [
+      "Ace",
+      "Buck",
+      "Ash",
+      "Iana",
+      "Nomad"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Jäger",
+      "Smoke",
+      "Valkyrie",
+      "Wamai"
+    ],
+    "plan": "Adapta la composición al modo y al emplazamiento activo; no des por hecho que se juega con reglas de Ranked.",
+    "commonError": "No extrapolar automáticamente estrategias de mapas competitivos a variantes de evento.",
+    "source": "https://app.notion.com/p/41a5e54343288198ae76f821ca38b137"
+  },
+  {
+    "name": "Stadium Bravo",
+    "group": "Mapa de playlist/evento",
+    "status": "Playlist / evento",
+    "detail": "Confirma el modo y el diseño activo antes de elegir operadores; juega con control de flancos y utilidad coordinada.",
+    "attack": "Ace/Hibana abren superficies; Buck aporta presión vertical; Ying crea oportunidad de entrada y Nomad protege flancos.",
+    "defence": "Kaid protege superficies; Azami corta líneas; Wamai y Smoke retrasan la ejecución; Valkyrie aporta información.",
+    "attackPicks": [
+      "Ace",
+      "Buck",
+      "Ying",
+      "Nomad",
+      "Hibana"
+    ],
+    "defencePicks": [
+      "Kaid",
+      "Azami",
+      "Wamai",
+      "Smoke",
+      "Valkyrie"
+    ],
+    "plan": "Confirma el modo y el diseño activo antes de elegir operadores; juega con control de flancos y utilidad coordinada.",
+    "commonError": "No asumir que las reglas o el layout de una edición de Stadium son idénticos a otra.",
+    "source": "https://app.notion.com/p/41a5e543432881a29ab0e4d7593023f4"
+  },
+  {
+    "name": "Theme Park",
+    "group": "Otros mapas · disponibilidad según playlist",
+    "status": "Otros mapas",
+    "detail": "Limpia salas conectadas al objetivo y coordina el avance por más de una ruta.",
+    "attack": "Buck despeja desde verticalidad; Ace/Hibana abren superficies; Ying fuerza defensores y Nomad cubre flancos.",
+    "defence": "Azami sostiene líneas, Smoke retrasa entradas, Kaid protege superficies y Valkyrie/Mute aportan información o denegación.",
+    "attackPicks": [
+      "Buck",
+      "Ace",
+      "Ying",
+      "Nomad",
+      "Hibana"
+    ],
+    "defencePicks": [
+      "Azami",
+      "Smoke",
+      "Kaid",
+      "Valkyrie",
+      "Mute"
+    ],
+    "plan": "Limpia salas conectadas al objetivo y coordina el avance por más de una ruta.",
+    "commonError": "No ejecutar desde un único acceso sin despejar las salas laterales.",
+    "source": "https://app.notion.com/p/41a5e543432881c7808feed55d7d032c"
+  },
+  {
+    "name": "Tower",
+    "group": "Otros mapas · principalmente casual/playlist",
+    "status": "Otros mapas",
+    "detail": "La información y la orientación son prioritarias: avanza en grupo y confirma cada planta.",
+    "attack": "Dokkaebi ayuda a localizar defensores; Iana explora; Ash/Buck abren rutas y Nomad protege el flanco.",
+    "defence": "Valkyrie aporta cámaras; Kapkan/Lesion castigan el movimiento; Vigil puede jugar roaming y Smoke controla accesos.",
+    "attackPicks": [
+      "Dokkaebi",
+      "Iana",
+      "Ash",
+      "Nomad",
+      "Buck"
+    ],
+    "defencePicks": [
+      "Valkyrie",
+      "Kapkan",
+      "Lesion",
+      "Smoke",
+      "Vigil"
+    ],
+    "plan": "La información y la orientación son prioritarias: avanza en grupo y confirma cada planta.",
+    "commonError": "No dispersarse ni perder tiempo buscando al último defensor sin información.",
+    "source": "https://app.notion.com/p/41a5e543432881c0a497ca49347e438a"
+  },
+  {
+    "name": "Yacht",
+    "group": "Otros mapas · principalmente casual/playlist",
+    "status": "Otros mapas",
+    "detail": "Aprovecha los pasillos estrechos con utilidad y avance coordinado.",
+    "attack": "Thermite/Hibana abren superficies; Montagne puede proteger avances estrechos y Fuze castiga defensores tras cobertura.",
+    "defence": "Kapkan/Frost cubren puertas; Smoke controla pasillos; Mute dificulta drones y Valkyrie informa.",
+    "attackPicks": [
+      "Thermite",
+      "Hibana",
+      "Montagne",
+      "Fuze",
+      "Thatcher"
+    ],
+    "defencePicks": [
+      "Kapkan",
+      "Smoke",
+      "Mute",
+      "Valkyrie",
+      "Frost"
+    ],
+    "plan": "Aprovecha los pasillos estrechos con utilidad y avance coordinado.",
+    "commonError": "No entrar en fila por un pasillo sin drones ni control de trampas.",
+    "source": "https://app.notion.com/p/41a5e543432881ba88fdeb7edb6128d8"
+  },
+  {
+    "name": "Close Quarter",
+    "group": "Team Deathmatch · modo de combate",
+    "status": "Team Deathmatch",
+    "detail": "Adapta la elección a tu precisión, sensibilidad y estilo de combate; rota y evita repetir la misma línea de visión.",
+    "attack": "No hay selección de ataque/defensa como en Bombas. Prioriza operadores y armas con las que ganes duelos, movilidad y reconocimiento.",
+    "defence": "Tampoco existe defensa de objetivo tradicional. Elige por movilidad, engaño y capacidad de ganar enfrentamientos.",
+    "attackPicks": [
+      "Ash",
+      "Iana",
+      "Zofia",
+      "Sledge",
+      "Oryx"
+    ],
+    "defencePicks": [
+      "Ela",
+      "Vigil",
+      "Alibi",
+      "Oryx",
+      "Caveira"
+    ],
+    "plan": "Adapta la elección a tu precisión, sensibilidad y estilo de combate; rota y evita repetir la misma línea de visión.",
+    "commonError": "No aplicar composiciones de Bombas a un modo de reaparición.",
+    "source": "https://app.notion.com/p/41a5e54343288130ab96de7bb846eb97"
+  }
 ];
 
 export const players=[
