@@ -19,18 +19,18 @@ Build an international environment where structured education, rigorous research
 
 ## Knowledge source
 
-The Siege Institute Notion workspace is the canonical editorial source for the project's map dossiers and player reference directory. The website organises and presents that knowledge in a searchable, interactive format.
+Siege Institute maintains its own structured knowledge base for map dossiers, player references and competitive learning. The website presents that material through searchable, interactive tools and editorial resources.
 
 The current content library includes:
 
 - **19 Academy lessons** across foundations, mechanics, map intelligence, utility, teamplay, strategy, analysis and performance.
 - **27 map dossiers** with map classification, tactical objectives, attack and defence guidance, operator references, round plans and common mistakes.
-- **52 player profiles** from the Notion professional-player directory: the historical Top 50 and featured profiles.
+- **52 player profiles** from the professional-player directory: the historical Top 50 and featured profiles.
 - **12 research records** covering mechanics, information, map control, communication, utility, trading, tempo, VOD review, operator roles, setup repeatability and platform comparison.
 - **20 Archive formats** for maps, operators, strategy, VOD analysis, scouting, player development and research.
 - **Interactive tools** for sensitivity comparison, player-setting comparison and practice-session planning, with browser-local academy completion and a saved training-session history.
 
-Player settings are presented as recorded in their Notion profiles. The historical Top 50 label describes the directory's documented earnings-based reference; it is not a current skill ranking. Fields without a published value remain displayed as “—” rather than being estimated.
+Player settings are presented as recorded in their published player profiles. The historical Top 50 label describes the directory's documented earnings-based reference; it is not a current skill ranking. Fields without a published value remain displayed as “—” rather than being estimated.
 
 ## Live platform
 
@@ -61,7 +61,7 @@ npm run preview
 
 ## Editorial principles
 
-- Notion is the source of truth for the knowledge base.
+- Siege Institute maintains the canonical editorial knowledge base.
 - Preserve the meaning and context of the original records.
 - Attribute external sources and link to the underlying reference.
 - Distinguish documented settings, tactical recommendations and research hypotheses.

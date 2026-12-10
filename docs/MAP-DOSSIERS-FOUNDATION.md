@@ -1,10 +1,10 @@
 # Map Dossiers — Foundation Notes
 
-**Source:** Existing Notion map dossiers, fetched 10 December 2026; page content last reviewed 16 November 2026.  
+**Source:** Siege Institute map dossier collection; editorial snapshot updated 10 December 2026.  
 **Status:** Working recommendations, not verified meta or fixed compositions.  
 **Important:** Bank received a map update in Y11S4 on 1 December 2026. Its older setup assumptions must be revalidated.
 
-Every operator list below is a suggested role reference from the workspace. It is not a mandatory five-stack, win-rate claim or guarantee of current optimality. Check objective, bans, opponent setup, current operator balance and game build.
+Every operator list below is a suggested role reference from the Siege Institute knowledge base. It is not a mandatory five-stack, win-rate claim or guarantee of current optimality. Check objective, bans, opponent setup, current operator balance and game build.
 
 ## Bank
 
