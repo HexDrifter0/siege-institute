@@ -34,17 +34,6 @@ export const lessons=[
 ];
 
 type MapRecord={name:string;group:string;status:string;detail:string;attack:string;defence:string;source:string;attackPicks?:string[];defencePicks?:string[];plan?:string;commonError?:string};
-const mapPlans:Record<string,{attackPicks:string[];defencePicks:string[];plan:string;commonError:string}> = {
-  Bank:{attackPicks:['Ace','Thermite','Hibana','Buck','Dokkaebi'],defencePicks:['Azami','Mute','Smoke','Kaid','Valkyrie'],plan:'Prioritise opening and vertical control. Confirm the defensive setup before spending every breach resource. Revalidate second-floor holds against the December 2026 Bank update.',commonError:'Do not attack without a plan for the key wall or enter without current information.'},
-  Border:{attackPicks:['Thermite','Ace','Ying','Nomad','Buck'],defencePicks:['Wamai','Jäger','Smoke','Azami','Mute'],plan:'Coordinate breach and flashes, and preserve a player to watch the flank during execution.',commonError:'Do not throw flashes before clearing ADS / MAG-NET utility or leave the flank unobserved.'},
-  Chalet:{attackPicks:['Maverick','Ace','Thermite','Buck','Thatcher'],defencePicks:['Kaid','Bandit','Azami','Valkyrie','Smoke'],plan:'Coordinate hard breach with vertical pressure. Avoid stacking the entire team at one doorway; prepare a counter when the key wall is electrified.',commonError:'Do not attempt an electrified wall without a breach-denial plan.'},
-  Clubhouse:{attackPicks:['Maverick','Ace','Thermite','Buck','Thatcher'],defencePicks:['Bandit','Kaid','Azami','Smoke','Mute'],plan:'For CCTV/Cash, plan the Garage and exterior-wall contest. For Church/Arsenal, assess hatch protection and vertical pressure.',commonError:'Do not leave Garage or critical hatches uncontested when they are central to the site.'},
-  Villa:{attackPicks:['Buck','Ace','Hibana','Nomad','Iana'],defencePicks:['Azami','Valkyrie','Smoke','Kaid','Wamai'],plan:'Use vertical pressure and adapt to the selected site. Check the current layout before reusing older routes or room assumptions.',commonError:'Do not assume historical routes and rooms are unchanged after map updates.'},
-  Fortress:{attackPicks:['Ace','Thermite','Hibana','Buck','Nomad'],defencePicks:['Kaid','Azami','Mute','Smoke','Valkyrie'],plan:'Use drones to clear and control connected spaces before committing to an entry. Preserve alternative routes.',commonError:'Do not execute through one route only when the map offers connected alternatives.'},
-  'Kafe Dostoyevsky':{attackPicks:['Buck','Hibana','Ace','Thatcher','Nomad'],defencePicks:['Kaid','Mute','Smoke','Valkyrie','Azami'],plan:'Secure the relevant upper or lower floor before entering the objective. Use vertical pressure to dislodge anchors and protect the flank.',commonError:'Do not enter before controlling the vertical positions that dominate the objective.'},
-  Lair:{attackPicks:['Ace','Thermite','Flores','Nomad','Buck'],defencePicks:['Azami','Kaid','Mute','Smoke','Wamai'],plan:'Use drones to clear connected rooms and coordinate sector control. Preserve utility for the final execution.',commonError:'Do not push corridors blind or allow the team to lose control of key routes.'},
-  'Nighthaven Labs':{attackPicks:['Buck','Ace','Hibana','Iana','Nomad'],defencePicks:['Azami','Valkyrie','Kaid','Wamai','Mute'],plan:'Divide the map into sectors: clear, control rotations and execute with utility remaining.',commonError:'Do not overextend the roam or ignore rotation routes.'}
-};
 export const maps:MapRecord[] = [
   {
     "name": "Bank",
