@@ -51,7 +51,7 @@ export const archive=[
   ['ARC-STR-003','Defensive setup worksheet','Strategy','Template','A planning sheet for site intent, reinforcements, rotations, utility allocation, crossfires and adaptation triggers.'],
   ['ARC-VOD-001','VOD review worksheet','Analysis','Template','A review worksheet separating observable events, interpretation, decision quality and improvement actions.'],
   ['ARC-VOD-002','Round timeline annotation','Analysis','Template','A timestamped record for round phase, information, utility, player decisions and state changes.'],
-  ['ARC-GLO-001','Glossary and callout convention','Reference','Draft','Shared terminology rules for clear bilingual communication. Local callouts must be checked against the team's chosen convention.'],
+  ['ARC-GLO-001','Glossary and callout convention','Reference','Draft','Shared terminology rules for clear bilingual communication. Local callouts must be checked against the team’s chosen convention.'],
   ['ARC-VER-001','Version and patch ledger','Reference','Template','A change log linking each record to game version, platform, date checked, reviewer and affected claims.'],
   ['ARC-SCR-001','Scrim preparation brief','Analysis','Template','A pre-session brief for objectives, opponent questions, map pool, role assignments and review priorities.'],
   ['ARC-PRF-001','Player development plan','Reference','Template','A private coaching worksheet for strengths, development priorities, practice design and review cadence.'],
