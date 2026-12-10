@@ -58,7 +58,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Prioriza apertura y control vertical. No gastes todos los recursos de brecha antes de confirmar dónde está la defensa. En Y11S4, adapta los holds de segunda planta a la geometría actualizada.",
     "commonError": "No atacar sin abrir la pared clave ni entrar sin información.",
-    "source": "https://app.notion.com/p/41a5e543432881fda9dee6323c5c7b1c"
+    "source": ""
   },
   {
     "name": "Border",
@@ -83,7 +83,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Coordina apertura y flashes; conserva un jugador para vigilar el flanco durante la ejecución.",
     "commonError": "No lanzar flashes sin limpiar ADS/MAG-NET ni descuidar los flancos.",
-    "source": "https://app.notion.com/p/41a5e54343288153b48be12a62d809e8"
+    "source": ""
   },
   {
     "name": "Chalet",
@@ -108,7 +108,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Ataca con apertura coordinada y presión vertical; evita concentrar a todo el equipo en una sola puerta.",
     "commonError": "No intentes abrir una pared electrificada sin plan de counter.",
-    "source": "https://app.notion.com/p/41a5e54343288110a9a8ec6c275162e6"
+    "source": ""
   },
   {
     "name": "Clubhouse",
@@ -133,7 +133,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "En CCTV/Cash, prepara la disputa por Garage y la pared exterior; en Church/Arsenal, valora la protección de trampillas y la presión vertical.",
     "commonError": "No dejar Garage o las trampillas sin disputar cuando sean esenciales para el objetivo.",
-    "source": "https://app.notion.com/p/41a5e5434328817c8c83ff0ef981f534"
+    "source": ""
   },
   {
     "name": "Villa",
@@ -158,7 +158,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Aprovecha la verticalidad y adapta el plan a los emplazamientos disponibles tras la actualización del mapa.",
     "commonError": "No asumir que las antiguas rutas o salas siguen idénticas tras el rework.",
-    "source": "https://app.notion.com/p/41a5e543432881b588adc69839844578"
+    "source": ""
   },
   {
     "name": "Fortress",
@@ -183,7 +183,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Prioriza drones y control de espacios antes de comprometerte a una entrada.",
     "commonError": "No ejecutar por una única ruta: el diseño favorece rutas y conexiones alternativas.",
-    "source": "https://app.notion.com/p/41a5e543432881508df7e57a59649488"
+    "source": ""
   },
   {
     "name": "Kafe Dostoyevsky",
@@ -208,7 +208,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Gana control de la planta superior o inferior antes de entrar al objetivo; usa la verticalidad para desalojar anclajes.",
     "commonError": "No entrar al objetivo sin controlar las posiciones verticales que dominan la sala.",
-    "source": "https://app.notion.com/p/41a5e543432881eabb44cb86bb7fcc2b"
+    "source": ""
   },
   {
     "name": "Lair",
@@ -233,7 +233,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Usa drones para despejar salas conectadas y evita dispersar al equipo por los múltiples accesos.",
     "commonError": "No avanzar a ciegas por corredores ni dejar que el equipo pierda el control de rutas.",
-    "source": "https://app.notion.com/p/41a5e543432881eab377d986cf8e8590"
+    "source": ""
   },
   {
     "name": "Nighthaven Labs",
@@ -258,7 +258,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Divide el mapa en sectores: despeja, controla rotaciones y ejecuta con utilidad restante.",
     "commonError": "No sobreextenderse en el roaming ofensivo ni ignorar rutas de rotación.",
-    "source": "https://app.notion.com/p/41a5e543432881679002ef774dc64dd5"
+    "source": ""
   },
   {
     "name": "Oregon",
@@ -283,7 +283,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Planifica la apertura antes de entrar y controla las plantas adyacentes al objetivo.",
     "commonError": "No gastar la utilidad de apertura antes de eliminar la denegación defensiva.",
-    "source": "https://app.notion.com/p/41a5e5434328818eb8c8e0a4ac2ab968"
+    "source": ""
   },
   {
     "name": "Coastline",
@@ -308,7 +308,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "El mapa permite rondas dinámicas: combina información y control de flancos con una ejecución rápida.",
     "commonError": "No asumir que una entrada rápida sustituye el control de información.",
-    "source": "https://app.notion.com/p/41a5e5434328811bb813fbecbbf973c2"
+    "source": ""
   },
   {
     "name": "Consulate",
@@ -333,7 +333,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Coordina la brecha con la limpieza de utilidades y mantén un jugador vigilando la retaguardia.",
     "commonError": "No intentar abrir paredes electrificadas sin eliminar o evitar la denegación.",
-    "source": "https://app.notion.com/p/41a5e5434328814aaa27db8006b97c21"
+    "source": ""
   },
   {
     "name": "Kanal",
@@ -358,7 +358,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Ten presente la separación entre edificios y los cambios de ruta; asegura el spawn y el trayecto antes de comprometerte.",
     "commonError": "No rotar entre edificios sin cubrir el desplazamiento.",
-    "source": "https://app.notion.com/p/41a5e543432881ba8ae0c4e77d6cece0"
+    "source": ""
   },
   {
     "name": "Outback",
@@ -383,7 +383,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Controla las salas conectadas al objetivo y evita que el equipo se fragmente.",
     "commonError": "No entrar sin drones ni ignorar las rotaciones interiores.",
-    "source": "https://app.notion.com/p/41a5e543432881c8a8e2dadf5e3fb097"
+    "source": ""
   },
   {
     "name": "Calypso Casino",
@@ -408,7 +408,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Explora las rutas verticales y la red de drones; la actualización del mapa incluye nuevas conexiones y opciones de acceso.",
     "commonError": "No tratarlo como un mapa plano: comprueba siempre las rutas verticales.",
-    "source": "https://app.notion.com/p/41a5e5434328819bac32c27945b648aa"
+    "source": ""
   },
   {
     "name": "Emerald Plains",
@@ -433,7 +433,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Divide el ataque por pisos y mantén drones vivos para evitar perder el control del recorrido.",
     "commonError": "No avanzar por escaleras o pasillos sin limpiar las salas adyacentes.",
-    "source": "https://app.notion.com/p/41a5e54343288192a047c9968d3b81a4"
+    "source": ""
   },
   {
     "name": "Favela",
@@ -458,7 +458,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Aprovecha la destrucción y la información para limpiar rutas antes de entrar.",
     "commonError": "No correr por puertas sin revisar trampas.",
-    "source": "https://app.notion.com/p/41a5e54343288181b3bac49d2c89e238"
+    "source": ""
   },
   {
     "name": "Hereford Base",
@@ -483,7 +483,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Usa la verticalidad y despeja por sectores, sin perder el control de las escaleras.",
     "commonError": "No agruparse en una misma escalera o entrada.",
-    "source": "https://app.notion.com/p/41a5e5434328812e82e0d61f69a7c73a"
+    "source": ""
   },
   {
     "name": "House",
@@ -508,7 +508,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "En partidas casuales, prioriza limpiar habitaciones y vigilar ventanas y accesos.",
     "commonError": "No confundir la velocidad de la ronda con entrar sin comprobar trampas.",
-    "source": "https://app.notion.com/p/41a5e543432881688889d5b39a92ab5e"
+    "source": ""
   },
   {
     "name": "Presidential Plane",
@@ -533,7 +533,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "La geometría estrecha favorece escudos, flashes y control de pasillos; avanza con apoyo y cobertura.",
     "commonError": "No separar al escudero del equipo ni ignorar trampas en puertas.",
-    "source": "https://app.notion.com/p/41a5e543432881d39193ece60b99af8f"
+    "source": ""
   },
   {
     "name": "Skyscraper",
@@ -558,7 +558,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Controla el exterior y los flancos antes de entrar; utiliza la presión vertical para desalojar posiciones.",
     "commonError": "No exponerse a runouts ni dejar ventanas y balcones sin vigilancia.",
-    "source": "https://app.notion.com/p/41a5e54343288170aaabcf88c2d9f180"
+    "source": ""
   },
   {
     "name": "Stadium Alpha",
@@ -583,7 +583,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Adapta la composición al modo y al emplazamiento activo; no des por hecho que se juega con reglas de Ranked.",
     "commonError": "No extrapolar automáticamente estrategias de mapas competitivos a variantes de evento.",
-    "source": "https://app.notion.com/p/41a5e54343288198ae76f821ca38b137"
+    "source": ""
   },
   {
     "name": "Stadium Bravo",
@@ -608,7 +608,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Confirma el modo y el diseño activo antes de elegir operadores; juega con control de flancos y utilidad coordinada.",
     "commonError": "No asumir que las reglas o el layout de una edición de Stadium son idénticos a otra.",
-    "source": "https://app.notion.com/p/41a5e543432881a29ab0e4d7593023f4"
+    "source": ""
   },
   {
     "name": "Theme Park",
@@ -633,7 +633,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Limpia salas conectadas al objetivo y coordina el avance por más de una ruta.",
     "commonError": "No ejecutar desde un único acceso sin despejar las salas laterales.",
-    "source": "https://app.notion.com/p/41a5e543432881c7808feed55d7d032c"
+    "source": ""
   },
   {
     "name": "Tower",
@@ -658,7 +658,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "La información y la orientación son prioritarias: avanza en grupo y confirma cada planta.",
     "commonError": "No dispersarse ni perder tiempo buscando al último defensor sin información.",
-    "source": "https://app.notion.com/p/41a5e543432881c0a497ca49347e438a"
+    "source": ""
   },
   {
     "name": "Yacht",
@@ -683,7 +683,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Aprovecha los pasillos estrechos con utilidad y avance coordinado.",
     "commonError": "No entrar en fila por un pasillo sin drones ni control de trampas.",
-    "source": "https://app.notion.com/p/41a5e543432881ba88fdeb7edb6128d8"
+    "source": ""
   },
   {
     "name": "Close Quarter",
@@ -708,7 +708,7 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Adapta la elección a tu precisión, sensibilidad y estilo de combate; rota y evita repetir la misma línea de visión.",
     "commonError": "No aplicar composiciones de Bombas a un modo de reaparición.",
-    "source": "https://app.notion.com/p/41a5e54343288130ab96de7bb846eb97"
+    "source": ""
   }
 ];
 
