@@ -58,6 +58,26 @@ The existing Notion workspace contains earlier player notes reviewed on 16 Novem
 
 The public site follows the newer dated player page when one is available and preserves the discrepancy in the note. Do not silently overwrite the historical workspace record.
 
+## Additional summary-list snapshots
+
+The following rows were transcribed from the ProSettings R6 list as visible on 10 December 2026. They are **list-only snapshots**, not individually checked against a player-controlled source. They must be visually labelled as lower-confidence than individual profile pages.
+
+| Player | DPI | Hz | H/V | Multiplier | ADS snapshot | FOV | Display |
+|---|---:|---:|---:|---:|---|---:|---|
+| BriD | 400 | 1000 | 6/6 | 0.02 | 58 / 58 / 87 / 89 / 105 / 161 | 90 | 1920×1080, 4:3 |
+| Soulz1 | 400 | 2000 | 9/9 | 0.02 | 34 / 34 / 48; remaining not listed | 90 | 1920×1080, 4:3 |
+| Doki | 400 | 1000 | 12/12 | 0.02 | 24 / 24 / 42 / 42 / 43 / 65 | 84 | 1920×1080, 4:3 |
+| Dan | 1600 | 1000 | 5/5 | 0.02 | 32 / 32 / 55 / 56 / 57 / 87 | 90 | 1920×1080, 4:3 |
+| Nafe | 400 | 2000 | 64/64 | Not listed | 60 across listed magnifications | 90 | 1920×1080, 4:3 |
+| Fultz | 400 | 1000 | 9/9 | 0.02 | 59 / 59 / 102 / 103; remaining not listed | 90 | 1920×1080, 4:3 |
+| njr | 800 | 2000 | 12/12 | 0.02 | 31.5 across listed magnifications | 90 | 1920×1080, 16:10 |
+| Kyno | 400 | 1000 | 8/8 | Not listed | 35 / 35 / 60 / 61 / 62 / 93 | 87 | 1920×1080, 4:3 |
+| P4 | 400 | 1000 | 11/11 | 0.02 | 25 / 25 / 43 / 43 / 44 / 67 | 84 | 1920×1080, 4:3 |
+| Levy | 800 | 4000 | 9/9 | 0.02 | 39 / 39 / 50; remaining not listed | 90 | 1920×1080, 4:3 |
+
+Source for every row above: https://prosettings.net/lists/rainbow-six-siege/  
+Accessed: 10 December 2026. Values and team labels may change; verify before relying on them.
+
 ## Refresh workflow
 
 1. Open the player's individual page.
