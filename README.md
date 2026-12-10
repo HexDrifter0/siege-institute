@@ -1,31 +1,48 @@
 # Siege Institute
 
-> Working title. Name, identity and public positioning remain provisional.
+**Understand the game. Control the outcome.**
 
-An independent Rainbow Six Siege institution connecting **Academy, Research and Competitive Development**.
-
-**Working philosophy:** Understand the game. Control the outcome.
+Siege Institute is an independent Rainbow Six Siege knowledge and performance platform connecting **Academy, Research, Map Intelligence, Player Reference and Competitive Development**.
 
 ## Mission
 
-Build an international environment where structured education, rigorous research and competitive practice reinforce one another. Research informs education; education develops players; competitive practice tests and improves the research.
+Build an international environment where structured education, rigorous research and competitive practice reinforce one another. Research informs education; education develops players; competitive practice turns knowledge into repeatable performance.
 
 ## Institutional architecture
 
 - **THE INSTITUTE** — governance, standards and direction
-- **ACADEMY** — curriculum and player development
-- **RESEARCH** — mechanics, maps, operators, tactics and professional analysis
-- **COMPETITIVE** — players, teams, coaching, scouting and performance
-- **ARCHIVE** — versioned knowledge and reference material
-- **NETWORK** — future community and collaboration
+- **ACADEMY** — progressive curriculum and player development
+- **RESEARCH** — mechanics, maps, operators, tactics and performance analysis
+- **COMPETITIVE** — player development, team systems, scouting and VOD workflows
+- **ARCHIVE** — structured knowledge, reference records and reusable formats
+- **NETWORK** — community and collaboration
 
-## Current build
+## Knowledge source
 
-This repository contains a React + TypeScript + Vite static prototype with Academy lessons, a 27-map catalogue, public PC player-setting snapshots, research records, Archive templates, local practice tools, institutional documentation, CI validation and a GitHub Actions Pages deployment workflow.
+The Siege Institute Notion workspace is the canonical editorial source for the project's map dossiers and player reference directory. The website organises and presents that knowledge in a searchable, interactive format.
 
-- **Live site:** https://hexdrifter0.github.io/siege-institute/
+The current content library includes:
+
+- **19 Academy lessons** across foundations, mechanics, map intelligence, utility, teamplay, strategy, analysis and performance.
+- **27 map dossiers** with map classification, tactical objectives, attack and defence guidance, operator references, round plans and common mistakes.
+- **52 player profiles** from the Notion professional-player directory: the historical Top 50 and featured profiles.
+- **12 research records** covering mechanics, information, map control, communication, utility, trading, tempo, VOD review, operator roles, setup repeatability and platform comparison.
+- **20 Archive formats** for maps, operators, strategy, VOD analysis, scouting, player development and research.
+- **Interactive tools** for sensitivity comparison, player-setting comparison and practice-session planning.
+
+Player settings are presented as recorded in their Notion profiles. The historical Top 50 label describes the directory's documented earnings-based reference; it is not a current skill ranking. Fields without a published value remain displayed as “—” rather than being estimated.
+
+## Live platform
+
+- **Website:** https://hexdrifter0.github.io/siege-institute/
 - **Repository:** https://github.com/HexDrifter0/siege-institute
 - **Deployment:** GitHub Actions builds the Vite application and publishes the generated `dist/` directory.
+
+## Technology
+
+React 18 · TypeScript · Vite · CSS · GitHub Pages
+
+The deployed experience is a static, client-side application. Its search, filters, comparisons and practice tools run in the browser. Account systems, persistent player profiles, a CMS, live game-data synchronisation, payment processing and community moderation are not part of the current runtime.
 
 ### Run locally
 
@@ -34,7 +51,7 @@ npm install
 npm run dev
 ```
 
-Production validation:
+Production build:
 
 ```bash
 npm run typecheck
@@ -42,19 +59,15 @@ npm run build
 npm run preview
 ```
 
-## Current limitations
+## Editorial principles
 
-This is a foundation build, not a finished institution or production service. It has no connected backend, accounts, CMS, live game data, authentication, payment processing, analytics, tracking, moderation system or community features. Sample research and archive records are illustrative templates, not verified live-game guidance.
-
-A separate Supabase project is planned. The database architecture is documented, but no Siege Institute database has been created or connected yet.
-
-## Knowledge standard
-
-Every substantive knowledge entry should identify document ID, author, reviewer, game version/season, platform, publication and review dates, sources, evidence classification and limitations.
-
-- **Verified** — reliable primary sources, repeatable testing or clear in-game evidence.
-- **Observed** — documented in matches or controlled observation, not established as universal.
-- **Experimental** — hypothesis or emerging technique requiring validation.
+- Notion is the source of truth for the knowledge base.
+- Preserve the meaning and context of the original records.
+- Attribute external sources and link to the underlying reference.
+- Distinguish documented settings, tactical recommendations and research hypotheses.
+- Do not invent player settings, team affiliations, official statistics or game mechanics.
+- Present map recommendations as role-based guidance that adapts to site, bans and team composition.
+- Keep the interface focused on the content; avoid repeating editorial caveats on every page.
 
 ## Project documentation
 
@@ -69,16 +82,24 @@ Every substantive knowledge entry should identify document ID, author, reviewer,
 - [Threat model](docs/THREAT-MODEL.md)
 - [Competitive handbook](docs/COMPETITIVE-HANDBOOK.md)
 - [Brand direction](docs/BRAND-DIRECTION.md)
-- [Content taxonomy](docs/CONTENT-TAXONOMY.md)\n- [Product roadmap](docs/PRODUCT-ROADMAP.md)\n- [Performance and accessibility standard](docs/PERFORMANCE-AND-ACCESSIBILITY.md)\n- [Academy curriculum](docs/ACADEMY-CURRICULUM.md)\n- [Map library register](docs/MAP-LIBRARY-REGISTER.md)\n- [Map dossiers — Foundation notes](docs/MAP-DOSSIERS-FOUNDATION.md)\n- [Public player settings dataset](docs/PLAYER-SETTINGS-DATASET.md)\n- [Content operations](docs/CONTENT-OPERATIONS.md)\n- [Release QA checklist](docs/RELEASE-QA-CHECKLIST.md)
+- [Content taxonomy](docs/CONTENT-TAXONOMY.md)
+- [Product roadmap](docs/PRODUCT-ROADMAP.md)
+- [Performance and accessibility standard](docs/PERFORMANCE-AND-ACCESSIBILITY.md)
+- [Academy curriculum](docs/ACADEMY-CURRICULUM.md)
+- [Map library register](docs/MAP-LIBRARY-REGISTER.md)
+- [Map dossiers](docs/MAP-DOSSIERS-FOUNDATION.md)
+- [Public player settings dataset](docs/PLAYER-SETTINGS-DATASET.md)
+- [Content operations](docs/CONTENT-OPERATIONS.md)
+- [Release QA checklist](docs/RELEASE-QA-CHECKLIST.md)
 
 ## Independence and intellectual property
 
-This is an independent fan/educational project and is not affiliated with, endorsed by or sponsored by Ubisoft Entertainment. Rainbow Six Siege and related marks belong to their respective owners. Do not commit game assets, logos, screenshots, music, leaked material or third-party content without verifying rights and permissions.
+Siege Institute is an independent fan, education and research project. It is not affiliated with, endorsed by or sponsored by Ubisoft Entertainment. Rainbow Six Siege and related marks belong to their respective owners. Game assets, logos, screenshots, music and third-party material remain subject to their respective rights.
 
-## Licensing notice
+## Licence
 
-A GNU Affero General Public License v3.0 `LICENSE` file is already present in this repository. Do not assume that it applies only to source code: the repository's licensing scope and the treatment of educational publications, research, brand assets and third-party material must be explicitly reviewed before public distribution. No new licence grant is implied for third-party works or trademarks.
+The repository includes a GNU Affero General Public License v3.0. Third-party content, trademarks and external assets remain governed by their own rights and terms; the repository licence does not grant rights to those materials.
 
-## Project status
+## Release
 
-**Foundation 0.2 — institutional model, static prototype and governance baseline.** The current build is a starting point for the full platform, not a claim that every planned service is operational.
+**Public web edition · December 2026**
