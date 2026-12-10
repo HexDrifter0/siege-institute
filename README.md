@@ -21,7 +21,11 @@ Build an international environment where structured education, rigorous research
 
 ## Current build
 
-This repository now contains the first runnable React + TypeScript + Vite prototype, bilingual interface scaffolding, initial sample records, institutional documentation and a CI build workflow.
+This repository contains the first runnable React + TypeScript + Vite prototype, bilingual interface scaffolding, initial sample records, institutional documentation, CI validation and a GitHub Actions Pages deployment workflow.
+
+- **Live site:** https://hexdrifter0.github.io/siege-institute/
+- **Repository:** https://github.com/HexDrifter0/siege-institute
+- **Deployment:** GitHub Actions builds the Vite application and publishes the generated `dist/` directory.
 
 ### Run locally
 
@@ -40,7 +44,9 @@ npm run preview
 
 ## Current limitations
 
-This is a foundation build, not a finished institution or production service. It has no backend, accounts, CMS, live game data, authentication, payment processing, analytics, tracking, moderation system or community features. Sample research and archive records are illustrative templates, not verified live-game guidance.
+This is a foundation build, not a finished institution or production service. It has no connected backend, accounts, CMS, live game data, authentication, payment processing, analytics, tracking, moderation system or community features. Sample research and archive records are illustrative templates, not verified live-game guidance.
+
+A separate Supabase project is planned. The database architecture is documented, but no Siege Institute database has been created or connected yet.
 
 ## Knowledge standard
 
@@ -49,6 +55,20 @@ Every substantive knowledge entry should identify document ID, author, reviewer,
 - **Verified** — reliable primary sources, repeatable testing or clear in-game evidence.
 - **Observed** — documented in matches or controlled observation, not established as universal.
 - **Experimental** — hypothesis or emerging technique requiring validation.
+
+## Project documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Product scope](docs/PRODUCT-SCOPE.md)
+- [Curriculum map](docs/CURRICULUM-MAP.md)
+- [Research protocol](docs/RESEARCH-PROTOCOL.md)
+- [Database architecture](docs/DATABASE-ARCHITECTURE.md)
+- [Legal and trust checklist](docs/LEGAL-AND-TRUST-CHECKLIST.md)
+- [Data and privacy map](docs/DATA-AND-PRIVACY-MAP.md)
+- [Threat model](docs/THREAT-MODEL.md)
+- [Competitive handbook](docs/COMPETITIVE-HANDBOOK.md)
+- [Brand direction](docs/BRAND-DIRECTION.md)
+- [Content taxonomy](docs/CONTENT-TAXONOMY.md)
 
 ## Independence and intellectual property
 
@@ -60,4 +80,4 @@ A GNU Affero General Public License v3.0 `LICENSE` file is already present in th
 
 ## Project status
 
-**Foundation 0.1 — institutional model, static prototype and governance baseline.** See `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and the other documents in `docs/`.
+**Foundation 0.1 — institutional model, static prototype and governance baseline.** The current build is a starting point for the full platform, not a claim that every planned service is operational.
