@@ -7,7 +7,7 @@
 ## P0 — Reliability and trust
 
 - [x] Increase mobile navigation touch target and add backdrop, Escape dismissal and body-scroll lock (merged PR #6).
-- [x] Add keyboard focus entry, Tab/Shift+Tab containment and focus restoration to the mobile navigation (branch `fix/mobile-navigation-focus-management`; awaiting CI/PR).
+- [ ] Validate keyboard focus entry, Tab/Shift+Tab containment and focus restoration added in draft PR #7; awaiting CI and manual device/accessibility QA.
 - [ ] Add automated interaction tests for mobile navigation, search empty states, map selection and language switching. The current package has no test runner or test script.
 - [ ] Run keyboard-only, screen-reader, 320 px, 200% zoom and real iOS/Android checks; record evidence rather than marking checklist items complete from code inspection.
 - [ ] Verify all external resource links and map/player source metadata; identify stale, dead or untraceable references.
