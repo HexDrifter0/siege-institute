@@ -21,7 +21,7 @@ export default function App(){
  const [mult,setMult]=useState(0.02);
  const [session,setSession]=useState(['Mechanics','Decision-making','Team execution','Review']);
  const t=labels[lang];
- useEffect(()=>{document.documentElement.lang=lang;document.title=lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.';},[lang]);
+ useEffect(()=>{document.title=lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.';},[lang]);
  const go=(p:Section)=>{setPage(p);setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:'smooth'});};
  const filteredResearch=useMemo(()=>research.filter(r=>(filter==='All'||r[3]===filter)&&r.join(' ').toLowerCase().includes(q.toLowerCase())),[filter,q]);
  const filteredArchive=useMemo(()=>archive.filter(r=>(filter==='All'||r[2]===filter)&&r.join(' ').toLowerCase().includes(q.toLowerCase())),[filter,q]);
