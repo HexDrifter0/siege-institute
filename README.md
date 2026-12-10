@@ -28,7 +28,7 @@ The current content library includes:
 - **52 player profiles** from the Notion professional-player directory: the historical Top 50 and featured profiles.
 - **12 research records** covering mechanics, information, map control, communication, utility, trading, tempo, VOD review, operator roles, setup repeatability and platform comparison.
 - **20 Archive formats** for maps, operators, strategy, VOD analysis, scouting, player development and research.
-- **Interactive tools** for sensitivity comparison, player-setting comparison and practice-session planning.
+- **Interactive tools** for sensitivity comparison, player-setting comparison and practice-session planning, with browser-local academy completion and a saved training-session history.
 
 Player settings are presented as recorded in their Notion profiles. The historical Top 50 label describes the directory's documented earnings-based reference; it is not a current skill ranking. Fields without a published value remain displayed as “—” rather than being estimated.
 
