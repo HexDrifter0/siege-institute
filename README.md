@@ -85,6 +85,7 @@ npm run preview
 - [Content taxonomy](docs/CONTENT-TAXONOMY.md)
 - [Product roadmap](docs/PRODUCT-ROADMAP.md)
 - [Performance and accessibility standard](docs/PERFORMANCE-AND-ACCESSIBILITY.md)
+- [Player training workstation](docs/PLAYER-TRAINING-WORKSTATION.md)
 - [Academy curriculum](docs/ACADEMY-CURRICULUM.md)
 - [Map library register](docs/MAP-LIBRARY-REGISTER.md)
 - [Map dossiers](docs/MAP-DOSSIERS-FOUNDATION.md)
