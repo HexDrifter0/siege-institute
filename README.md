@@ -21,7 +21,7 @@ Build an international environment where structured education, rigorous research
 
 ## Current build
 
-This repository contains the first runnable React + TypeScript + Vite prototype, bilingual interface scaffolding, initial sample records, institutional documentation, CI validation and a GitHub Actions Pages deployment workflow.
+This repository contains a React + TypeScript + Vite static prototype with Academy lessons, a 27-map catalogue, public PC player-setting snapshots, research records, Archive templates, local practice tools, institutional documentation, CI validation and a GitHub Actions Pages deployment workflow.
 
 - **Live site:** https://hexdrifter0.github.io/siege-institute/
 - **Repository:** https://github.com/HexDrifter0/siege-institute
@@ -69,7 +69,7 @@ Every substantive knowledge entry should identify document ID, author, reviewer,
 - [Threat model](docs/THREAT-MODEL.md)
 - [Competitive handbook](docs/COMPETITIVE-HANDBOOK.md)
 - [Brand direction](docs/BRAND-DIRECTION.md)
-- [Content taxonomy](docs/CONTENT-TAXONOMY.md)
+- [Content taxonomy](docs/CONTENT-TAXONOMY.md)\n- [Product roadmap](docs/PRODUCT-ROADMAP.md)\n- [Performance and accessibility standard](docs/PERFORMANCE-AND-ACCESSIBILITY.md)\n- [Academy curriculum](docs/ACADEMY-CURRICULUM.md)\n- [Map library register](docs/MAP-LIBRARY-REGISTER.md)\n- [Public player settings dataset](docs/PLAYER-SETTINGS-DATASET.md)\n- [Content operations](docs/CONTENT-OPERATIONS.md)
 
 ## Independence and intellectual property
 
@@ -81,4 +81,4 @@ A GNU Affero General Public License v3.0 `LICENSE` file is already present in th
 
 ## Project status
 
-**Foundation 0.1 — institutional model, static prototype and governance baseline.** The current build is a starting point for the full platform, not a claim that every planned service is operational.
+**Foundation 0.2 — institutional model, static prototype and governance baseline.** The current build is a starting point for the full platform, not a claim that every planned service is operational.
