@@ -62,6 +62,7 @@ Every substantive knowledge entry should identify document ID, author, reviewer,
 - [Product scope](docs/PRODUCT-SCOPE.md)
 - [Curriculum map](docs/CURRICULUM-MAP.md)
 - [Research protocol](docs/RESEARCH-PROTOCOL.md)
+- [Rainbow Six Siege intelligence brief — December 2026](docs/INTELLIGENCE-BRIEF-2026-12.md)
 - [Database architecture](docs/DATABASE-ARCHITECTURE.md)
 - [Legal and trust checklist](docs/LEGAL-AND-TRUST-CHECKLIST.md)
 - [Data and privacy map](docs/DATA-AND-PRIVACY-MAP.md)
