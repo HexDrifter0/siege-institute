@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { archive, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
 
 const nav: Section[] = ['overview','academy','maps','players','research','archive','competitive','tools','institute'];
@@ -6,10 +6,9 @@ const labels: Record<'en'|'es',Record<string,string>> = {
   en:{overview:'Overview',academy:'Academy',maps:'Map library',players:'Pro settings',research:'Research',archive:'Archive',competitive:'Competitive',tools:'Tools',institute:'The Institute',mission:'Our mission',search:'Search records…',all:'All',open:'Open record',sources:'Sources and further reading',disclaimer:'Siege Institute is an independent educational and research project. It is not affiliated with, endorsed by or sponsored by Ubisoft. Rainbow Six Siege and related marks belong to their respective owners.'},
   es:{overview:'Inicio',academy:'Academia',maps:'Mapas',players:'Sensibilidad pro',research:'Investigación',archive:'Archivo',competitive:'Competición',tools:'Herramientas',institute:'El Instituto',mission:'Nuestra misión',search:'Buscar registros…',all:'Todos',open:'Abrir registro',sources:'Fuentes y lecturas',disclaimer:'Siege Institute es un proyecto educativo y de investigación independiente. No está afiliado, respaldado ni patrocinado por Ubisoft. Rainbow Six Siege y sus marcas pertenecen a sus respectivos titulares.'}
 };
-const mapGroups=['All','Professional pool · Notion snapshot 16 Nov 2026','Ranked additional · Y11S3 snapshot','Extended map catalogue','Y11S4 map update'];
 function Footer({t}:{t:Record<string,string>}){return <footer className="footer"><div><i className="mark"/><b>SIEGE INSTITUTE</b></div><p>{t.disclaimer}</p><small>© {new Date().getFullYear()} · INDEPENDENT PROJECT · FOUNDATION 0.2</small></footer>}
 function PageHead({code,section,title,sub}:{code:string;section:string;title:string;sub:string}){return <header className="pagehead"><small>{code} / {section}</small><h1>{title}</h1><p>{sub}</p><div className="rule"><span>SI / {code}</span><span>FOUNDATION BUILD · DEC 2026</span></div></header>}
-function Notice({children}:{children:React.ReactNode}){return <aside className="notice"><b>i</b><span>{children}</span></aside>}
+function Notice({children}:{children:ReactNode}){return <aside className="notice"><b>i</b><span>{children}</span></aside>}
 export default function App(){
  const [lang,setLang]=useState<'en'|'es'>('en');
  const [page,setPage]=useState<Section>('overview');
