@@ -33,6 +33,6 @@
 ## Pull request and next action
 
 - Draft PR: https://github.com/HexDrifter0/siege-institute/pull/7
-- Head at checkpoint: `6538fdc79973e11c8db59e5c3adaefb3be9b6422`
-- CI workflow is configured for pull requests to `main`, but no run or check result was visible at the time of this checkpoint refresh.
+- Head at checkpoint: `9e5300d69393d48ab78475d2775ac1d8126d9148`
+- CI workflow is configured for pull requests to `main`, but no run or check result was visible after opening the draft PR and refreshing its head.
 - Keep the PR in draft. Do not merge until typecheck/build CI is green and the manual accessibility risks have been reviewed.
