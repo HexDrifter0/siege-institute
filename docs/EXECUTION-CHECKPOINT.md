@@ -30,6 +30,9 @@
 - Manual mobile, keyboard, screen-reader and responsive QA.
 - Public GitHub Pages verification after merge/deployment.
 
-## Next action
+## Pull request and next action
 
-Review the complete branch diff, run CI and create a pull request only if the required checks pass. Do not merge while manual accessibility risks remain undocumented.
+- Draft PR: https://github.com/HexDrifter0/siege-institute/pull/7
+- Head at checkpoint: `6538fdc79973e11c8db59e5c3adaefb3be9b6422`
+- CI workflow is configured for pull requests to `main`, but no run or check result was visible at the time of this checkpoint refresh.
+- Keep the PR in draft. Do not merge until typecheck/build CI is green and the manual accessibility risks have been reviewed.
