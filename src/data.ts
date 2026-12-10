@@ -1,4 +1,4 @@
-import { notionPlayers } from './notionPlayers';
+import { playerProfiles } from './playerProfiles';
 
 export type Section='overview'|'academy'|'maps'|'players'|'research'|'archive'|'competitive'|'tools'|'institute';
 
@@ -712,7 +712,7 @@ export const maps:MapRecord[] = [
   }
 ];
 
-export const players = notionPlayers;
+export const players = playerProfiles;
 
 export const research=[
   ['RES-MEC-001','Recoil consistency: test design framework','Mechanics','Experimental','PC / Console','A repeatable protocol for comparing recoil observations without confusing settings, input method, platform, sample size or patch context.'],
@@ -777,14 +777,14 @@ export const resources=[
 
 
 export const bankOperatorGuides=[
- {name:'Ace',side:'Attack',role:'Hard breach / secondary opening',mission:'Launch SELMAs from cover onto the surface that enables the entry or removes a key defensive line. Check electrification and denial first, coordinate with anti-gadget utility, and assign a teammate to cover the breach. Do not spend both charges on one wall without an exploitation plan.',source:'https://app.notion.com/p/41a5e5434328818498b8e5f83e0040c2'},
- {name:'Thermite',side:'Attack',role:'Primary hard breach',mission:'Open a large breach that changes the geometry of the objective. Secure the placement area, identify electrification, wait for the counter to be handled, then synchronise detonation with site clearance. An open wall without space control does not win the round.',source:'https://app.notion.com/p/41a5e54343288187a964d47d8453beb9'},
- {name:'Hibana',side:'Attack',role:'Hatches / controlled openings',mission:'Select the hatches and openings that enable an execution route or dislodge an anchor. Match pellet count to the opening, preserve capacity for a second action, and do not open a hatch before controlling where the team will land.',source:'https://app.notion.com/p/41a5e5434328812bb41fc2ca46f1974d'},
- {name:'Buck',side:'Attack',role:'Vertical pressure',mission:'Take control of an adjacent floor and use vertical pressure to dislodge anchors, destroy gadgets or force rotations. Drone each sector before opening the floor and coordinate pressure with the player entering on the objective level.',source:'https://app.notion.com/p/41a5e543432881e08bc4e881caa9f495'},
- {name:'Dokkaebi',side:'Attack',role:'Information / disruption',mission:'Use Logic Bomb immediately before the coordinated action to expose defender positions or disrupt attention. Recover dropped phones to access cameras and turn the information into a concrete entry decision.',source:'https://app.notion.com/p/41a5e54343288105ba7de6d244c506b8'},
- {name:'Azami',side:'Defence',role:'Site geometry / cover',mission:'Use Kiba barriers to cut the line that lets attackers dominate the objective or to protect an anchor position. Prioritise angles that change the engagement while keeping allied rotations open; distribute barriers across sectors when the site needs it.',source:'https://app.notion.com/p/41a5e543432881eaac4feef34936bdce'},
- {name:'Mute',side:'Defence',role:'Drone denial / information protection',mission:'Distribute jammers to deny drones and protect site information, reinforced surfaces and preparation access. Think about the drone routes attackers need for their execution; avoid stacking devices where one action can clear them all.',source:'https://app.notion.com/p/41a5e54343288180846afc4008460a27'},
- {name:'Smoke',side:'Defence',role:'Late-round denial / anchor',mission:'Play near a retreat route and preserve gas canisters for the final entry or plant denial. Use the shotgun for agreed rotations. Do not spend gas for early damage or remain trapped without an exit in the closing phase.',source:'https://app.notion.com/p/41a5e54343288186aa9cfcfb4344b7bc'},
- {name:'Kaid',side:'Defence',role:'Reinforced-surface denial',mission:'Hide Electroclaws to electrify the reinforced walls or hatches that actually condition the execution. Seek positions that cover more than one surface where viable, coordinate counter detection, and avoid redundant electrification.',source:'https://app.notion.com/p/41a5e54343288150ba1ddb57a2416600'},
- {name:'Valkyrie',side:'Defence',role:'Camera network / flank intelligence',mission:'Place discreet cameras to watch access routes and flanks. Use the information to help roamers disengage or anchors prepare a crossfire. Avoid constant marking that reveals a camera; prioritise concise callouts.',source:'https://app.notion.com/p/41a5e543432881a39e8be8132f417747'}
+ {name:'Ace',side:'Attack',role:'Hard breach / secondary opening',mission:'Launch SELMAs from cover onto the surface that enables the entry or removes a key defensive line. Check electrification and denial first, coordinate with anti-gadget utility, and assign a teammate to cover the breach. Do not spend both charges on one wall without an exploitation plan.',source:''},
+ {name:'Thermite',side:'Attack',role:'Primary hard breach',mission:'Open a large breach that changes the geometry of the objective. Secure the placement area, identify electrification, wait for the counter to be handled, then synchronise detonation with site clearance. An open wall without space control does not win the round.',source:''},
+ {name:'Hibana',side:'Attack',role:'Hatches / controlled openings',mission:'Select the hatches and openings that enable an execution route or dislodge an anchor. Match pellet count to the opening, preserve capacity for a second action, and do not open a hatch before controlling where the team will land.',source:''},
+ {name:'Buck',side:'Attack',role:'Vertical pressure',mission:'Take control of an adjacent floor and use vertical pressure to dislodge anchors, destroy gadgets or force rotations. Drone each sector before opening the floor and coordinate pressure with the player entering on the objective level.',source:''},
+ {name:'Dokkaebi',side:'Attack',role:'Information / disruption',mission:'Use Logic Bomb immediately before the coordinated action to expose defender positions or disrupt attention. Recover dropped phones to access cameras and turn the information into a concrete entry decision.',source:''},
+ {name:'Azami',side:'Defence',role:'Site geometry / cover',mission:'Use Kiba barriers to cut the line that lets attackers dominate the objective or to protect an anchor position. Prioritise angles that change the engagement while keeping allied rotations open; distribute barriers across sectors when the site needs it.',source:''},
+ {name:'Mute',side:'Defence',role:'Drone denial / information protection',mission:'Distribute jammers to deny drones and protect site information, reinforced surfaces and preparation access. Think about the drone routes attackers need for their execution; avoid stacking devices where one action can clear them all.',source:''},
+ {name:'Smoke',side:'Defence',role:'Late-round denial / anchor',mission:'Play near a retreat route and preserve gas canisters for the final entry or plant denial. Use the shotgun for agreed rotations. Do not spend gas for early damage or remain trapped without an exit in the closing phase.',source:''},
+ {name:'Kaid',side:'Defence',role:'Reinforced-surface denial',mission:'Hide Electroclaws to electrify the reinforced walls or hatches that actually condition the execution. Seek positions that cover more than one surface where viable, coordinate counter detection, and avoid redundant electrification.',source:''},
+ {name:'Valkyrie',side:'Defence',role:'Camera network / flank intelligence',mission:'Place discreet cameras to watch access routes and flanks. Use the information to help roamers disengage or anchors prepare a crossfire. Avoid constant marking that reveals a camera; prioritise concise callouts.',source:''}
 ] as const;
