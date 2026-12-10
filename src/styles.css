@@ -316,3 +316,15 @@ button,a{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.mapcard:hover{transform:none}}
 /* Keep long editorial pages responsive without forcing off-screen layout work. */
 .page>.block,.page>.evidence,.page>.independence{content-visibility:auto;contain-intrinsic-size:auto 520px}
+
+.compare-select{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.compare-select label{display:flex;flex-direction:column;gap:8px;color:var(--teal);font:9px ui-monospace,monospace;letter-spacing:.1em}
+.compare-select select{padding:12px;color:#f2f5ef;background:#10171b;border:1px solid var(--line);border-radius:5px;font:13px system-ui}
+.compare-grid{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.compare-row{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:12px;padding:12px;border-bottom:1px solid var(--line);align-items:start}
+.compare-row:last-child{border-bottom:0}
+.compare-row.header{background:rgba(112,225,209,.07);color:var(--signal);font:10px ui-monospace,monospace}
+.compare-row small{color:#91a69b;font:9px ui-monospace,monospace}
+.compare-row span{color:#d8e1da;font-size:11px;overflow-wrap:anywhere}
+.operator-picks p{color:var(--signal)!important;font-size:13px!important;font-weight:600}
+@media(max-width:700px){.compare-select{grid-template-columns:1fr}.compare-row{grid-template-columns:.8fr 1fr 1fr;gap:7px;padding:10px}.compare-row span{font-size:10px}}
