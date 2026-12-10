@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { archive, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
 
 const nav: Section[] = ['overview','academy','maps','players','research','archive','competitive','tools','institute'];
@@ -21,6 +21,7 @@ export default function App(){
  const [mult,setMult]=useState(0.02);
  const [session,setSession]=useState(['Mechanics','Decision-making','Team execution','Review']);
  const t=labels[lang];
+ useEffect(()=>{document.documentElement.lang=lang;document.title=lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.';},[lang]);
  const go=(p:Section)=>{setPage(p);setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:'smooth'});};
  const filteredResearch=useMemo(()=>research.filter(r=>(filter==='All'||r[3]===filter)&&r.join(' ').toLowerCase().includes(q.toLowerCase())),[filter,q]);
  const filteredArchive=useMemo(()=>archive.filter(r=>(filter==='All'||r[2]===filter)&&r.join(' ').toLowerCase().includes(q.toLowerCase())),[filter,q]);
@@ -34,7 +35,7 @@ export default function App(){
   <aside className={menu?'sidebar open':'sidebar'}>
    <button className="brand" onClick={()=>go('overview')}><i className="mark"/><span><b>SIEGE</b><small>INSTITUTE</small></span></button>
    <small className="side-label">INSTITUTIONAL INDEX</small>
-   <nav aria-label="Main navigation">{nav.map((n,i)=><button className={page===n?'active':''} key={n} onClick={()=>go(n)}><em>{String(i+1).padStart(2,'0')}</em>{navLabel(n)}</button>)}</nav>
+   <nav aria-label="Main navigation">{nav.map((n,i)=><button className={page===n?'active':''} aria-current={page===n?'page':undefined} key={n} onClick={()=>go(n)}><em>{String(i+1).padStart(2,'0')}</em>{navLabel(n)}</button>)}</nav>
    <div className="side-foot"><span>● FOUNDATION / 0.2</span><p>Independent. Evidence-led. Competitive.</p><small>CONTENT SNAPSHOT · DEC 2026</small></div>
   </aside>
   <main id="main-content" key={page}>
