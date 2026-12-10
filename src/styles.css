@@ -328,3 +328,32 @@ button,a{touch-action:manipulation}
 .compare-row span{color:#d8e1da;font-size:11px;overflow-wrap:anywhere}
 .operator-picks p{color:var(--signal)!important;font-size:13px!important;font-weight:600}
 @media(max-width:700px){.compare-select{grid-template-columns:1fr}.compare-row{grid-template-columns:.8fr 1fr 1fr;gap:7px;padding:10px}.compare-row span{font-size:10px}}
+
+
+/* Foundation 0.3 — personal learning and practice systems */
+.progress-panel{display:grid;grid-template-columns:180px 1fr auto;align-items:center;gap:18px;padding:18px;margin:18px 0 24px;border:1px solid var(--line);border-radius:8px;background:rgba(112,225,209,.035)}
+.progress-panel>div:first-child{display:grid;gap:4px}
+.progress-panel small{font:9px ui-monospace,monospace;letter-spacing:.1em;color:var(--teal)}
+.progress-panel b{font:700 25px ui-monospace,monospace;color:#f1f5ef}
+.progress-panel span{font-size:10px;color:#9eaaa3}
+.progress-track{height:9px;overflow:hidden;border-radius:20px;background:#303b40}
+.progress-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--teal),var(--signal));transition:width .25s ease}
+.complete-toggle,.quiet-button{border:1px solid var(--line);border-radius:5px;padding:8px 10px;background:transparent;color:#aab8af;font:9px ui-monospace,monospace;letter-spacing:.06em}
+.complete-toggle.is-complete{border-color:rgba(199,243,107,.45);color:var(--signal);background:rgba(199,243,107,.07)}
+.complete-toggle:hover,.quiet-button:hover{border-color:var(--signal);color:var(--signal)}
+.complete-toggle:disabled,.quiet-button:disabled{opacity:.45;cursor:not-allowed}
+.session-config{display:grid;grid-template-columns:180px 1fr;gap:12px;margin:18px 0}
+.session-config label,.session-notes{display:grid;gap:8px;color:var(--teal);font:9px ui-monospace,monospace;letter-spacing:.1em}
+.session-config input,.session-config select,.session-notes textarea{width:100%;padding:11px;color:#edf2eb;background:#10171b;border:1px solid var(--line);border-radius:5px;font:12px system-ui}
+.session-notes textarea{resize:vertical;line-height:1.6}
+.session-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.practice-history{margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+.history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.history-heading h3{color:#edf2eb;font-size:18px;font-weight:500}
+.practice-history article{padding:14px 0;border-bottom:1px solid var(--line)}
+.practice-history article>div{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.practice-history article b{color:#edf2eb;font-size:13px}
+.practice-history article small{color:var(--teal);font:9px ui-monospace,monospace}
+.practice-history article p{margin:8px 0 0;color:#9eaaa3;font-size:11px;line-height:1.6}
+@media(max-width:700px){.progress-panel{grid-template-columns:1fr auto}.progress-track{grid-column:1/-1;grid-row:2}.session-config{grid-template-columns:1fr}.practice-history article>div{align-items:flex-start;flex-direction:column}}
+@media print{.sidebar,.top,.footer,.filters,.session-options,.session-config,.session-notes,.session-actions,.practice-history{display:none!important}.page{margin:0;padding:0}.session-plan>div{break-inside:avoid;border:1px solid #bbb}.session-plan b,.session-plan span{color:#111}.block{break-inside:avoid}}
