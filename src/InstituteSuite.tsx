@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import './InstituteSuite.css';
+import { useWorkspaceState } from './CloudAuth';
 
 type Lang = 'en' | 'es';
 type PlayerRecord = { name:string; platform:string; rank:string; rp:number; kd:number; winRate:number; matches:number; kost:number; entry:number; updated:string };
@@ -22,22 +23,17 @@ const tabs = [
 export default function InstituteSuite({lang,initialTab='player'}:{lang:Lang;initialTab?:'player'|'team'|'tactics'|'vod'|'events'|'intel'}) {
  const es=lang==='es';
  const [tab,setTab]=useState<(typeof tabs)[number]['id']>(initialTab);
- const [player,setPlayer]=useState<PlayerRecord>(()=>readStore('si_player_lab',initialPlayer));
- const [roster,setRoster]=useState<RosterMember[]>(()=>readStore('si_team_roster',[]));
- const [vod,setVod]=useState<VodNote[]>(()=>readStore('si_vod_intelligence',[]));
- const [scrims,setScrims]=useState<Scrim[]>(()=>readStore('si_scrims',[]));
- const [strategies,setStrategies]=useState<Strategy[]>(()=>readStore('si_strategies',[]));
+ const [player,setPlayer]=useWorkspaceState<PlayerRecord>('si_player_lab',()=>readStore('si_player_lab',initialPlayer));
+ const [roster,setRoster]=useWorkspaceState<RosterMember[]>('si_team_roster',()=>readStore('si_team_roster',[]));
+ const [vod,setVod]=useWorkspaceState<VodNote[]>('si_vod_intelligence',()=>readStore('si_vod_intelligence',[]));
+ const [scrims,setScrims]=useWorkspaceState<Scrim[]>('si_scrims',()=>readStore('si_scrims',[]));
+ const [strategies,setStrategies]=useWorkspaceState<Strategy[]>('si_strategies',()=>readStore('si_strategies',[]));
  const [name,setName]=useState(''),[role,setRole]=useState('Flex');
  const [map,setMap]=useState('Bank'),[site,setSite]=useState('CEO Office'),[side,setSide]=useState('Attack'),[strategyTitle,setStrategyTitle]=useState(''),[strategyNotes,setStrategyNotes]=useState('');
  const [vMap,setVMap]=useState('Bank'),[vRound,setVRound]=useState('1'),[vTime,setVTime]=useState('00:00'),[vCategory,setVCategory]=useState('Decision'),[vNote,setVNote]=useState(''),[vAction,setVAction]=useState('');
  const [opponent,setOpponent]=useState(''),[scrimMap,setScrimMap]=useState('Bank'),[score,setScore]=useState(''),[result,setResult]=useState('W'),[scrimNotes,setScrimNotes]=useState('');
  const [goal,setGoal]=useState('Improve first-contact decisions');
  const [feedFilter,setFeedFilter]=useState('All');
- useEffect(()=>{try{localStorage.setItem('si_player_lab',JSON.stringify(player))}catch{}},[player]);
- useEffect(()=>{try{localStorage.setItem('si_team_roster',JSON.stringify(roster))}catch{}},[roster]);
- useEffect(()=>{try{localStorage.setItem('si_vod_intelligence',JSON.stringify(vod))}catch{}},[vod]);
- useEffect(()=>{try{localStorage.setItem('si_scrims',JSON.stringify(scrims))}catch{}},[scrims]);
- useEffect(()=>{try{localStorage.setItem('si_strategies',JSON.stringify(strategies))}catch{}},[strategies]);
  const metric=(value:number)=>Number.isFinite(value)?value:0;
  const recommendations=useMemo(()=>{
   const items:{title:string;why:string;drill:string;priority:string}[]=[];
