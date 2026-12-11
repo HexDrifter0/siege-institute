@@ -17,7 +17,15 @@ const quizBase = [
 ];
 export default function LearningDossier({lessonId,lang,onBack}:{lessonId:string;lang:Language;onBack:()=>void}){
  const es=lang==='es';const lesson=lessons.find(x=>x.id===lessonId)||lessons[0];const {session}=useCloudAuth();const [completed,setCompleted]=useWorkspaceState<string[]>('si_completed_lessons',[]);const [answers,setAnswers]=useState<Record<number,number>>({});const [submitted,setSubmitted]=useState(false);
- const score=useMemo(()=>quizBase.reduce((n,q,i)=>n+(answers[i]===q.a?1:0),0),[answers]);
+ const quizQuestions=useMemo(()=>quizBase.map((q,i)=>{
+  if(i>=lesson.concepts.length)return q;
+  const concept=translateText(lesson.concepts[i],lang);
+  const options=[{es:concept,en:concept},{es:'Actuar sin comprobar la información disponible.',en:'Act without checking available information.'},{es:'Valorar la decisión únicamente por el resultado final.',en:'Judge the decision only by the final outcome.'}];
+  const correct=i%3;
+  const ordered=[...options.slice(correct),...options.slice(0,correct)];
+  return {q:{es:`¿Qué afirmación representa el concepto ${i+1} de esta lección?`,en:`Which statement best represents concept ${i+1} in this lesson?`},o:ordered,a:0,why:{es:'Este principio forma parte del contenido central de esta lección.',en:'This principle is part of this lesson’s core content.'}};
+ }),[lesson,lang]);
+ const score=useMemo(()=>quizQuestions.reduce((n,q,i)=>n+(answers[i]===q.a?1:0),0),[answers,quizQuestions]);
  const answer=(i:number,v:number)=>{setAnswers(old=>({...old,[i]:v}));setSubmitted(false)};
  return <div className="page learning-dossier">
   <div className="dossier-back"><button className="quiet-button" onClick={onBack}>← {es?'Volver a Academy':'Back to Academy'}</button><span>{lesson.id} / {lesson.track.toUpperCase()}</span></div>
@@ -26,7 +34,7 @@ export default function LearningDossier({lessonId,lang,onBack}:{lessonId:string;
   <section className="block"><small>01 / {es?'MARCO CONCEPTUAL':'CONCEPTUAL FRAMEWORK'}</small><h2>{es?'Qué debes comprender':'What you need to understand'}</h2><div className="learning-concepts">{lesson.concepts.map((c,i)=><article key={i}><b>0{i+1}</b><p>{translateText(c,lang)}</p></article>)}</div></section>
   <section className="block"><small>02 / {es?'APLICACIÓN':'APPLICATION'}</small><h2>{es?'Llévalo a una situación real':'Apply it to a real situation'}</h2><div className="learning-exercise"><small>{es?'EJERCICIO GUIADO':'GUIDED EXERCISE'}</small><p>{translateText(lesson.exercise,lang)}</p><div><b>{es?'ENTREGA ESPERADA':'EXPECTED OUTPUT'}</b><span>{es?'Una explicación breve, basada en hechos y con una mejora que puedas comprobar.':'A concise, evidence-based explanation with one improvement you can verify.'}</span></div></div></section>
   <section className="block"><small>03 / {es?'COMPROBACIÓN DE CONOCIMIENTOS':'KNOWLEDGE ASSESSMENT'}</small><h2>{es?'Evaluación final':'Final assessment'}</h2><p className="muted">{es?'10 preguntas · Selecciona una respuesta por pregunta. Puedes realizarla sin iniciar sesión.':'10 questions · Select one answer per question. You can take the test without signing in.'}</p>
-   <div className="learning-quiz">{quizBase.map((q,i)=><fieldset key={i}><legend><b>{String(i+1).padStart(2,'0')}</b>{q.q[lang]}</legend>{q.o.map((o,j)=><label key={j} className={submitted&&j===q.a?'correct-option':''}><input type="radio" name={'q'+i} checked={answers[i]===j} onChange={()=>answer(i,j)}/><span>{o[lang]}</span></label>)}{submitted&&<p className="quiz-explanation">{q.why[lang]}</p>}</fieldset>)}</div>
+   <div className="learning-quiz">{quizQuestions.map((q,i)=><fieldset key={i}><legend><b>{String(i+1).padStart(2,'0')}</b>{q.q[lang]}</legend>{q.o.map((o,j)=><label key={j} className={submitted&&j===q.a?'correct-option':''}><input type="radio" name={'q'+i} checked={answers[i]===j} onChange={()=>answer(i,j)}/><span>{o[lang]}</span></label>)}{submitted&&<p className="quiz-explanation">{q.why[lang]}</p>}</fieldset>)}</div>
    <div className="quiz-actions"><button className="primary" onClick={()=>setSubmitted(true)} disabled={Object.keys(answers).length!==10}>{es?'CORREGIR EXAMEN':'GRADE TEST'}</button><button className="quiet-button" onClick={()=>{setAnswers({});setSubmitted(false)}}>{es?'REPETIR':'RETAKE'}</button>{submitted&&<div className="quiz-score"><b>{score}/10</b><span>{score>=8?(es?'Dominio sólido':'Strong understanding'):score>=6?(es?'Base aceptable; repasa los errores':'Acceptable base; review the misses'):(es?'Necesitas repasar el dossier':'Review the dossier before retrying')}</span></div>}</div>
   </section>
   <section className="block learning-completion"><div><small>04 / {es?'PROGRESO':'PROGRESS'}</small><h2>{es?'Cierra el aprendizaje':'Complete the lesson'}</h2><p>{translateText(lesson.checkpoint,lang)}</p></div><button className="primary" disabled={!session||!submitted||score<8} onClick={()=>setCompleted(old=>old.includes(lesson.id)?old: [...old,lesson.id])}>{!session?(es?'INICIA SESIÓN PARA GUARDAR':'SIGN IN TO SAVE'):completed.includes(lesson.id)?(es?'LECCIÓN COMPLETADA':'LESSON COMPLETED'):(es?'GUARDAR COMO COMPLETADA':'MARK AS COMPLETED')}</button></section>
