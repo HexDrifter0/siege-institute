@@ -157,14 +157,47 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
   const es = lang === 'es';
   const user = session?.user;
   const redirectTo = 'https://hexdrifter0.github.io/siege-institute/';
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusable = () => Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]),input:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])'
+    ) ?? []).filter(element => element.offsetParent !== null);
+    focusable()[0]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); setOpen(false); return; }
+      if (event.key !== 'Tab') return;
+      const elements = focusable();
+      if (!elements.length) { event.preventDefault(); return; }
+      const first = elements[0], last = elements[elements.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      triggerRef.current?.focus();
+    };
+  }, [open]);
 
   const signInGoogle = async () => {
     if (!supabase) return;
     setBusy(true); setMessage('');
     const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+    if (error) { setMessage(error.message); setBusy(false); }
+  };
+  const signInApple = async () => {
+    if (!supabase) return;
+    setBusy(true); setMessage('');
+    const { error } = await supabase.auth.signInWithOAuth({ provider: 'apple', options: { redirectTo } });
     if (error) { setMessage(error.message); setBusy(false); }
   };
   const sendMagicLink = async () => {
@@ -187,30 +220,38 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
   };
 
   return <div className="account-control">
-    <button className="account-trigger" type="button" onClick={() => setOpen(v => !v)} aria-expanded={open}>
-      <span className="account-dot" />{user ? (user.email ?? (es ? 'Cuenta activa' : 'Account active')) : (es ? 'Acceder' : 'Sign in')}
+    <button ref={triggerRef} className="account-trigger" type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-haspopup="dialog">
+      <span className="account-dot" />{user ? (user.email ?? (es ? 'Cuenta activa' : 'Account active')) : (es ? 'Iniciar sesión' : 'Sign in')}
     </button>
-    {open && <section className="account-popover" aria-label={es ? 'Cuenta' : 'Account'}>
-      <div className="account-popover-head">
-        <div><small>PERSONAL WORKSPACE</small><h3>{user ? (es ? 'Tu cuenta' : 'Your account') : (es ? 'Accede al Instituto' : 'Access the Institute')}</h3></div>
-        <button type="button" className="account-close" onClick={() => setOpen(false)} aria-label={es ? 'Cerrar' : 'Close'}>×</button>
-      </div>
-      {!supabase && <p className="account-message">{es ? 'La conexión cloud todavía no está configurada en el despliegue.' : 'Cloud connection is not configured in this deployment yet.'}</p>}
-      {user ? <>
-        <p className="account-email">{user.email}</p>
-        <p className="account-sync"><span className="account-dot" />{workspaceReady ? (es ? 'Espacio sincronizado' : 'Workspace synced') : (es ? 'Sincronizando datos…' : 'Syncing workspace…')}</p>
-        {syncError && <p className="account-error">{syncError}</p>}
-        <button className="account-action" type="button" onClick={signOut} disabled={busy}>{es ? 'Cerrar sesión' : 'Sign out'}</button>
-      </> : <>
-        <p className="account-copy">{es ? 'El contenido público sigue abierto. Inicia sesión para guardar tu progreso y tus espacios personales en la nube.' : 'Public content stays open. Sign in to save your progress and personal workspaces to the cloud.'}</p>
-        <button className="account-action account-google" type="button" onClick={signInGoogle} disabled={!supabase || busy}>{busy ? '…' : 'G'} {es ? 'Continuar con Google' : 'Continue with Google'}</button>
-        <label className="account-email-label">{es ? 'O accede con tu correo' : 'Or use your email'}<input type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" /></label>
-        <button className="account-action" type="button" onClick={sendMagicLink} disabled={!supabase || busy || !email.includes('@')}>{es ? 'Enviar enlace de acceso' : 'Send sign-in link'}</button>
-        <button className="account-action account-apple" type="button" disabled title={es ? 'Requiere configuración de Apple Developer' : 'Requires Apple Developer configuration'}>Apple · {es ? 'Próximamente' : 'Coming soon'}</button>
-        <small className="account-footnote">{es ? 'No guardamos contraseñas. El correo usa un enlace de un solo uso.' : 'No passwords are stored. Email sign-in uses a one-time link.'}</small>
-      </>}
-      {message && <p className="account-message" role="status">{message}</p>}
-      {!authReady && <small className="account-footnote">{es ? 'Comprobando sesión…' : 'Checking session…'}</small>}
-    </section>}
+    {open && <div className="account-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false); }}>
+      <section ref={dialogRef} className="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+        <div className="account-modal-topline"><span>SI / ACCOUNT ACCESS</span><span>SECURE WORKSPACE</span></div>
+        <div className="account-popover-head">
+          <div><small>{user ? 'PERSONAL WORKSPACE' : 'SIEGE INSTITUTE · MEMBER ACCESS'}</small><h3 id="account-modal-title">{user ? (es ? 'Tu cuenta' : 'Your account') : (es ? 'Accede al Instituto' : 'Access the Institute')}</h3></div>
+          <button type="button" className="account-close" onClick={() => setOpen(false)} aria-label={es ? 'Cerrar' : 'Close'}>×</button>
+        </div>
+        {!supabase && <p className="account-message">{es ? 'La conexión cloud todavía no está configurada en el despliegue.' : 'Cloud connection is not configured in this deployment yet.'}</p>}
+        {user ? <>
+          <p className="account-copy">{es ? 'Has iniciado sesión. Tus espacios personales se guardan en la nube y se sincronizan entre dispositivos.' : 'You are signed in. Your personal workspaces are stored in the cloud and synced across devices.'}</p>
+          <p className="account-email">{user.email}</p>
+          <p className="account-sync"><span className="account-dot" />{workspaceReady ? (es ? 'Espacio sincronizado' : 'Workspace synced') : (es ? 'Sincronizando datos…' : 'Syncing workspace…')}</p>
+          {syncError && <p className="account-error">{syncError}</p>}
+          <button className="account-action" type="button" onClick={signOut} disabled={busy}>{busy ? '…' : (es ? 'Cerrar sesión' : 'Sign out')}</button>
+        </> : <>
+          <p className="account-copy">{es ? 'El contenido público sigue abierto. Inicia sesión para guardar tu progreso y tus espacios personales en la nube.' : 'Public content stays open. Sign in to save your progress and personal workspaces to the cloud.'}</p>
+          <div className="account-provider-grid">
+            <button className="account-action account-google" type="button" onClick={signInGoogle} disabled={!supabase || busy}><span className="provider-g" aria-hidden="true">G</span>{es ? 'Continuar con Google' : 'Continue with Google'}</button>
+            <button className="account-action account-apple" type="button" onClick={signInApple} disabled={!supabase || busy}><span className="provider-apple" aria-hidden="true">●</span>{es ? 'Continuar con Apple' : 'Continue with Apple'}</button>
+          </div>
+          <div className="account-divider"><span>{es ? 'O CON TU CORREO' : 'OR CONTINUE WITH EMAIL'}</span></div>
+          <label className="account-email-label">{es ? 'Dirección de correo' : 'Email address'}<input type="email" autoComplete="email" autoFocus value={email} onChange={event => setEmail(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && email.includes('@') && !busy) void sendMagicLink(); }} placeholder="you@example.com" /></label>
+          <button className="account-action account-email-submit" type="button" onClick={sendMagicLink} disabled={!supabase || busy || !email.includes('@')}>{busy ? (es ? 'Enviando…' : 'Sending…') : (es ? 'Enviar enlace de acceso' : 'Send sign-in link')}</button>
+          <small className="account-footnote">{es ? 'Sin contraseñas. Recibirás un enlace de un solo uso en tu correo.' : 'No passwords. We will send a one-time sign-in link to your inbox.'}</small>
+        </>}
+        {message && <p className="account-message" role="status">{message}</p>}
+        {!authReady && <small className="account-footnote">{es ? 'Comprobando sesión…' : 'Checking session…'}</small>}
+        <div className="account-modal-footer"><span>INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM</span><span>SECURE ACCESS</span></div>
+      </section>
+    </div>}
   </div>;
 }
