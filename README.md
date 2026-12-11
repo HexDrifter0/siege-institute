@@ -29,6 +29,8 @@ The current content library includes:
 - **12 research records** covering mechanics, information, map control, communication, utility, trading, tempo, VOD review, operator roles, setup repeatability and platform comparison.
 - **20 Archive formats** for maps, operators, strategy, VOD analysis, scouting, player development and research.
 - **Interactive tools** for sensitivity comparison, player-setting comparison and practice-session planning, with browser-local academy completion and a saved training-session history.
+- **Manual VOD review workspace** with match records, round/timestamped observations, decision analysis and follow-up learning actions. VOD notes remain in browser storage.
+- **User-controlled JSON backup** for academy progress, practice history and VOD reviews, with schema validation on import.
 
 Player settings are presented as recorded in their published player profiles. The historical Top 50 label describes the directory's documented earnings-based reference; it is not a current skill ranking. Fields without a published value remain displayed as “—” rather than being estimated.
 
@@ -92,6 +94,7 @@ npm run preview
 - [Public player settings dataset](docs/PLAYER-SETTINGS-DATASET.md)
 - [Content operations](docs/CONTENT-OPERATIONS.md)
 - [Release QA checklist](docs/RELEASE-QA-CHECKLIST.md)
+- [VOD review and local data backup guide](docs/VOD-REVIEW-AND-LOCAL-BACKUP.md)
 
 ## Independence and intellectual property
 
