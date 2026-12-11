@@ -46,7 +46,7 @@ export default function App(){
  const profileA=players.find(p=>p.name===compareA)||players[0];
  const profileB=players.find(p=>p.name===compareB)||players[1];
  const effectiveEdpi=Math.round(dpi*sens*mult/0.02);
- const searchable=(values:unknown[])=>values.map(value=>{const source=String(value??'');return source+' '+translateText(source,lang)}).join(' ').toLowerCase();
+ const searchable=(values:unknown[])=>{const collect=(value:unknown):string[]=>Array.isArray(value)?value.flatMap(collect):typeof value==='string'?[value,translateText(value,lang)]:[String(value??'')];return values.flatMap(collect).join(' ').toLowerCase()};
  const navLabel=(n:Section)=>t[n];
  return <>{localizeTree(<div className="layout">
   <a className="skip-link" href="#main-content">Skip to content</a>
