@@ -15,6 +15,9 @@ alter table public.profiles
   check (username is null or username ~ '^[A-Za-z0-9_]{3,20}$');
 
 alter table public.profiles
+  drop constraint if exists profiles_platform_check;
+
+alter table public.profiles
   drop constraint if exists profiles_platform_allowed;
 
 alter table public.profiles
