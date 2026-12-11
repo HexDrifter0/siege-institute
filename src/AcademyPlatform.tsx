@@ -61,14 +61,14 @@ const resources=[
 {id:'METHOD-DRILL',title:c('Deliberate practice worksheet','Hoja de práctica deliberada'),desc:c('Define one target behaviour, repeatable conditions, a success criterion and a review point.','Define una conducta objetivo, condiciones reproducibles, criterio de éxito y punto de revisión.'),url:''}
 ];
 
-export default function AcademyPlatform({lang,onOpenLesson}:{lang:Language;onOpenLesson:(id:string)=>void}){
+export default function AcademyPlatform({lang,onOpenLesson,initialTab='paths'}:{lang:Language;onOpenLesson:(id:string)=>void;initialTab?:Tab}){
 const es=lang==='es';const {session}=useCloudAuth();
 const [completed,setCompleted]=useWorkspaceState<string[]>('si_completed_lessons',[]);
 const [drillLog,setDrillLog]=useWorkspaceState<{id:string;date:string;notes:string}[]>('si_academy_drills_v2',[]);
 const [scenarioLog,setScenarioLog]=useWorkspaceState<{id:string;score:number;date:string}[]>('si_academy_scenarios_v2',[]);
 const [examLog,setExamLog]=useWorkspaceState<{id:string;score:number;date:string}[]>('si_academy_exams_v2',[]);
 const [classPlans,setClassPlans]=useWorkspaceState<{id:string;title:string;audience:string;objective:string;activities:string;date:string}[]>('si_academy_classroom_v2',[]);
-const [tab,setTab]=useState<Tab>('paths');const [pathId,setPathId]=useState(paths[0].id);const [drillId,setDrillId]=useState(drills[0].id);const [drillNotes,setDrillNotes]=useState('');
+const [tab,setTab]=useState<Tab>(initialTab);const [pathId,setPathId]=useState(paths[0].id);const [drillId,setDrillId]=useState(drills[0].id);const [drillNotes,setDrillNotes]=useState('');
 const [caseId,setCaseId]=useState(cases[0].id);const [caseChoice,setCaseChoice]=useState<number|null>(null);
 const [answers,setAnswers]=useState<Record<number,number>>({});const [graded,setGraded]=useState(false);
 const [schoolId,setSchoolId]=useState('MAP');const [resourceSearch,setResourceSearch]=useState('');

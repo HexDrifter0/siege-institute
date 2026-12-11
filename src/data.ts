@@ -1,6 +1,6 @@
 import { playerProfiles } from './playerProfiles';
 
-export type Section='overview'|'academy'|'lesson-detail'|'maps'|'map-detail'|'players'|'research'|'archive'|'competitive'|'tools'|'institute'|'player-lab'|'team-hub'|'tactical-lab'|'utility-lab'|'match-prep'|'vod-studio'|'performance-lab'|'scouting'|'competition-centre'|'operations'|'intelligence-hub'|'legal'|'privacy'|'cookies'|'terms'|'contact';
+export type Section='overview'|'academy'|'academy-lessons'|'academy-manuals'|'lesson-detail'|'maps'|'map-detail'|'players'|'research'|'archive'|'competitive'|'tools'|'institute'|'player-lab'|'team-hub'|'tactical-lab'|'utility-lab'|'match-prep'|'vod-studio'|'performance-lab'|'scouting'|'competition-centre'|'operations'|'intelligence-hub'|'legal'|'privacy'|'cookies'|'terms'|'contact';
 
 export const levels=[
   ['Recruit','Foundational','Understand the round, objective, terminology and basic mechanics.'],

@@ -950,6 +950,25 @@ Do not invent statistics, attribute intent without evidence or present personal 
 5. Why should feedback describe evidence first?`}
 ];
 
+
+const lessonManualMap:Record<string,string>={
+ 'EDU-FND-001':'FND-01','EDU-FND-002':'FND-01','EDU-MEC-001':'FND-01','EDU-MEC-002':'FND-01','EDU-MEC-003':'FND-01',
+ 'EDU-MAP-001':'MAP-01','EDU-MAP-002':'MAP-01','EDU-UTL-001':'UTL-01',
+ 'EDU-TEAM-001':'COM-01','EDU-TEAM-002':'OPS-01','EDU-TEAM-003':'OPS-01',
+ 'EDU-ADV-001':'DEC-01','EDU-ADV-002':'DEC-01','EDU-ANL-001':'VOD-01','EDU-PER-001':'VOD-01',
+ 'EDU-SET-001':'FND-01','EDU-STR-001':'OPS-01','EDU-STR-002':'DEC-01','EDU-IGL-001':'COM-01','EDU-PRO-001':'COACH-01'
+};
+export function LessonStudyMaterial({lessonId,lang}:{lessonId:string;lang:Language}){
+ const es=lang==='es';const manualId=lessonManualMap[lessonId]||'FND-01';const manual=manuals.find(x=>x.id===manualId)||manuals[0];
+ const download=()=>{const title=manual.title[lang];const body=manual[lang];const blob=new Blob(['\uFEFF# '+title+'\n\n'+body+'\n\n---\nSiege Institute · Independent educational material'],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=manual.id.toLowerCase()+'-'+(es?'apuntes':'study-notes')+'.md';document.body.appendChild(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ return <section className="lesson-study-material block"><div className="lesson-material-heading"><div><small>05 / {es?'DOCUMENTO DE ESTUDIO':'STUDY DOCUMENT'}</small><h2>{es?'Material teórico de esta lección':'Study material for this lesson'}</h2><p>{es?'Documento relacionado con el tema de la lección. Puedes leerlo aquí, imprimirlo o descargarlo.':'A related theory document for this lesson. Read it here, print it or download it.'}</p></div><span>{manual.id}</span></div>
+  <div className="lesson-material-actions"><button type="button" onClick={()=>window.print()}>{es?'IMPRIMIR / GUARDAR PDF':'PRINT / SAVE PDF'}</button><button type="button" onClick={download}>{es?'DESCARGAR APUNTES .MD':'DOWNLOAD NOTES .MD'} ↓</button></div>
+  <header className="manual-title"><small>{manual.level[lang]} · {manual.minutes} {es?'MINUTOS':'MINUTES'}</small><h3>{manual.title[lang]}</h3><p>{es?'Temario relacionado · teoría, aplicación y repaso':'Related course notes · theory, application and review'}</p></header>
+  <div className="manual-body">{renderBody(manual[lang])}</div>
+  <div className="lesson-material-foot"><span>{es?'También disponible en Apuntes teóricos, dentro de Academy.':'Also available in Study manuals inside Academy.'}</span></div>
+ </section>;
+}
+
 function inline(text:string){return text.split(/(\*\*[^*]+\*\*)/g).map((part,i)=>part.startsWith('**')&&part.endsWith('**')?<strong key={i}>{part.slice(2,-2)}</strong>:part);}
 function renderBody(source:string){
  const lines=source.split('\n');const out:React.ReactNode[]=[];let i=0;
