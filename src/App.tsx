@@ -88,7 +88,6 @@ function AppContent(){
  const [sens,setSens]=useState(8);
  const [mult,setMult]=useState(0.02);
  const [session,setSession]=useState(['Mechanics','Decision-making','Team execution','Review']);
- const [completedLessons,setCompletedLessons]=useWorkspaceState<string[]>('si_completed_lessons',[]);
  const [practiceHistory,setPracticeHistory]=useWorkspaceState<{id:string;date:string;focus:string;duration:number;notes:string;blocks:string[]}[]>('si_practice_history',[]);
  const [sessionDuration,setSessionDuration]=useState(60);
  const [sessionFocus,setSessionFocus]=useState('Ranked consistency');
