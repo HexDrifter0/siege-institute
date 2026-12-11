@@ -1018,7 +1018,12 @@ export function translateText(value: string, language: Language): string {
   return translated ? leading + translated + trailing : value;
 }
 
-const translatableAttributes = new Set(['aria-label', 'aria-description', 'placeholder', 'title', 'alt', 'label']);
+const protectedProps = new Set([
+  'className', 'id', 'key', 'ref', 'style', 'value', 'defaultValue', 'checked',
+  'defaultChecked', 'name', 'type', 'href', 'src', 'target', 'rel', 'role',
+  'lang', 'htmlFor', 'disabled', 'readOnly', 'autoComplete', 'inputMode',
+  'aria-current', 'aria-expanded', 'aria-controls'
+]);
 
 export function localizeTree(node: ReactNode, language: Language): ReactNode {
   if (language === 'en' || node === null || node === undefined || typeof node === 'boolean') return node;
@@ -1028,8 +1033,10 @@ export function localizeTree(node: ReactNode, language: Language): ReactNode {
   if (isValidElement(node)) {
     const props: Record<string, unknown> = { ...node.props };
     for (const [key, value] of Object.entries(props)) {
-      if (translatableAttributes.has(key) && typeof value === 'string') props[key] = translateText(value, language);
-      else if (key === 'children') props.children = localizeTree(value as ReactNode, language);
+      if (key === 'children') props.children = localizeTree(value as ReactNode, language);
+      else if (typeof value === 'string' && !protectedProps.has(key) && !key.startsWith('data-') && !key.startsWith('on')) {
+        props[key] = translateText(value, language);
+      }
     }
     return cloneElement(node, props);
   }
