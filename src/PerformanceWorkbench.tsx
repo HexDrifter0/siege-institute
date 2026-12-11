@@ -193,6 +193,7 @@ export default function PerformanceWorkbench() {
       const parsed: unknown = JSON.parse(await file.text());
       if (!isValidBackup(parsed)) throw new Error('This file is not a valid Siege Institute backup (schema v1).');
       const data = parsed.data;
+      if (!window.confirm('Importing this backup will replace the academy progress, practice history and VOD reviews currently stored in this browser. Continue?')) return;
       const previous = [COMPLETED_KEY, HISTORY_KEY, VOD_KEY].map((key) => localStorage.getItem(key));
       try {
         localStorage.setItem(COMPLETED_KEY, JSON.stringify(data.completedLessons));
