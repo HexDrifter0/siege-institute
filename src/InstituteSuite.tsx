@@ -9,7 +9,6 @@ type RosterMember = { id:string; name:string; role:string; availability:string }
 type VodNote = { id:string; map:string; round:string; timestamp:string; category:string; note:string; action:string };
 type Scrim = { id:string; opponent:string; map:string; score:string; result:string; notes:string };
 type Strategy = { id:string; map:string; site:string; side:string; title:string; notes:string };
-const readStore = <T,>(key:string, fallback:T):T => { try { const raw=localStorage.getItem(key); return raw?JSON.parse(raw) as T:fallback; } catch { return fallback; } };
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
 const initialPlayer:PlayerRecord = {name:'My player profile',platform:'PC',rank:'Not connected',rp:0,kd:1,winRate:50,matches:0,kost:50,entry:50,updated:'Manual profile'};
 const tabs = [
@@ -24,11 +23,11 @@ export default function InstituteSuite({lang,initialTab='player'}:{lang:Lang;ini
  const es=lang==='es';
  const {session,workspaceReady}=useCloudAuth();
  const [tab,setTab]=useState<(typeof tabs)[number]['id']>(initialTab);
- const [player,setPlayer]=useWorkspaceState<PlayerRecord>('si_player_lab',()=>readStore('si_player_lab',initialPlayer));
- const [roster,setRoster]=useWorkspaceState<RosterMember[]>('si_team_roster',()=>readStore('si_team_roster',[]));
- const [vod,setVod]=useWorkspaceState<VodNote[]>('si_vod_intelligence',()=>readStore('si_vod_intelligence',[]));
- const [scrims,setScrims]=useWorkspaceState<Scrim[]>('si_scrims',()=>readStore('si_scrims',[]));
- const [strategies,setStrategies]=useWorkspaceState<Strategy[]>('si_strategies',()=>readStore('si_strategies',[]));
+ const [player,setPlayer]=useWorkspaceState<PlayerRecord>('si_player_lab',initialPlayer);
+ const [roster,setRoster]=useWorkspaceState<RosterMember[]>('si_team_roster',[]);
+ const [vod,setVod]=useWorkspaceState<VodNote[]>('si_vod_intelligence',[]);
+ const [scrims,setScrims]=useWorkspaceState<Scrim[]>('si_scrims',[]);
+ const [strategies,setStrategies]=useWorkspaceState<Strategy[]>('si_strategies',[]);
  const [name,setName]=useState(''),[role,setRole]=useState('Flex');
  const [map,setMap]=useState('Bank'),[site,setSite]=useState('CEO Office'),[side,setSide]=useState('Attack'),[strategyTitle,setStrategyTitle]=useState(''),[strategyNotes,setStrategyNotes]=useState('');
  const [vMap,setVMap]=useState('Bank'),[vRound,setVRound]=useState('1'),[vTime,setVTime]=useState('00:00'),[vCategory,setVCategory]=useState('Decision'),[vNote,setVNote]=useState(''),[vAction,setVAction]=useState('');
