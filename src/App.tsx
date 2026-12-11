@@ -28,18 +28,56 @@ const labels: Record<'en'|'es',Record<string,string>> = {
 function Footer({t,lang,onNavigate}:{t:Record<string,string>;lang:Language;onNavigate:(section:Section)=>void}){return <>{localizeTree(<footer className="footer"><div className="footer-identity"><img className="crest" src={crestSrc} alt="" aria-hidden="true"/><b>SIEGE INSTITUTE</b></div><p>{t.disclaimer}</p><nav className="footer-legal" aria-label={lang==='es'?'Información legal':'Legal information'}><small>{lang==='es'?'INFORMACIÓN':'INFORMATION'}</small><button onClick={()=>onNavigate('legal')}>{lang==='es'?'Aviso legal':'Legal notice'}</button><button onClick={()=>onNavigate('privacy')}>{lang==='es'?'Política de privacidad':'Privacy policy'}</button><button onClick={()=>onNavigate('cookies')}>{lang==='es'?'Política de cookies':'Cookie policy'}</button><button onClick={()=>onNavigate('terms')}>{lang==='es'?'Condiciones de uso':'Terms of use'}</button><button onClick={()=>onNavigate('contact')}>{lang==='es'?'Contacto':'Contact'}</button></nav><small className="footer-copyright">© {new Date().getFullYear()} · INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM</small></footer>,lang)}</>}
 function PageHead({code,section,title,sub}:{code:string;section:string;title:string;sub:string}){return <header className="pagehead"><small>{code} / {section}</small><h1>{title}</h1><p>{sub}</p><div className="rule"><span>SI / {code}</span><span>SIEGE INSTITUTE · DEC 2026 · 0.3</span></div></header>}
 function Notice({children}:{children:ReactNode}){return <aside className="notice"><b>i</b><span>{children}</span></aside>}
+
+const SITE_BASE='/siege-institute/';
+const sectionSlugs:Partial<Record<Section,string>>={
+ overview:'',academy:'academy',maps:'maps',players:'pro-settings',research:'research',archive:'archive',
+ competitive:'competitive',tools:'tools',institute:'institute','player-lab':'player-lab','team-hub':'team-hub',
+ 'tactical-lab':'tactical-lab','utility-lab':'utility-lab','match-prep':'match-preparation','vod-studio':'vod-studio',
+ 'performance-lab':'performance-lab',scouting:'player-scouting','competition-centre':'competition-centre',
+ operations:'operations','legal':'legal-notice',privacy:'privacy-policy',cookies:'cookie-policy',
+ terms:'terms-of-use',contact:'contact'
+};
+const slugify=(value:string)=>value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function routeFor(section:Section,mapName='Bank',lessonId=lessons[0].id){
+ if(section==='map-detail')return SITE_BASE+'maps/'+slugify(mapName);
+ if(section==='lesson-detail')return SITE_BASE+'academy/lessons/'+encodeURIComponent(lessonId.toLowerCase());
+ return SITE_BASE+(sectionSlugs[section]??'');
+}
+function readRoute(){
+ const url=new URL(window.location.href);
+ const redirect=url.searchParams.get('redirect');
+ if(redirect&&redirect.startsWith(SITE_BASE)){
+  window.history.replaceState(null,'',redirect);
+ }
+ const path=window.location.pathname;
+ const relative=path.startsWith(SITE_BASE)?path.slice(SITE_BASE.length):path.replace(/^\//,'');
+ const segments=relative.split('/').filter(Boolean);
+ if(segments[0]==='maps'&&segments[1]){
+  const map=maps.find(item=>slugify(item.name)===segments[1]);
+  if(map)return {page:'map-detail' as Section,mapName:map.name,lessonId:lessons[0].id};
+ }
+ if(segments[0]==='academy'&&segments[1]==='lessons'&&segments[2]){
+  const lesson=lessons.find(item=>item.id.toLowerCase()===decodeURIComponent(segments[2]));
+  if(lesson)return {page:'lesson-detail' as Section,mapName:'Bank',lessonId:lesson.id};
+ }
+ const entry=Object.entries(sectionSlugs).find(([,slug])=>slug===segments.join('/'));
+ const page=(entry?.[0]??'overview') as Section;
+ return {page,mapName:'Bank',lessonId:lessons[0].id};
+}
+
 function AppContent(){
  const {session:authSession}=useCloudAuth();
  const [lang,setLang]=useState<Language>(()=>{try{return localStorage.getItem('si_language')==='es'?'es':'en'}catch{return 'en'}});
- const [page,setPage]=useState<Section>('overview');
+ const [page,setPage]=useState<Section>(()=>readRoute().page);
  const [operationsTab,setOperationsTab]=useState<'player'|'team'|'tactics'|'vod'|'events'|'intel'>('player');
  const [q,setQ]=useState('');
  const [filter,setFilter]=useState('All');
  const [menu,setMenu]=useState(false);
  const [openNavGroup,setOpenNavGroup]=useState('foundation');
  const menuButtonRef=useRef<HTMLButtonElement>(null);
- const [selectedMap,setSelectedMap]=useState('Bank');
- const [selectedLesson,setSelectedLesson]=useState(lessons[0].id);
+ const [selectedMap,setSelectedMap]=useState(()=>readRoute().mapName);
+ const [selectedLesson,setSelectedLesson]=useState(()=>readRoute().lessonId);
  const [playerPlatformFilter,setPlayerPlatformFilter]=useState('PC');
  const [playerDataFilter,setPlayerDataFilter]=useState('All');
  const [compareA,setCompareA]=useState('Shaiiko');
@@ -56,10 +94,13 @@ function AppContent(){
  const t=labels[lang];
  const searchable=(values:unknown[])=>{const collect=(value:unknown):string[]=>Array.isArray(value)?value.flatMap(collect):typeof value==='string'?[value,translateText(value,lang)]:[String(value??'')];return values.flatMap(collect).join(' ').toLowerCase()};
  useEffect(()=>{try{localStorage.setItem('si_language',lang)}catch{/* Language preference is optional. */}},[lang]);
- useEffect(()=>{document.title=lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.';document.documentElement.lang=lang;},[lang]);
+ useEffect(()=>{const label=labels[lang][page]??(lang==='es'?'Instituto':'Institute');document.title=page==='overview'?(lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.'):`${label} | Siege Institute`;document.documentElement.lang=lang;},[lang,page]);
+ useEffect(()=>{const syncRoute=()=>{const route=readRoute();setPage(route.page);setSelectedMap(route.mapName);setSelectedLesson(route.lessonId);setOpenNavGroup(navGroups.find(group=>group.items.includes(route.page))?.id??'foundation');setMenu(false);};window.addEventListener('popstate',syncRoute);return()=>window.removeEventListener('popstate',syncRoute);},[]);
  useEffect(()=>{if(!menu)return;const panel=document.getElementById('site-navigation');const getFocusable=()=>Array.from(panel?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]).filter(element=>element.offsetParent!==null);getFocusable()[0]?.focus();const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();setMenu(false);return;}if(event.key==='Tab'){const elements=getFocusable();if(elements.length===0){event.preventDefault();return;}const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}};window.addEventListener('keydown',onKeyDown);const isMobile=window.matchMedia('(max-width: 700px)').matches;const previousOverflow=document.body.style.overflow;if(isMobile)document.body.style.overflow='hidden';return()=>{window.removeEventListener('keydown',onKeyDown);if(isMobile)document.body.style.overflow=previousOverflow;menuButtonRef.current?.focus();};},[menu]);
  const savePracticeSession=()=>{if(!authSession||session.length===0)return;const entry={id:String(Date.now()),date:new Date().toISOString().slice(0,10),focus:sessionFocus,duration:sessionDuration,notes:sessionNotes.trim(),blocks:[...session]};setPracticeHistory(old=>[entry,...old].slice(0,30));setSessionNotes('');};
- const go=(p:Section)=>{setPage(p);setOpenNavGroup(navGroups.find(group=>group.items.includes(p))?.id??'foundation');setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+ const go=(p:Section)=>{setPage(p);window.history.pushState(null,'',routeFor(p,selectedMap,selectedLesson));setOpenNavGroup(navGroups.find(group=>group.items.includes(p))?.id??'foundation');setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+ const openMapDossier=(name:string)=>{setSelectedMap(name);setPage('map-detail');window.history.pushState(null,'',routeFor('map-detail',name,selectedLesson));setMenu(false);window.scrollTo({top:0,behavior:'auto'});};
+ const openLessonDossier=(id:string)=>{setSelectedLesson(id);setPage('lesson-detail');window.history.pushState(null,'',routeFor('lesson-detail',selectedMap,id));setMenu(false);window.scrollTo({top:0,behavior:'auto'});};
  const openWorkspace=(tab:'player'|'team'|'tactics'|'vod'|'events'|'intel')=>{setOperationsTab(tab);go('operations');};
  const filteredResearch=useMemo(()=>research.filter(r=>(filter==='All'||r[3]===filter)&&searchable(r).includes(q.toLowerCase())),[filter,q,lang]);
  const filteredArchive=useMemo(()=>archive.filter(r=>(filter==='All'||r[2]===filter)&&searchable(r).includes(q.toLowerCase())),[filter,q,lang]);
@@ -104,14 +145,14 @@ function AppContent(){
     <section className="block"><small>{lang==='es'?'PROGRESIÓN FORMATIVA':'LEARNING PROGRESSION'}</small>{levels.map((l,i)=><div className="levelrow" key={l[0]}><em>0{i+1}</em><b>{l[0]}<small>{l[1]}</small></b><span>{l[2]}</span></div>)}</section>
     <section className="block"><div className="academy-progress"><div><small>{lang==='es'?'TU PROGRESO':'YOUR PROGRESS'}</small><b>{completedLessons.length} / {lessons.length}</b><span>{Math.round(completedLessons.length/Math.max(lessons.length,1)*100)}% {lang==='es'?'completado':'completed'}</span></div><div className="progress-track"><i style={{width:`${completedLessons.length/Math.max(lessons.length,1)*100}%`}}/></div><button className="quiet-button" onClick={()=>setCompletedLessons([])} disabled={!authSession||completedLessons.length===0}>{lang==='es'?'Reiniciar progreso':'Reset progress'}</button></div>
      <div className="filters"><input aria-label="Search lessons" value={q} onChange={e=>setQ(e.target.value)} placeholder={lang==='es'?'Buscar lección, tema o nivel…':'Search lessons, topics or level…'}/>{['All',...Array.from(new Set(lessons.map(l=>l.track)))].map(f=><button className={filter===f?'chosen':''} key={f} onClick={()=>setFilter(f)}>{f==='All'?t.all:f}</button>)}</div>
-     <div className="academy-lesson-grid">{lessons.filter(l=>(filter==='All'||l.track===filter)&&searchable([l.id,l.title,l.track,l.level,l.objective,l.concepts,l.exercise,l.checkpoint]).includes(q.toLowerCase())).map(l=><article className="academy-lesson-card" key={l.id}><div><small>{l.id} / {l.track.toUpperCase()}</small><span>{l.level} · {l.minutes} MIN</span></div><h3>{l.title}</h3><p>{l.objective}</p><footer><span>{completedLessons.includes(l.id)?(lang==='es'?'COMPLETADA':'COMPLETED'):(lang==='es'?'DOSSIER + EXAMEN':'DOSSIER + TEST')}</span><button className="primary" onClick={()=>{setSelectedLesson(l.id);go('lesson-detail')}}>{lang==='es'?'ABRIR LECCIÓN ↗':'OPEN LESSON ↗'}</button></footer></article>)}</div></section>
+     <div className="academy-lesson-grid">{lessons.filter(l=>(filter==='All'||l.track===filter)&&searchable([l.id,l.title,l.track,l.level,l.objective,l.concepts,l.exercise,l.checkpoint]).includes(q.toLowerCase())).map(l=><article className="academy-lesson-card" key={l.id}><div><small>{l.id} / {l.track.toUpperCase()}</small><span>{l.level} · {l.minutes} MIN</span></div><h3>{l.title}</h3><p>{l.objective}</p><footer><span>{completedLessons.includes(l.id)?(lang==='es'?'COMPLETADA':'COMPLETED'):(lang==='es'?'DOSSIER + EXAMEN':'DOSSIER + TEST')}</span><button className="primary" onClick={()=>openLessonDossier(l.id)}>{lang==='es'?'ABRIR LECCIÓN ↗':'OPEN LESSON ↗'}</button></footer></article>)}</div></section>
     <section className="block"><small>TRAINING SYSTEM / 01</small><h2>Practice with a feedback loop.</h2><div className="cards">{[['01','DIAGNOSE','Find the limiting factor.','Use match notes or VOD evidence to identify one recurring problem.'],['02','DEFINE','Set an observable objective.','Choose one behaviour: clearer callouts, safer spacing, deliberate utility use or better crosshair preparation.'],['03','ISOLATE','Build a focused drill.','Reduce complexity and practise the target skill under repeatable conditions.'],['04','TRANSFER','Apply it in live rounds.','Bring the skill into ranked or scrims and track whether it survives pressure.'],['05','REVIEW','Keep, adjust or discard.','Compare the outcome with the original objective and define the next iteration.']].map(x=><article key={x[0]}><small>{x[0]} / {x[1]}</small><h3>{x[2]}</h3><p>{x[3]}</p></article>)}</div></section>
     <p className="muted">A structured learning path covering mechanics, map intelligence, utility, teamplay, strategy, analysis and competitive performance.</p><Footer t={t} lang={lang} onNavigate={go}/></div>}
 
    {page==='lesson-detail'&&<><LearningDossier lessonId={selectedLesson} lang={lang} onBack={()=>go('academy')}/><Footer t={t} lang={lang} onNavigate={go}/></>}
    {page==='maps'&&<div className="page"><PageHead code="02" section="ARCHIVE / MAP INTELLIGENCE" title={lang==='es'?'Estudia el mapa. Diseña la ronda.':'Know the space. Own the options.'} sub={lang==='es'?'Cada mapa abre un dossier independiente con arquitectura por plantas, objetivos, operadores y doctrina táctica.':'Every map opens a dedicated dossier with floor architecture, objectives, operators and tactical doctrine.'}/>
     <div className="stats"><div><b>{maps.length}</b><small>MAP DOSSIERS</small></div><div><b>02</b><small>ATTACK / DEFENCE</small></div><div><b>Y11S4</b><small>GAME CONTEXT</small></div><div><b>01</b><small>{lang==='es'?'FICHA ABIERTA POR MAPA':'DEDICATED PAGE PER MAP'}</small></div></div>
-    <section className="block"><div className="filters"><input aria-label="Search maps" value={q} onChange={e=>setQ(e.target.value)} placeholder={lang==='es'?'Buscar mapa…':'Search maps…'}/>{['All',...Array.from(new Set(maps.map(m=>m.group)))].map(g=><button className={filter===g?'chosen':''} key={g} onClick={()=>setFilter(g)}>{g==='All'?t.all:g}</button>)}</div><div className="mapgrid">{filteredMaps.map(m=><button className="mapcard mapcard-open" key={m.name} onClick={()=>{setSelectedMap(m.name);go('map-detail')}}><small>{m.group}</small><b>{m.name}</b><span>{m.status}</span><strong>{lang==='es'?'ABRIR DOSSIER ↗':'OPEN DOSSIER ↗'}</strong></button>)}</div>{!filteredMaps.length&&<p className="empty-state" role="status">No maps match this search or filter.</p>}</section>
+    <section className="block"><div className="filters"><input aria-label="Search maps" value={q} onChange={e=>setQ(e.target.value)} placeholder={lang==='es'?'Buscar mapa…':'Search maps…'}/>{['All',...Array.from(new Set(maps.map(m=>m.group)))].map(g=><button className={filter===g?'chosen':''} key={g} onClick={()=>setFilter(g)}>{g==='All'?t.all:g}</button>)}</div><div className="mapgrid">{filteredMaps.map(m=><button className="mapcard mapcard-open" key={m.name} onClick={()=>openMapDossier(m.name)}><small>{m.group}</small><b>{m.name}</b><span>{m.status}</span><strong>{lang==='es'?'ABRIR DOSSIER ↗':'OPEN DOSSIER ↗'}</strong></button>)}</div>{!filteredMaps.length&&<p className="empty-state" role="status">No maps match this search or filter.</p>}</section>
     <Footer t={t} lang={lang} onNavigate={go}/></div>}
    {page==='map-detail'&&<><MapDossier map={activeMap} lang={lang} onBack={()=>go('maps')}/><Footer t={t} lang={lang} onNavigate={go}/></>}
    {page==='players'&&<div className="page"><PageHead code="03" section="PLAYER REFERENCE / PUBLIC SETTINGS" title="Study the setup. Not the myth." sub="A 52-player directory covering professional and featured-player PC settings, ADS values and display configurations."/>
