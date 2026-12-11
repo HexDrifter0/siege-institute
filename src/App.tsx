@@ -6,7 +6,7 @@ import LegalPage from './LegalPage';
 import { archive, attackingRoles, bankOperatorGuides, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
 import { localizeTree, translateText, type Language } from './i18n';
 
-const crestSrc = `${import.meta.env.BASE_URL}siege-institute-crest.svg`;
+const crestSrc = '/siege-institute/siege-institute-crest.svg';
 
 const navGroups: {id:string;title:{en:string;es:string};items:Section[]}[] = [
  {id:'foundation',title:{en:'FOUNDATION',es:'FUNDAMENTOS'},items:['overview','academy','maps','research','archive']},
