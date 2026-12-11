@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import './PerformanceWorkbench.css';
 import { localizeTree, type Language } from './i18n';
-import { useWorkspaceState } from './CloudAuth';
+import { useCloudAuth, useWorkspaceState } from './CloudAuth';
 
 type VodEvent = {
   id: string;
