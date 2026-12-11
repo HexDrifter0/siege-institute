@@ -94,6 +94,7 @@ npm run preview
 - [Public player settings dataset](docs/PLAYER-SETTINGS-DATASET.md)
 - [Content operations](docs/CONTENT-OPERATIONS.md)
 - [Release QA checklist](docs/RELEASE-QA-CHECKLIST.md)
+- [VOD review and local data backup guide](docs/VOD-REVIEW-AND-LOCAL-BACKUP.md)
 
 ## Independence and intellectual property
 
