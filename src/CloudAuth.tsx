@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react';
 import { createClient, type Session } from '@supabase/supabase-js';
 
 const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || 'https://gxqsyjqvzgugivwnwxgz.supabase.co';
@@ -158,11 +158,38 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [profile, setProfile] = useState({ username: '', gamerTag: '', platform: 'PC' });
+  const [profileReady, setProfileReady] = useState(false);
+  const [profileBusy, setProfileBusy] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const es = lang === 'es';
   const user = session?.user;
   const redirectTo = 'https://hexdrifter0.github.io/siege-institute/';
+
+  useEffect(() => {
+    if (!user || !supabase) { setProfileReady(false); return; }
+    let active = true;
+    setProfileReady(false);
+    void (async () => {
+      try {
+        const { data, error } = await supabase.from('profiles').select('username,gamer_tag,platform').eq('id', user.id).maybeSingle();
+        if (!active) return;
+        if (error) {
+          setMessage(es ? 'No se pudo cargar el perfil. Inténtalo de nuevo.' : 'Could not load your profile. Please try again.');
+          setProfileReady(true);
+          return;
+        }
+        const next = { username: data?.username ?? '', gamerTag: data?.gamer_tag ?? '', platform: data?.platform ?? 'PC' };
+        setProfile(next);
+        setProfileReady(true);
+        if (!next.username) setOpen(true);
+      } catch {
+        if (active) { setMessage(es ? 'No se pudo cargar el perfil.' : 'Could not load your profile.'); setProfileReady(true); }
+      }
+    })();
+    return () => { active = false; };
+  }, [user?.id]);
 
   useEffect(() => {
     if (!open) return;
@@ -195,12 +222,6 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
     const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
     if (error) { setMessage(error.message); setBusy(false); }
   };
-  const signInApple = async () => {
-    if (!supabase) return;
-    setBusy(true); setMessage('');
-    const { error } = await supabase.auth.signInWithOAuth({ provider: 'apple', options: { redirectTo } });
-    if (error) { setMessage(error.message); setBusy(false); }
-  };
   const sendMagicLink = async () => {
     if (!supabase || !email.trim()) return;
     setBusy(true); setMessage('');
@@ -211,6 +232,31 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
     setBusy(false);
     setMessage(error ? error.message : (es ? 'Revisa tu correo: hemos enviado un enlace de acceso.' : 'Check your inbox: a sign-in link has been sent.'));
   };
+  const saveProfile = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!supabase || !user) return;
+    const username = profile.username.trim();
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+      setMessage(es ? 'El usuario debe tener entre 3 y 20 caracteres: letras, números o _.': 'Username must be 3–20 characters using letters, numbers or _.');
+      return;
+    }
+    setProfileBusy(true); setMessage('');
+    const { error } = await supabase.from('profiles').upsert({
+      id: user.id, username, display_name: username,
+      gamer_tag: profile.gamerTag.trim() || null,
+      platform: profile.platform,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'id' });
+    setProfileBusy(false);
+    if (error) {
+      const duplicate = error.code === '23505' || /profiles_username_unique_ci|duplicate key/i.test(error.message);
+      setMessage(duplicate ? (es ? 'Ese nombre de usuario ya está ocupado. Prueba otro.' : 'That username is already taken. Try another.') : error.message);
+      return;
+    }
+    setProfile(current => ({ ...current, username }));
+    setMessage(es ? 'Perfil guardado correctamente.' : 'Profile saved successfully.');
+  };
+
   const signOut = async () => {
     if (!supabase) return;
     setBusy(true);
@@ -222,7 +268,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
 
   return <div className="account-control">
     <button ref={triggerRef} className="account-trigger" type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-haspopup="dialog">
-      <span className="account-dot" />{user ? (user.email ?? (es ? 'Cuenta activa' : 'Account active')) : (es ? 'Iniciar sesión' : 'Sign in')}
+      <span className="account-dot" />{user ? (profile.username || (es ? 'Mi cuenta' : 'My account')) : (es ? 'Iniciar sesión' : 'Sign in')}
     </button>
     {open && createPortal(<div className="account-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false); }}>
       <section ref={dialogRef} className="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
@@ -233,8 +279,16 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
         </div>
         {!supabase && <p className="account-message">{es ? 'La conexión cloud todavía no está configurada en el despliegue.' : 'Cloud connection is not configured in this deployment yet.'}</p>}
         {user ? <>
-          <p className="account-copy">{es ? 'Has iniciado sesión. Tus espacios personales se guardan en la nube y se sincronizan entre dispositivos.' : 'You are signed in. Your personal workspaces are stored in the cloud and synced across devices.'}</p>
+          <p className="account-copy">{es ? 'Tu identidad de jugador se guarda en tu cuenta y se reconoce automáticamente cada vez que vuelvas a entrar.' : 'Your player identity is saved to your account and recognised automatically whenever you sign in again.'}</p>
           <p className="account-email">{user.email}</p>
+          {!profileReady ? <p className="account-sync">{es ? 'Cargando perfil…' : 'Loading profile…'}</p> : <form className="account-profile-form" onSubmit={saveProfile}>
+            <label className="account-email-label">{es ? 'Usuario de Siege Institute' : 'Siege Institute username'}<input required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoComplete="nickname" value={profile.username} onChange={event => setProfile(current => ({ ...current, username: event.target.value }))} placeholder="YourPlayerName" /></label>
+            <small className="account-footnote">{es ? 'Único · 3–20 caracteres · letras, números y guion bajo.' : 'Unique · 3–20 characters · letters, numbers and underscores.'}</small>
+            <label className="account-email-label">{es ? 'Ubisoft ID / nombre en Siege (opcional)' : 'Ubisoft ID / Siege name (optional)'}<input maxLength={64} autoComplete="off" value={profile.gamerTag} onChange={event => setProfile(current => ({ ...current, gamerTag: event.target.value }))} placeholder="Ubisoft username" /></label>
+            <small className="account-footnote">{es ? 'Se asocia a tu perfil, pero no verifica la titularidad ni inicia sesión en Ubisoft.' : 'This links the name to your profile; it does not verify ownership or sign in to Ubisoft.'}</small>
+            <label className="account-email-label">{es ? 'Plataforma' : 'Platform'}<select value={profile.platform} onChange={event => setProfile(current => ({ ...current, platform: event.target.value }))}><option>PC</option><option>PlayStation</option><option>Xbox</option></select></label>
+            <button className="account-action account-email-submit" type="submit" disabled={profileBusy || !profile.username.trim()}>{profileBusy ? (es ? 'Guardando…' : 'Saving…') : (es ? 'Guardar identidad' : 'Save player identity')}</button>
+          </form>}
           <p className="account-sync"><span className="account-dot" />{workspaceReady ? (es ? 'Espacio sincronizado' : 'Workspace synced') : (es ? 'Sincronizando datos…' : 'Syncing workspace…')}</p>
           {syncError && <p className="account-error">{syncError}</p>}
           <button className="account-action" type="button" onClick={signOut} disabled={busy}>{busy ? '…' : (es ? 'Cerrar sesión' : 'Sign out')}</button>
@@ -242,7 +296,6 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
           <p className="account-copy">{es ? 'El contenido público sigue abierto. Inicia sesión para guardar tu progreso y tus espacios personales en la nube.' : 'Public content stays open. Sign in to save your progress and personal workspaces to the cloud.'}</p>
           <div className="account-provider-grid">
             <button className="account-action account-google" type="button" onClick={signInGoogle} disabled={!supabase || busy}><span className="provider-g" aria-hidden="true">G</span>{es ? 'Continuar con Google' : 'Continue with Google'}</button>
-            <button className="account-action account-apple" type="button" onClick={signInApple} disabled={!supabase || busy}><span className="provider-apple" aria-hidden="true">●</span>{es ? 'Continuar con Apple' : 'Continue with Apple'}</button>
           </div>
           <div className="account-divider"><span>{es ? 'O CON TU CORREO' : 'OR CONTINUE WITH EMAIL'}</span></div>
           <label className="account-email-label">{es ? 'Dirección de correo' : 'Email address'}<input type="email" autoComplete="email" autoFocus value={email} onChange={event => setEmail(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && email.includes('@') && !busy) void sendMagicLink(); }} placeholder="you@example.com" /></label>
