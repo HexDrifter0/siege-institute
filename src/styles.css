@@ -897,3 +897,15 @@ body{background:#10171b!important;color:#edf2eb}
 .division-actions button em{align-self:end;color:#d9c28d;font:8px ui-monospace,monospace;font-style:normal}
 .session-config label>span{display:block;color:#b6c2b8;font:9px ui-monospace,monospace;letter-spacing:.06em}
 @media(max-width:700px){.division-actions{grid-template-columns:1fr}}
+
+
+/* Player identity profile form */
+.account-provider-grid{grid-template-columns:1fr}
+.account-profile-form{display:grid;gap:7px;margin:12px 0 18px}
+.account-modal .account-profile-form .account-email-label{display:grid;gap:8px;margin:9px 0 3px}
+.account-modal .account-profile-form input,
+.account-modal .account-profile-form select{display:block;width:100%;min-height:46px;margin:0;padding:12px 13px;border:1px solid rgba(185,154,97,.32);border-radius:5px;background:#0d130f;color:#f4f0e5;font:13px system-ui;letter-spacing:normal;text-transform:none}
+.account-modal .account-profile-form input:focus,
+.account-modal .account-profile-form select:focus{border-color:var(--signal);outline:2px solid rgba(208,180,119,.16);outline-offset:1px}
+.account-profile-form .account-footnote{margin:0 0 7px;color:#8f9b8e;line-height:1.55}
+.account-profile-form .account-action{margin-top:12px}
