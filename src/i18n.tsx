@@ -860,6 +860,15 @@ Object.assign(es, {
   'Dokkaebi · Jackal · Lion · Deimos (depending on bans and context)':'Dokkaebi · Jackal · Lion · Deimos (según vetos y contexto)',
   'Nomad · Gridlock · Zero · operators with claymores (context-dependent)':'Nomad · Gridlock · Zero · operadores con claymores (según el contexto)'
 });
+Object.assign(es, {
+  '01 / PURPOSE':'01 / PROPÓSITO',
+  '02 / EXPLORE THE INSTITUTE':'02 / EXPLORA EL INSTITUTO',
+  '03 / PLAYER DEVELOPMENT':'03 / DESARROLLO DEL JUGADOR',
+  '04 / RESEARCH INTEGRITY':'04 / INTEGRIDAD DE LA INVESTIGACIÓN',
+  '05 / QUICK ACCESS':'05 / ACCESO RÁPIDO',
+  'INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM':'PLATAFORMA INDEPENDIENTE DE CONOCIMIENTO COMPETITIVO',
+  'INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM':'PROYECTO INDEPENDIENTE · PLATAFORMA DE CONOCIMIENTO COMPETITIVO'
+});
 const en: Record<string, string> = {
   'Prioriza apertura y control vertical. La actualización Y11S4 añadió una entrada de atacante detrás del edificio, cobertura exterior y cambios en las posiciones defensivas de segunda planta.':'Prioritise hard breach and vertical control. The Y11S4 update added an attacker entrance behind the building, exterior cover and changes to second-floor defensive positions.',
   'Abre una pared principal con Ace o Thermite; reserva Hibana para trampillas y Buck para presión vertical. Dokkaebi ayuda a localizar defensores antes de entrar.':'Open a main wall with Ace or Thermite; save Hibana for hatches and Buck for vertical pressure. Dokkaebi helps locate defenders before entry.',
