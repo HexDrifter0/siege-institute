@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Siege Institute</title>
+  </head>
+  <body>
+    <script>
+      (function () {
+        var base = '/siege-institute/';
+        var requested = window.location.pathname + window.location.search + window.location.hash;
+        if (!window.location.pathname.startsWith(base)) {
+          window.location.replace(base);
+          return;
+        }
+        window.location.replace(base + '?redirect=' + encodeURIComponent(requested));
+      })();
+    </script>
+    <noscript>Open <a href="/siege-institute/">Siege Institute</a> with JavaScript enabled.</noscript>
+  </body>
+</html>
