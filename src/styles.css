@@ -457,3 +457,22 @@ button,a{touch-action:manipulation}
 .sidebar nav button{flex:none}
 .side-foot{flex:none}
 @media(max-width:700px){.sidebar{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.side-label{margin-top:38px}}
+
+/* Navigation v2: bounded independent scroll area for desktop and touch screens. */
+.sidebar{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.sidebar>.brand,.sidebar>.side-label,.sidebar>.side-foot{flex:0 0 auto}
+.sidebar nav{display:flex;flex:1 1 0;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:14px;min-height:0;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable;padding:4px 5px 20px 0}
+.sidebar nav .nav-group{display:flex;flex:0 0 auto;flex-direction:column;gap:4px}
+.sidebar nav .nav-group-label{display:block;padding:7px 10px 3px;color:#71837b;font:8px ui-monospace,monospace;letter-spacing:.16em}
+.sidebar nav button{flex:0 0 auto;width:100%;height:auto;min-height:44px;white-space:normal}
+.sidebar nav::-webkit-scrollbar{width:5px}
+.sidebar nav::-webkit-scrollbar-thumb{background:rgba(112,225,209,.42);border-radius:8px}
+.side-foot{margin-top:10px;flex:0 0 auto}
+@media(max-width:700px){
+ .sidebar{position:fixed;top:0;bottom:0;left:0;height:100dvh;max-height:100dvh;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ .sidebar nav{flex:1 1 0;min-height:0;max-height:none;overflow-y:scroll;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:28px}
+ .sidebar nav button{min-height:46px;padding-top:12px;padding-bottom:12px}
+ .sidebar nav .nav-group-label{padding-top:10px}
+ .side-foot{margin-top:8px}
+}
+.nav-group-label{user-select:none}
