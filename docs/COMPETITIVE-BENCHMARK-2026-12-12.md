@@ -61,7 +61,7 @@ For every new workflow:
 
 The live README and architecture document describe a React 18 + TypeScript + Vite static client deployed through GitHub Pages. The current public application has browser-local learning progress, practice history, VOD notes and JSON backup. Supabase/Auth, cloud persistence, live game-data synchronisation, CMS and team moderation are explicitly outside the deployed runtime. The roadmap requires a dedicated approved Supabase project, migrations, RLS/grants and integration tests before that boundary changes.
 
-The navigation currently exposes Academy, maps, player references, research, archive, individual development, team/operations and competitive intelligence sections. The last commit on main (7 December? verify exact date in GitHub before citing in a release note) adds study manuals and hierarchical navigation. This benchmark does not assert that every listed screen has passed end-to-end QA.
+The navigation currently exposes Academy, maps, player references, research, archive, individual development, team/operations and competitive intelligence sections. The latest observed commit on main is dated 11 December 2026 and adds study manuals plus hierarchical navigation. This benchmark does not assert that every listed screen has passed end-to-end QA.
 
 ## Backlog (ranked)
 
