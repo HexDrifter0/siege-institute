@@ -1,6 +1,4 @@
 import { useMemo, useState } from 'react';
-import { bankOperatorGuides } from './data';
-
 type MapRecord = {
   name: string; group: string; status: string; detail: string; attack: string; defence: string;
   attackPicks?: string[]; defencePicks?: string[]; plan?: string; commonError?: string;
@@ -74,7 +72,6 @@ export default function MapDossier({ map, lang, onBack }: Props) {
   const activeSite = bankSites.find(site => site.id === siteId) || bankSites[0];
   const title = lang === 'es' ? 'DOSSIER DE MAPA' : 'MAP DOSSIER';
   const externalMapUrl = isBank ? 'https://r6coach.com/maps/bank/' : 'https://r6maps.org/';
-  const floorNames = lang === 'es' ? ['Azotea', '2.ª planta', '1.ª planta', 'Sótano'] : ['Roof', '2F', '1F', 'Basement'];
 
   return <div className="page map-dossier-page">
     <div className="map-dossier-top">
@@ -102,7 +99,7 @@ export default function MapDossier({ map, lang, onBack }: Props) {
         <h3>{lang === 'es' ? 'Consulta la geometría de este mapa' : 'Explore this map’s geometry'}</h3>
         <p>{lang === 'es' ? 'La ficha conserva las referencias tácticas y operadores del mapa. El visor externo permite consultar planos interactivos cuando el mapa está disponible.' : 'This dossier keeps the map’s tactical references and operator picks together. The external viewer provides interactive floor plans where the map is supported.'}</p>
         <a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR MAPAS INTERACTIVOS ↗' : 'OPEN INTERACTIVE MAPS ↗'}</a>
-        <div className="floor-tabs floor-tabs-static">{floorNames.map(name => <span key={name}>{name}</span>)}</div>
+        <small className="map-floor-note">{lang === 'es' ? 'Los niveles y las conexiones varían según el mapa. Consulta el visor para ver su geometría exacta.' : 'Floor count and connections vary by map. Use the viewer for exact geometry.'}</small>
       </div>}
     </section>
 
