@@ -879,6 +879,13 @@ Object.assign(es, {
 });
 Object.assign(es, {'TRAINING SYSTEM / 01':'SISTEMA DE ENTRENAMIENTO / 01'});
 
+Object.assign(es, {
+  'Information':'Información',
+  'Positioning':'Posicionamiento',
+  'Decision':'Decisión',
+  'Communication':'Comunicación',
+  'Trade':'Intercambio'
+});
 const en: Record<string, string> = {
   'Prioriza apertura y control vertical. La actualización Y11S4 añadió una entrada de atacante detrás del edificio, cobertura exterior y cambios en las posiciones defensivas de segunda planta.':'Prioritise hard breach and vertical control. The Y11S4 update added an attacker entrance behind the building, exterior cover and changes to second-floor defensive positions.',
   'Abre una pared principal con Ace o Thermite; reserva Hibana para trampillas y Buck para presión vertical. Dokkaebi ayuda a localizar defensores antes de entrar.':'Open a main wall with Ace or Thermite; save Hibana for hatches and Buck for vertical pressure. Dokkaebi helps locate defenders before entry.',
