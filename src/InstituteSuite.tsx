@@ -22,6 +22,7 @@ const tabs = [
 ] as const;
 export default function InstituteSuite({lang,initialTab='player'}:{lang:Lang;initialTab?:'player'|'team'|'tactics'|'vod'|'events'|'intel'}) {
  const es=lang==='es';
+ const {session,workspaceReady}=useCloudAuth();
  const [tab,setTab]=useState<(typeof tabs)[number]['id']>(initialTab);
  const [player,setPlayer]=useWorkspaceState<PlayerRecord>('si_player_lab',()=>readStore('si_player_lab',initialPlayer));
  const [roster,setRoster]=useWorkspaceState<RosterMember[]>('si_team_roster',()=>readStore('si_team_roster',[]));
