@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import './InstituteSuite.css';
 
 type Lang = 'en' | 'es';
@@ -48,7 +48,7 @@ export default function InstituteSuite({lang}:{lang:Lang}) {
   if(!items.length)items.push({title:es?'Mantén la consistencia':'Maintain consistency',why:es?'No hay alertas según los valores introducidos; no equivale a una auditoría de partida.':'No alerts from the values entered; this is not a match audit.',drill:es?'Registra 3 partidas más y compara los cambios antes de modificar tu rutina.':'Log three more matches and compare changes before adjusting your routine.',priority:'LOW'});
   return items;
  },[player,es]);
- const savePlayer=(e:React.FormEvent)=>{e.preventDefault();setPlayer(p=>({...p,updated:new Date().toLocaleDateString(es?'es-ES':'en-GB')}));};
+ const savePlayer=(e:FormEvent)=>{e.preventDefault();setPlayer(p=>({...p,updated:new Date().toLocaleDateString(es?'es-ES':'en-GB')}));};
  const addMember=(e:React.FormEvent)=>{e.preventDefault();if(!name.trim())return;setRoster(v=>[...v,{id:uid(),name:name.trim(),role,availability:'Available'}]);setName('');};
  const addVod=(e:React.FormEvent)=>{e.preventDefault();if(!vNote.trim())return;setVod(v=>[{id:uid(),map:vMap,round:vRound,timestamp:vTime,category:vCategory,note:vNote.trim(),action:vAction.trim()},...v]);setVNote('');setVAction('');};
  const addStrategy=(e:React.FormEvent)=>{e.preventDefault();if(!strategyTitle.trim()||!strategyNotes.trim())return;setStrategies(v=>[{id:uid(),map,site,side,title:strategyTitle.trim(),notes:strategyNotes.trim()},...v]);setStrategyTitle('');setStrategyNotes('');};
