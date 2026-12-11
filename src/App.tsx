@@ -3,7 +3,7 @@ import PerformanceWorkbench from './PerformanceWorkbench';
 import InstituteSuite from './InstituteSuite';
 import DivisionPage from './DivisionPage';
 import LegalPage from './LegalPage';
-import { archive, attackingRoles, bankOperatorGuides, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
+import { archive, bankOperatorGuides, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
 import { localizeTree, translateText, type Language } from './i18n';
 
 const crestSrc = '/siege-institute/siege-institute-crest.svg';
