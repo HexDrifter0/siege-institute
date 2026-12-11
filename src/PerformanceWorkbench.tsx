@@ -55,25 +55,6 @@ function isValidVodReview(value: unknown): value is VodReview {
     item.events.every(isValidVodEvent);
 }
 
-function readReviews(): VodReview[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(VOD_KEY) || '[]');
-    if (!Array.isArray(value)) return [];
-    return value.filter(isValidVodReview).slice(0, MAX_REVIEWS);
-  } catch {
-    return [];
-  }
-}
-
-function readArray(key: string): unknown[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(key) || '[]');
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
-  }
-}
-
 function isValidBackup(value: unknown): value is {
   schemaVersion: number;
   data: { completedLessons: unknown[]; practiceHistory: unknown[]; vodReviews: VodReview[] };
@@ -128,9 +109,9 @@ function downloadBackup(reviews: VodReview[], completedLessons: unknown[], pract
 
 export default function PerformanceWorkbench({lang}:{lang:Language}) {
   const {session,workspaceReady}=useCloudAuth();
-  const [reviews, setReviews] = useWorkspaceState<VodReview[]>(VOD_KEY, readReviews);
-  const [completedLessons, setCompletedLessons] = useWorkspaceState<unknown[]>(COMPLETED_KEY, () => readArray(COMPLETED_KEY));
-  const [practiceHistory, setPracticeHistory] = useWorkspaceState<unknown[]>(HISTORY_KEY, () => readArray(HISTORY_KEY));
+  const [reviews, setReviews] = useWorkspaceState<VodReview[]>(VOD_KEY, []);
+  const [completedLessons, setCompletedLessons] = useWorkspaceState<unknown[]>(COMPLETED_KEY, []);
+  const [practiceHistory, setPracticeHistory] = useWorkspaceState<unknown[]>(HISTORY_KEY, []);
   const [selectedId, setSelectedId] = useState('');
   const [map, setMap] = useState('Bank');
   const [mode, setMode] = useState('Ranked');
@@ -211,7 +192,7 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
       const parsed: unknown = JSON.parse(await file.text());
       if (!isValidBackup(parsed)) throw new Error('This file is not a valid Siege Institute backup (schema v1).');
       const data = parsed.data;
-      if (!window.confirm('Importing this backup will replace the academy progress, practice history and VOD reviews currently stored in this browser. Continue?')) return;
+      if (!window.confirm('Importing this backup will replace the academy progress, practice history and VOD reviews in your account workspace. Continue?')) return;
       setCompletedLessons(data.completedLessons);
       setPracticeHistory(data.practiceHistory);
       setReviews(data.vodReviews);
@@ -230,11 +211,11 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
   return <>{localizeTree(<section className="block performance-workbench">
     <small>PERFORMANCE WORKBENCH / 01 · MANUAL VOD REVIEW</small>
     <h2>Turn rounds into evidence.</h2>
-    <p className="muted">Build a match review, annotate decisive moments and convert observations into specific practice actions. Signed-in workspaces sync to your account; guest work remains on this device. No video is uploaded.</p>
+    <p className="muted">Build a match review, annotate decisive moments and convert observations into specific practice actions. Your private account workspace syncs across devices. No video is uploaded.</p>
     <div className="workbench-stats">
       <div><b>{reviews.length}</b><span>REVIEWS</span></div>
       <div><b>{eventCount}</b><span>TIMELINE ENTRIES</span></div>
-      <div><b>WORKSPACE</b><span>ACCOUNT / GUEST</span></div>
+      <div><b>CLOUD</b><span>ACCOUNT SYNC</span></div>
     </div>
 
     <div className="vod-layout">
@@ -287,7 +268,7 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
     </div>
 
     <div className="backup-panel">
-      <div><small>DATA PORTABILITY / 02</small><h3>Your progress belongs to you.</h3><p>Export academy completion, practice history and VOD reviews to a JSON backup. Importing replaces the current local data on this device.</p></div>
+      <div><small>DATA PORTABILITY / 02</small><h3>Your progress belongs to you.</h3><p>Export academy completion, practice history and VOD reviews to a JSON backup. Importing replaces the current account workspace records.</p></div>
       <div className="backup-actions"><button type="button" className="quiet-button" onClick={() => downloadBackup(reviews, completedLessons, practiceHistory)}>Export backup ↓</button><button type="button" className="quiet-button" onClick={() => fileRef.current?.click()}>Import backup ↑</button><input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event.target.files?.[0])} /></div>
     </div>
     <p className="vod-footnote">Privacy note: reviews and backups remain under your control. Signed-in notes and progress are stored in your private account workspace; match footage is never uploaded.</p>
