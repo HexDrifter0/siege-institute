@@ -159,7 +159,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
   const [busy, setBusy] = useState(false);
   const es = lang === 'es';
   const user = session?.user;
-  const redirectTo = typeof window !== 'undefined' ? window.location.origin + import.meta.env.BASE_URL : undefined;
+  const redirectTo = 'https://hexdrifter0.github.io/siege-institute/';
 
   const signInGoogle = async () => {
     if (!supabase) return;
