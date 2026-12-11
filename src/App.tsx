@@ -5,6 +5,7 @@ import DivisionPage from './DivisionPage';
 import LegalPage from './LegalPage';
 import { archive, bankOperatorGuides, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
 import { localizeTree, translateText, type Language } from './i18n';
+import { AccountControl, AuthWorkspaceProvider, useWorkspaceState } from './CloudAuth';
 
 const crestSrc = '/siege-institute/siege-institute-crest.svg';
 
@@ -22,7 +23,7 @@ const labels: Record<'en'|'es',Record<string,string>> = {
 function Footer({t,lang,onNavigate}:{t:Record<string,string>;lang:Language;onNavigate:(section:Section)=>void}){return <>{localizeTree(<footer className="footer"><div className="footer-identity"><img className="crest" src={crestSrc} alt="" aria-hidden="true"/><b>SIEGE INSTITUTE</b></div><p>{t.disclaimer}</p><nav className="footer-legal" aria-label={lang==='es'?'Información legal':'Legal information'}><small>{lang==='es'?'INFORMACIÓN':'INFORMATION'}</small><button onClick={()=>onNavigate('legal')}>{lang==='es'?'Aviso legal':'Legal notice'}</button><button onClick={()=>onNavigate('privacy')}>{lang==='es'?'Política de privacidad':'Privacy policy'}</button><button onClick={()=>onNavigate('cookies')}>{lang==='es'?'Política de cookies':'Cookie policy'}</button><button onClick={()=>onNavigate('terms')}>{lang==='es'?'Condiciones de uso':'Terms of use'}</button><button onClick={()=>onNavigate('contact')}>{lang==='es'?'Contacto':'Contact'}</button></nav><small className="footer-copyright">© {new Date().getFullYear()} · INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM</small></footer>,lang)}</>}
 function PageHead({code,section,title,sub}:{code:string;section:string;title:string;sub:string}){return <header className="pagehead"><small>{code} / {section}</small><h1>{title}</h1><p>{sub}</p><div className="rule"><span>SI / {code}</span><span>SIEGE INSTITUTE · DEC 2026 · 0.3</span></div></header>}
 function Notice({children}:{children:ReactNode}){return <aside className="notice"><b>i</b><span>{children}</span></aside>}
-export default function App(){
+function AppContent(){
  const [lang,setLang]=useState<Language>(()=>{try{return localStorage.getItem('si_language')==='es'?'es':'en'}catch{return 'en'}});
  const [page,setPage]=useState<Section>('overview');
  const [operationsTab,setOperationsTab]=useState<'player'|'team'|'tactics'|'vod'|'events'|'intel'>('player');
@@ -40,8 +41,8 @@ export default function App(){
  const [sens,setSens]=useState(8);
  const [mult,setMult]=useState(0.02);
  const [session,setSession]=useState(['Mechanics','Decision-making','Team execution','Review']);
- const [completedLessons,setCompletedLessons]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('si_completed_lessons')||'[]')}catch{return []}});
- const [practiceHistory,setPracticeHistory]=useState<{id:string;date:string;focus:string;duration:number;notes:string;blocks:string[]}[]>(()=>{try{return JSON.parse(localStorage.getItem('si_practice_history')||'[]')}catch{return []}});
+ const [completedLessons,setCompletedLessons]=useWorkspaceState<string[]>('si_completed_lessons',()=>{try{return JSON.parse(localStorage.getItem('si_completed_lessons')||'[]')}catch{return []}});
+ const [practiceHistory,setPracticeHistory]=useWorkspaceState<{id:string;date:string;focus:string;duration:number;notes:string;blocks:string[]}[]>('si_practice_history',()=>{try{return JSON.parse(localStorage.getItem('si_practice_history')||'[]')}catch{return []}});
  const [sessionDuration,setSessionDuration]=useState(60);
  const [sessionFocus,setSessionFocus]=useState('Ranked consistency');
  const [sessionNotes,setSessionNotes]=useState('');
@@ -50,8 +51,6 @@ export default function App(){
  useEffect(()=>{try{localStorage.setItem('si_language',lang)}catch{/* Language preference is optional. */}},[lang]);
  useEffect(()=>{document.title=lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.';document.documentElement.lang=lang;},[lang]);
  useEffect(()=>{if(!menu)return;const panel=document.getElementById('site-navigation');const getFocusable=()=>Array.from(panel?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]).filter(element=>element.offsetParent!==null);getFocusable()[0]?.focus();const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();setMenu(false);return;}if(event.key==='Tab'){const elements=getFocusable();if(elements.length===0){event.preventDefault();return;}const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}};window.addEventListener('keydown',onKeyDown);const isMobile=window.matchMedia('(max-width: 700px)').matches;const previousOverflow=document.body.style.overflow;if(isMobile)document.body.style.overflow='hidden';return()=>{window.removeEventListener('keydown',onKeyDown);if(isMobile)document.body.style.overflow=previousOverflow;menuButtonRef.current?.focus();};},[menu]);
- useEffect(()=>{try{localStorage.setItem('si_completed_lessons',JSON.stringify(completedLessons));}catch{/* Storage may be disabled by the browser. */}},[completedLessons]);
- useEffect(()=>{try{localStorage.setItem('si_practice_history',JSON.stringify(practiceHistory));}catch{/* Storage may be disabled by the browser. */}},[practiceHistory]);
  const savePracticeSession=()=>{if(session.length===0)return;const entry={id:String(Date.now()),date:new Date().toISOString().slice(0,10),focus:sessionFocus,duration:sessionDuration,notes:sessionNotes.trim(),blocks:[...session]};setPracticeHistory(old=>[entry,...old].slice(0,30));setSessionNotes('');};
  const go=(p:Section)=>{setPage(p);setOpenNavGroup(navGroups.find(group=>group.items.includes(p))?.id??'foundation');setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
  const openWorkspace=(tab:'player'|'team'|'tactics'|'vod'|'events'|'intel')=>{setOperationsTab(tab);go('operations');};
@@ -74,7 +73,7 @@ export default function App(){
   </aside>
   {menu&&<button className="menu-backdrop" type="button" aria-label={lang==='es'?'Cerrar menú':'Close navigation'} onClick={()=>setMenu(false)}/>}
   <main id="main-content" key={page}>
-   <div className="top"><button className="mobilebrand" onClick={()=>go('overview')}><img className="crest" src={crestSrc} alt="" aria-hidden="true"/> SIEGE INSTITUTE</button><button ref={menuButtonRef} className="hamb" type="button" aria-label={menu?(lang==='es'?'Cerrar menú':'Close navigation'):(lang==='es'?'Abrir menú':'Open navigation')} aria-controls="site-navigation" aria-expanded={menu} onClick={()=>setMenu(open=>!open)}><span aria-hidden="true">{menu?'×':'☰'}</span></button><span>INSTITUTE <i>/</i> {navLabel(page).toUpperCase()}</span><div><small>FOUNDATION 0.3</small><button className="lang" onClick={()=>setLang(lang==='en'?'es':'en')}>{lang.toUpperCase()} ↗</button></div></div>
+   <div className="top"><button className="mobilebrand" onClick={()=>go('overview')}><img className="crest" src={crestSrc} alt="" aria-hidden="true"/> SIEGE INSTITUTE</button><button ref={menuButtonRef} className="hamb" type="button" aria-label={menu?(lang==='es'?'Cerrar menú':'Close navigation'):(lang==='es'?'Abrir menú':'Open navigation')} aria-controls="site-navigation" aria-expanded={menu} onClick={()=>setMenu(open=>!open)}><span aria-hidden="true">{menu?'×':'☰'}</span></button><span>INSTITUTE <i>/</i> {navLabel(page).toUpperCase()}</span><div><small>FOUNDATION 0.3</small><button className="lang" onClick={()=>setLang(lang==='en'?'es':'en')}>{lang.toUpperCase()} ↗</button><AccountControl lang={lang}/></div></div>
 
    {['player-lab','team-hub','tactical-lab','utility-lab','match-prep','performance-lab','scouting','competition-centre'].includes(page)&&<DivisionPage section={page} lang={lang} onNavigate={go} onOpenWorkspace={openWorkspace}/>}
    {page==='vod-studio'&&<><DivisionPage section={page} lang={lang} onNavigate={go} onOpenWorkspace={openWorkspace}/><PerformanceWorkbench lang={lang}/><Footer t={t} lang={lang} onNavigate={go}/></>}
@@ -161,3 +160,5 @@ export default function App(){
   </main>
  </div>,lang)}</>;
 }
+
+export default function App(){return <AuthWorkspaceProvider><AppContent /></AuthWorkspaceProvider>;}
