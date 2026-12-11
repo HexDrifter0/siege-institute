@@ -18,12 +18,12 @@
 - [ ] Audit all 27 map records for current playlist status, site coverage, source, game build, last-reviewed date and evidence classification.
 - [ ] Expand operator references into map/site-specific role, utility, synergy, counter and contingency records without generic pick lists.
 - [ ] Turn lessons into complete teach-practise-assess units with measurable exercises and answer criteria.
-- [ ] Add a manual VOD round timeline workflow with timestamps, facts, interpretation, decision quality and next practice action.
+- [x] Add a manual VOD round timeline workflow with timestamps, facts, decision quality and next practice action (local browser storage; no video upload or automated analysis).
 - [ ] Improve player settings provenance: individual source URL, checked date, platform, game version and historical/current classification.
 
 ## P2 — Product workflows
 
-- [ ] Add export/import for local learning progress and practice history, with explicit user-controlled file handling.
+- [x] Add user-controlled JSON export/import for academy progress, practice history and VOD reviews, with schema validation and local-only storage.
 - [ ] Build a lightweight team preparation brief and printable map/site plan before considering accounts or cloud storage.
 - [ ] Evaluate accessible charts only when real sourced data exists.
 - [ ] Add content freshness indicators driven by explicit review metadata, not arbitrary timers.
