@@ -171,20 +171,23 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
     if (!user || !supabase) { setProfileReady(false); return; }
     let active = true;
     setProfileReady(false);
-    supabase.from('profiles').select('username,gamer_tag,platform').eq('id', user.id).maybeSingle().then(({ data, error }) => {
-      if (!active) return;
-      if (error) {
-        setMessage(es ? 'No se pudo cargar el perfil. Inténtalo de nuevo.' : 'Could not load your profile. Please try again.');
+    void (async () => {
+      try {
+        const { data, error } = await supabase.from('profiles').select('username,gamer_tag,platform').eq('id', user.id).maybeSingle();
+        if (!active) return;
+        if (error) {
+          setMessage(es ? 'No se pudo cargar el perfil. Inténtalo de nuevo.' : 'Could not load your profile. Please try again.');
+          setProfileReady(true);
+          return;
+        }
+        const next = { username: data?.username ?? '', gamerTag: data?.gamer_tag ?? '', platform: data?.platform ?? 'PC' };
+        setProfile(next);
         setProfileReady(true);
-        return;
+        if (!next.username) setOpen(true);
+      } catch {
+        if (active) { setMessage(es ? 'No se pudo cargar el perfil.' : 'Could not load your profile.'); setProfileReady(true); }
       }
-      const next = { username: data?.username ?? '', gamerTag: data?.gamer_tag ?? '', platform: data?.platform ?? 'PC' };
-      setProfile(next);
-      setProfileReady(true);
-      if (!next.username) setOpen(true);
-    }).catch(() => {
-      if (active) { setMessage(es ? 'No se pudo cargar el perfil.' : 'Could not load your profile.'); setProfileReady(true); }
-    });
+    })();
     return () => { active = false; };
   }, [user?.id]);
 
