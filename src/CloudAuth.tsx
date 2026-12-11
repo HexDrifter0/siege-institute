@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import { createClient, type Session } from '@supabase/supabase-js';
 
@@ -223,7 +224,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
     <button ref={triggerRef} className="account-trigger" type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-haspopup="dialog">
       <span className="account-dot" />{user ? (user.email ?? (es ? 'Cuenta activa' : 'Account active')) : (es ? 'Iniciar sesión' : 'Sign in')}
     </button>
-    {open && <div className="account-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false); }}>
+    {open && createPortal(<div className="account-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false); }}>
       <section ref={dialogRef} className="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
         <div className="account-modal-topline"><span>SI / ACCOUNT ACCESS</span><span>SECURE WORKSPACE</span></div>
         <div className="account-popover-head">
@@ -252,6 +253,6 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
         {!authReady && <small className="account-footnote">{es ? 'Comprobando sesión…' : 'Checking session…'}</small>}
         <div className="account-modal-footer"><span>INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM</span><span>SECURE ACCESS</span></div>
       </section>
-    </div>}
+    </div>, document.body)}
   </div>;
 }
