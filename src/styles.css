@@ -708,176 +708,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 @keyframes accountFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes accountModalIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-/* Command bar hierarchy — keep the institutional mark fixed in its existing position. */
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:22px;align-items:center;padding-left:clamp(22px,4vw,64px);padding-right:clamp(22px,4vw,64px)}
-.top-identity{display:flex;align-items:center;min-width:0}
-.top-context{display:flex;align-items:center;justify-content:center;gap:18px;white-space:nowrap}
+/* Command bar — single source of truth for desktop, tablet and mobile. */
+.top{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:18px;
+  min-height:68px;
+  height:auto;
+  padding:0 clamp(20px,4vw,56px);
+}
+.top-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.top-context{display:flex;align-items:center;justify-content:center;gap:16px;white-space:nowrap}
 .top-context>span{font:9px ui-monospace,monospace;letter-spacing:.13em;color:#d0d5ca}
 .top-context>span i{font-style:normal;color:var(--signal);padding:0 7px}
-.top-context>small{padding-left:16px;border-left:1px solid var(--line);font:8px ui-monospace,monospace;letter-spacing:.1em;color:#8c9a8f}
-.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
-.top-actions .lang{min-width:48px;min-height:40px;border-radius:5px}
-.top-actions .account-control{margin:0}
+.top-context>small{padding-left:14px;border-left:1px solid var(--line);font:8px ui-monospace,monospace;letter-spacing:.1em;color:#8c9a8f}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}
+.top-actions .lang{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:40px;border-radius:5px}
+.top-actions .account-control{margin:0;min-width:0}
 .top .hamb,.top .mobilebrand{display:none}
-@media(max-width:1100px){
- .top{grid-template-columns:minmax(0,1fr) auto;gap:14px}
- .top-context{justify-content:flex-start}
- .top-context>small{display:none}
- .top-actions{grid-column:2;grid-row:1}
-}
-@media(max-width:700px){
- .top{grid-template-columns:minmax(0,1fr) auto;min-height:68px;height:auto;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;gap:8px}
- .top-identity{gap:9px}
- .top .mobilebrand{display:flex;gap:9px;min-width:0;padding:0;color:#f0eee4;text-align:left}
- .top .mobilebrand .crest{width:35px;height:35px}
- .top .mobilebrand span{display:grid;gap:3px;min-width:0}
- .top .mobilebrand b{font:700 10px ui-monospace,monospace;letter-spacing:.16em;white-space:nowrap}
- .top .mobilebrand small{font:7px ui-monospace,monospace;letter-spacing:.07em;color:#8f9b8e;white-space:nowrap}
- .top .hamb{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid rgba(185,154,97,.35);border-radius:5px;background:rgba(255,255,255,.035);color:#eee9dc;font-size:20px}
- .top-context{display:none}
- .top-actions{grid-column:2;grid-row:1;gap:7px}
- .top-actions .lang{min-width:42px;min-height:40px;padding:7px}
- .account-trigger{min-height:40px;padding:8px 10px;font-size:9px}
- .account-overlay{padding:12px;align-items:center}
- .account-modal{width:100%;max-width:480px;max-height:calc(100dvh - 24px);padding:22px 19px;border-radius:10px}
- .account-provider-grid{grid-template-columns:1fr}
- .account-modal .account-action{min-height:48px}
- .account-modal-footer{font-size:6px}
-}
-@media(max-width:370px){
- .top{padding-left:10px;padding-right:10px}
- .top .mobilebrand small{display:none}
- .top .mobilebrand .crest{width:31px;height:31px}
- .top-actions{gap:5px}
- .account-trigger{padding:7px 8px;font-size:8px}
- .account-modal-topline,.account-modal-footer{letter-spacing:.06em}
-}
-@media(prefers-reduced-motion:reduce){.account-overlay,.account-modal{animation:none}}
 
-
-/* Command bar layout correction: prevent the breadcrumb and account controls
-   from occupying the same grid cell at tablet widths. */
 @media (min-width:701px) and (max-width:1100px){
-  .top{
-    grid-template-columns:minmax(0,1fr) auto;
-    gap:18px;
-  }
-  .top-identity{display:none}
-  .top-context{
-    grid-column:1;
-    grid-row:1;
-    justify-content:flex-start;
-    min-width:0;
-  }
-  .top-context>small{display:inline}
-  .top-actions{
-    grid-column:2;
-    grid-row:1;
-    gap:10px;
-  }
-}
-@media (max-width:700px){
-  .top{
-    display:grid;
-    grid-template-columns:minmax(0,1fr) 42px auto;
-    align-items:center;
-    column-gap:9px;
-    row-gap:0;
-    min-height:68px;
-    height:auto;
-    padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;
-  }
-  .top-identity{display:contents}
-  .top .mobilebrand{
-    grid-column:1;
-    grid-row:1;
-    min-width:0;
-    width:100%;
-    overflow:hidden;
-  }
-  .top .mobilebrand span{overflow:hidden}
-  .top .mobilebrand b,
-  .top .mobilebrand small{
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .top .hamb{
-    grid-column:2;
-    grid-row:1;
-    width:42px;
-    min-width:42px;
-    height:42px;
-    min-height:42px;
-    margin:0;
-    padding:0;
-    justify-self:center;
-  }
-  .top-context{display:none}
-  .top-actions{
-    grid-column:3;
-    grid-row:1;
-    display:flex;
-    align-items:center;
-    justify-content:flex-end;
-    gap:7px;
-    min-width:0;
-  }
-  .top-actions .lang{min-width:40px;width:40px;min-height:40px;padding:6px}
-  .top-actions .account-control{min-width:0}
-  .top-actions .account-trigger{
-    max-width:clamp(88px,25vw,132px);
-    min-height:40px;
-    padding:8px 9px;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-}
-@media (max-width:370px){
-  .top{
-    grid-template-columns:minmax(0,1fr) 40px auto;
-    column-gap:6px;
-    padding-left:10px;
-    padding-right:10px;
-  }
-  .top .mobilebrand{gap:7px}
-  .top .mobilebrand .crest{width:29px;height:29px}
-  .top .mobilebrand small{display:none}
-  .top .hamb{width:40px;min-width:40px;height:40px;min-height:40px}
-  .top-actions{gap:5px}
-  .top-actions .lang{width:38px;min-width:38px}
-  .top-actions .account-trigger{max-width:92px;padding:7px 7px;font-size:8px}
-}
-
-
-/* Final command-bar alignment: use one flex row on phones, not nested grid tracks. */
-@media (min-width:701px) and (max-width:1100px){
-  .top{
-    display:flex;
-    justify-content:space-between;
-    gap:20px;
-    min-height:68px;
-    height:auto;
-    padding:0 clamp(20px,3vw,36px);
-  }
+  .top{display:flex;justify-content:space-between;gap:18px;padding:0 28px}
   .top-identity{display:flex;flex:0 1 auto;min-width:0}
-  .top .mobilebrand{display:flex;gap:10px;color:var(--paper);padding:0}
-  .top .mobilebrand .crest{width:36px;height:36px}
-  .top .mobilebrand b{font:700 10px ui-monospace,monospace;letter-spacing:.14em;white-space:nowrap}
+  .top .mobilebrand{display:flex;align-items:center;gap:10px;padding:0;color:var(--paper);white-space:nowrap}
+  .top .mobilebrand .crest{display:block;width:36px;height:36px;flex:0 0 36px}
+  .top .mobilebrand span{display:block}
+  .top .mobilebrand b{display:block;font:700 10px ui-monospace,monospace;letter-spacing:.14em;white-space:nowrap}
   .top .mobilebrand small{display:none}
-  .top .hamb{display:none}
-  .top-context{display:none}
+  .top .hamb,.top-context{display:none}
   .top-actions{display:flex;flex:0 0 auto;align-items:center;gap:10px;margin-left:auto}
 }
+
 @media (max-width:700px){
   .top{
     display:flex;
     flex-flow:row nowrap;
     justify-content:space-between;
     align-items:center;
-    gap:10px;
-    min-height:68px;
-    height:auto;
-    padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
+    gap:9px;
+    min-height:64px;
+    padding:calc(7px + env(safe-area-inset-top,0px)) 12px 7px;
   }
   .top-identity{
     display:flex;
@@ -888,39 +759,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
   }
   .top .mobilebrand{
     display:flex;
-    flex:1 1 auto;
-    min-width:0;
-    width:auto;
+    flex:0 1 auto;
+    align-items:center;
     gap:8px;
+    min-width:0;
     padding:0;
     color:var(--paper);
+    white-space:nowrap;
   }
-  .top .mobilebrand .crest{width:34px;height:34px;flex:0 0 34px}
-  .top .mobilebrand span{display:block;min-width:0;overflow:hidden}
+  .top .mobilebrand .crest{
+    display:block;
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    object-fit:contain;
+  }
+  .top .mobilebrand span{display:block;min-width:0}
   .top .mobilebrand b{
     display:block;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    color:#f0f1eb;
+    font:700 9px ui-monospace,monospace;
+    letter-spacing:.105em;
     white-space:nowrap;
-    font:700 10px ui-monospace,monospace;
-    letter-spacing:.13em;
   }
   .top .mobilebrand small{display:none}
   .top .hamb{
     display:grid;
-    flex:0 0 42px;
-    width:42px;
-    min-width:42px;
-    height:42px;
-    min-height:42px;
+    place-items:center;
+    flex:0 0 40px;
+    width:40px;
+    min-width:40px;
+    height:40px;
+    min-height:40px;
     margin:0;
     padding:0;
-    place-items:center;
     border:1px solid rgba(185,154,97,.35);
     border-radius:5px;
     background:rgba(255,255,255,.035);
     color:#eee9dc;
-    font-size:20px;
+    font-size:19px;
   }
   .top-context{display:none}
   .top-actions{
@@ -928,34 +805,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
     flex:0 0 auto;
     align-items:center;
     justify-content:flex-end;
-    gap:7px;
+    gap:6px;
     min-width:0;
     margin:0;
   }
-  .top-actions .lang{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;min-width:42px;height:40px;min-height:40px;padding:6px}
+  .top-actions .lang{
+    display:inline-flex;
+    flex:0 0 38px;
+    width:38px;
+    min-width:38px;
+    height:38px;
+    min-height:38px;
+    padding:5px;
+  }
   .top-actions .account-control{flex:0 1 auto;min-width:0}
   .top-actions .account-trigger{
     display:flex;
     align-items:center;
     justify-content:center;
+    max-width:clamp(78px,22vw,108px);
     min-width:0;
-    max-width:clamp(84px,24vw,124px);
-    min-height:40px;
-    padding:7px 8px;
+    min-height:38px;
+    padding:6px 7px;
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap;
     font-size:8px;
   }
+  .account-overlay{padding:12px;align-items:center}
+  .account-modal{width:100%;max-width:480px;max-height:calc(100dvh - 24px);padding:22px 19px;border-radius:10px}
+  .account-provider-grid{grid-template-columns:1fr}
+  .account-modal .account-action{min-height:48px}
 }
 @media (max-width:370px){
-  .top{gap:7px;padding-left:9px;padding-right:9px}
+  .top{gap:6px;padding-left:9px;padding-right:9px}
   .top-identity{gap:6px}
   .top .mobilebrand{gap:6px}
-  .top .mobilebrand .crest{width:29px;height:29px;flex-basis:29px}
-  .top .mobilebrand b{font-size:9px;letter-spacing:.09em}
+  .top .mobilebrand .crest{width:30px;height:30px;flex-basis:30px}
+  .top .mobilebrand b{font-size:8px;letter-spacing:.08em}
   .top .hamb{flex-basis:38px;width:38px;min-width:38px;height:38px;min-height:38px}
-  .top-actions{gap:5px}
-  .top-actions .lang{flex-basis:38px;width:38px;min-width:38px}
-  .top-actions .account-trigger{max-width:78px;padding:6px;font-size:7px}
+  .top-actions{gap:4px}
+  .top-actions .lang{flex-basis:36px;width:36px;min-width:36px}
+  .top-actions .account-trigger{max-width:72px;padding:5px;font-size:7px}
 }
+@media(prefers-reduced-motion:reduce){.account-overlay,.account-modal{animation:none}}
