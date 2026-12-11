@@ -162,7 +162,7 @@ export default function PerformanceWorkbench() {
     };
     setReviews((current) => current.map((review) =>
       review.id === selected.id
-        ? { ...review, events: [...review.events, event].slice(0, MAX_EVENTS).sort((a, b) => a.round - b.round || (Number(a.timestamp.split(':')[0]) * 60 + Number(a.timestamp.split(':')[1])) - (Number(b.timestamp.split(':')[0]) * 60 + Number(b.timestamp.split(':')[1]))) }
+        ? { ...review, events: [...review.events, event].sort((a, b) => a.round - b.round || (Number(a.timestamp.split(':')[0]) * 60 + Number(a.timestamp.split(':')[1])) - (Number(b.timestamp.split(':')[0]) * 60 + Number(b.timestamp.split(':')[1]))).slice(-MAX_EVENTS) }
         : review
     ));
     setObservation('');
