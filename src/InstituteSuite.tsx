@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import './InstituteSuite.css';
 import { useWorkspaceState } from './CloudAuth';
 
