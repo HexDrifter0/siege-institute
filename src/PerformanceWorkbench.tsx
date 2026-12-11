@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import './PerformanceWorkbench.css';
 import { localizeTree, type Language } from './i18n';
 import { useWorkspaceState } from './CloudAuth';
