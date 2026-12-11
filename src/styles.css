@@ -644,3 +644,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(max-width:1000px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.division-workflow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.hub-feature{grid-template-columns:1fr;padding:22px}.hub-feature-mark{display:none}.hub-grid,.division-page .division-cards{grid-template-columns:1fr}.hub-card{min-height:165px}.division-workflow{grid-template-columns:1fr 1fr}.division-cta{align-items:flex-start;flex-direction:column}.nav-group-toggle{min-height:42px}}
 @media(max-width:420px){.division-workflow{grid-template-columns:1fr}.hub-card{min-height:150px}}
+
+/* Clear action hierarchy: progression stages are reference, not fake navigation controls. */
+.levels .level-step{background:transparent;border:0;border-right:1px solid var(--line);padding:16px 10px;text-align:left;display:grid;gap:8px;min-width:0}
+.levels .level-step:last-child{border-right:0}
+@media(max-width:1000px){.levels .level-step:nth-child(3){border-right:0}.levels .level-step:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media(max-width:700px){.levels .level-step:nth-child(2n){border-right:0}.levels .level-step:nth-child(-n+4){border-bottom:1px solid var(--line)}}

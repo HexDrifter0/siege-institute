@@ -5,7 +5,7 @@ type Local = { es:string; en:string };
 type Module = {
  code:string; eyebrow:Local; title:Local; subtitle:Local;
  groups:{label:Local;title:Local;description:Local;points:Local[]}[];
- workflow:Local[]; note:Local; destination:Section; cta:Local;
+ workflow:Local[]; note:Local; destination:Section; cta:Local; workspaceTab?:'player'|'team'|'tactics'|'vod'|'events'|'intel';
 };
 const modules:Record<string,Module> = {
  'player-lab':{
@@ -32,7 +32,7 @@ const modules:Record<string,Module> = {
    {label:{es:'04 / PRÁCTICA',en:'04 / PRACTICE'},title:{es:'Rutina de scrims',en:'Scrim routine'},description:{es:'Cada bloque necesita objetivo y revisión.',en:'Every block needs an objective and follow-up review.'},points:[{es:'Brief de objetivos antes de jugar.',en:'Objective brief before play.'},{es:'Bloques separados por mapa, lado o concepto.',en:'Blocks separated by map, side or concept.'},{es:'Cierre con responsables y tareas de seguimiento.',en:'Close with owners and follow-up tasks.'}]}
   ],
   workflow:[{es:'Definir identidad y objetivos competitivos.',en:'Define identity and competitive objectives.'},{es:'Asignar responsabilidades titulares y suplentes.',en:'Assign primary and backup responsibilities.'},{es:'Acordar protocolo de comunicación y reset.',en:'Agree on voice protocol and reset calls.'},{es:'Entrenar un concepto por bloque de scrim.',en:'Train one concept per scrim block.'},{es:'Revisar evidencias y asignar seguimiento.',en:'Review evidence and assign follow-up.'}],
-  note:{es:'Team Hub incluye registro local de roster y scrims en el espacio competitivo existente; no crea equipos online ni matchmaking.',en:'Team Hub includes local roster and scrim logging in the existing competitive workspace; it does not create online teams or matchmaking.'},destination:'operations',cta:{es:'Abrir Team Hub y scrim workspace',en:'Open Team Hub and scrim workspace'}
+  note:{es:'Team Hub incluye registro local de roster y scrims en el espacio competitivo existente; no crea equipos online ni matchmaking.',en:'Team Hub includes local roster and scrim logging in the existing competitive workspace; it does not create online teams or matchmaking.'},destination:'operations',workspaceTab:'team',cta:{es:'Gestionar plantilla y registrar scrims',en:'Manage roster and log scrims'}
  },
  'tactical-lab':{
   code:'11',eyebrow:{es:'SISTEMAS TÁCTICOS / MAPA Y RONDAS',en:'TACTICAL SYSTEMS / MAP & ROUND DESIGN'},
@@ -45,7 +45,7 @@ const modules:Record<string,Module> = {
    {label:{es:'04 / ADAPTACIÓN',en:'04 / ADAPTATION'},title:{es:'Árbol de decisiones',en:'Decision tree'},description:{es:'Prepara respuestas a señales observables del rival.',en:'Prepare responses to observable opponent signals.'},points:[{es:'Plan principal y dos adaptaciones significativas.',en:'Primary plan and two meaningful adaptations.'},{es:'Triggers claros y responsable de cada ajuste.',en:'Clear triggers and an owner for each adjustment.'},{es:'Fallback si se pierde la apertura o el jugador clave.',en:'Fallback if breach or a key player is lost.'}]}
   ],
   workflow:[{es:'Elegir mapa, site, lado y objetivo de ronda.',en:'Choose map, site, side and round objective.'},{es:'Mapear rutas y áreas de control relevantes.',en:'Map relevant routes and control areas.'},{es:'Asignar roles, recursos y dependencias.',en:'Assign roles, resources and dependencies.'},{es:'Definir triggers y plan alternativo.',en:'Define triggers and an alternative plan.'},{es:'Probar en scrim y registrar el resultado.',en:'Test in scrims and record the outcome.'}],
-  note:{es:'Los diagramas y rutas son marcos de planificación. Verifica siempre la geometría y los cambios de temporada dentro del juego.',en:'Diagrams and routes are planning frameworks. Always verify geometry and seasonal changes in-game.'},destination:'maps',cta:{es:'Abrir biblioteca de mapas',en:'Open map library'}
+  note:{es:'Los diagramas y rutas son marcos de planificación. Verifica siempre la geometría y los cambios de temporada dentro del juego.',en:'Diagrams and routes are planning frameworks. Always verify geometry and seasonal changes in-game.'},destination:'operations',workspaceTab:'tactics',cta:{es:'Crear o consultar una estrategia',en:'Create or review a strategy'}
  },
  'utility-lab':{
   code:'12',eyebrow:{es:'SISTEMAS DE UTILIDAD / GESTIÓN DE RECURSOS',en:'UTILITY SYSTEMS / RESOURCE MANAGEMENT'},
@@ -71,7 +71,7 @@ const modules:Record<string,Module> = {
    {label:{es:'04 / POST-MATCH',en:'04 / POST-MATCH'},title:{es:'Debrief útil',en:'Useful debrief'},description:{es:'Termina con decisiones y tareas, no con culpables.',en:'Finish with decisions and tasks, not blame.'},points:[{es:'Aciertos repetibles y problemas prioritarios.',en:'Repeatable strengths and priority issues.'},{es:'Evidencia de rondas concretas.',en:'Evidence from specific rounds.'},{es:'Responsable y fecha de cada tarea.',en:'Owner and due date for each task.'}]}
   ],
   workflow:[{es:'Preparar briefing y contexto del rival.',en:'Prepare briefing and opponent context.'},{es:'Revisar map pool y veto.',en:'Review map pool and veto.'},{es:'Acordar roles, objetivos y protocolos.',en:'Agree on roles, goals and protocols.'},{es:'Jugar y anotar eventos clave.',en:'Play and record key events.'},{es:'Cerrar con debrief y acciones concretas.',en:'Close with a debrief and concrete actions.'}],
-  note:{es:'Es un marco operativo; no es un sistema oficial de torneos ni una integración con matchmaking.',en:'This is an operational framework, not an official tournament system or matchmaking integration.'},destination:'operations',cta:{es:'Abrir centro competitivo',en:'Open competitive centre'}
+  note:{es:'Es un marco operativo; no es un sistema oficial de torneos ni una integración con matchmaking.',en:'This is an operational framework, not an official tournament system or matchmaking integration.'},destination:'operations',workspaceTab:'events',cta:{es:'Abrir el espacio de competición',en:'Open the competition workspace'}
  },
  'vod-studio':{
   code:'14',eyebrow:{es:'ANÁLISIS DE RENDIMIENTO / REVISIÓN DE VÍDEO',en:'PERFORMANCE ANALYSIS / VIDEO REVIEW'},
@@ -84,7 +84,7 @@ const modules:Record<string,Module> = {
    {label:{es:'04 / ACCIÓN',en:'04 / ACTION'},title:{es:'Del análisis al entrenamiento',en:'From analysis to practice'},description:{es:'Cada hallazgo debe producir una acción comprobable.',en:'Every finding should produce a testable action.'},points:[{es:'Corrección específica bajo control del jugador.',en:'Specific correction within player control.'},{es:'Drill, responsable, frecuencia y fecha.',en:'Drill, owner, frequency and date.'},{es:'Criterio de éxito y revisión de transferencia.',en:'Success criterion and transfer review.'}]}
   ],
   workflow:[{es:'Seleccionar una ronda y marcar eventos.',en:'Select a round and tag events.'},{es:'Registrar hechos y contexto temporal.',en:'Record facts and temporal context.'},{es:'Reconstruir información y opciones.',en:'Reconstruct information and options.'},{es:'Identificar causa primaria y secundaria.',en:'Identify primary and secondary causes.'},{es:'Crear acción de entrenamiento y revisar transferencia.',en:'Create a training action and review transfer.'}],
-  note:{es:'La revisión es manual. No hay análisis automático de vídeo, reconocimiento de eventos ni subida de clips a servidores.',en:'Review is manual. There is no automatic video analysis, event recognition or clip upload to servers.'},destination:'operations',cta:{es:'Abrir VOD Intelligence',en:'Open VOD Intelligence'}
+  note:{es:'La revisión es manual. No hay análisis automático de vídeo, reconocimiento de eventos ni subida de clips a servidores.',en:'Review is manual. There is no automatic video analysis, event recognition or clip upload to servers.'},destination:'operations',workspaceTab:'vod',cta:{es:'Registrar un evento de VOD',en:'Log a VOD event'}
  },
  'performance-lab':{
   code:'15',eyebrow:{es:'DESARROLLO INDIVIDUAL / CIENCIA DEL RENDIMIENTO',en:'PLAYER DEVELOPMENT / PERFORMANCE SCIENCE'},
@@ -123,10 +123,10 @@ const modules:Record<string,Module> = {
    {label:{es:'04 / EVALUACIÓN',en:'04 / REVIEW'},title:{es:'Evaluación posterior',en:'Post-event evaluation'},description:{es:'Usa resultados con contexto, no como nivel absoluto.',en:'Use results with context, not as absolute skill.'},points:[{es:'Resultados confirmados y fuente.',en:'Confirmed results and source.'},{es:'Rendimiento por mapa y lado con muestra.',en:'Performance by map and side with sample.'},{es:'Informe de cierre y mejoras para próxima edición.',en:'Closing report and improvements for next edition.'}]}
   ],
   workflow:[{es:'Publicar reglamento y formato.',en:'Publish rules and format.'},{es:'Validar roster y elegibilidad.',en:'Validate roster and eligibility.'},{es:'Operar encuentros y registrar resultados.',en:'Operate matches and record results.'},{es:'Resolver incidencias con evidencia.',en:'Resolve incidents with evidence.'},{es:'Publicar cierre y lecciones aprendidas.',en:'Publish close-out and lessons learned.'}],
-  note:{es:'Es un marco de planificación. No hay matchmaking, inscripción pública, brackets online ni torneos activos alojados.',en:'This is a planning framework. There is no matchmaking, public registration, online bracket or hosted active tournament.'},destination:'operations',cta:{es:'Abrir herramientas competitivas',en:'Open competitive tools'}
+  note:{es:'Es un marco de planificación. No hay matchmaking, inscripción pública, brackets online ni torneos activos alojados.',en:'This is a planning framework. There is no matchmaking, public registration, online bracket or hosted active tournament.'},destination:'operations',workspaceTab:'events',cta:{es:'Abrir el espacio de competición',en:'Open the competition workspace'}
  }
 };
-export default function DivisionPage({section,lang,onNavigate}:{section:Section;lang:Language;onNavigate:(section:Section)=>void}){
+export default function DivisionPage({section,lang,onNavigate,onOpenWorkspace}:{section:Section;lang:Language;onNavigate:(section:Section)=>void;onOpenWorkspace?:(tab:'player'|'team'|'tactics'|'vod'|'events'|'intel')=>void}){
  const item=modules[section];
  if(!item)return null;
  const t=(value:Local)=>value[lang];
@@ -135,6 +135,6 @@ export default function DivisionPage({section,lang,onNavigate}:{section:Section;
   <section className="block division-intro"><small>{lang==='es'?'MARCO DE TRABAJO':'DIVISION FRAMEWORK'} / {item.code}</small><div className="cards division-cards">{item.groups.map(group=><article key={group.label.en}><small>{t(group.label)}</small><h3>{t(group.title)}</h3><p>{t(group.description)}</p><ul>{group.points.map(point=><li key={point.en}>{t(point)}</li>)}</ul></article>)}</div></section>
   <section className="block"><small>{lang==='es'?'CICLO OPERATIVO':'OPERATING CYCLE'}</small><h2>{lang==='es'?'De la preparación a la revisión':'From preparation to review'}</h2><ol className="division-workflow">{item.workflow.map((step,index)=><li key={step.en}><em>{String(index+1).padStart(2,'0')}</em><span>{t(step)}</span></li>)}</ol></section>
   <aside className="notice"><b>i</b><span>{t(item.note)}</span></aside>
-  <section className="division-cta"><div><small>{lang==='es'?'CONTINUAR':'CONTINUE'}</small><h2>{t(item.cta)}</h2></div><button className="primary" onClick={()=>onNavigate(item.destination)}>{lang==='es'?'ABRIR MÓDULO ↗':'OPEN MODULE ↗'}</button></section>
+  <section className="division-cta"><div><small>{lang==='es'?'CONTINUAR':'CONTINUE'}</small><h2>{t(item.cta)}</h2></div><button className="primary" onClick={()=>item.workspaceTab&&onOpenWorkspace?onOpenWorkspace(item.workspaceTab):onNavigate(item.destination)}>{lang==='es'?'IR AL ESPACIO DE TRABAJO ↗':'GO TO WORKSPACE ↗'}</button></section>
  </div>;
 }

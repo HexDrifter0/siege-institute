@@ -44,3 +44,5 @@
 .si-save:disabled,.si-inline-form button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:700px){.si-suite{padding:15px;margin-top:26px}.si-suite-head{display:block}.si-local-tag{display:inline-block;margin-top:10px}.si-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.si-inline-form{display:grid;grid-template-columns:1fr 1fr}.si-inline-form .si-field{min-width:0}.si-inline-form button{grid-column:1/-1}.si-rec-grid{grid-template-columns:1fr}.si-map-visual{grid-template-columns:1fr}.si-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.si-panel-title{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.si-form-grid{grid-template-columns:1fr}.si-wide{grid-column:auto}.si-inline-form{grid-template-columns:1fr}.si-inline-form button{grid-column:auto}.si-metric b{font-size:21px}}
+
+.si-internal-source{display:inline-block;margin-top:8px;color:var(--muted);font:10px monospace;letter-spacing:.08em}
