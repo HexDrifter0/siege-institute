@@ -650,3 +650,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .levels .level-step:last-child{border-right:0}
 @media(max-width:1000px){.levels .level-step:nth-child(3){border-right:0}.levels .level-step:nth-child(-n+3){border-bottom:1px solid var(--line)}}
 @media(max-width:700px){.levels .level-step:nth-child(2n){border-right:0}.levels .level-step:nth-child(-n+4){border-bottom:1px solid var(--line)}}
+
+/* Account and cloud workspace controls */
+.account-control{position:relative;display:inline-flex;align-items:center;margin-left:10px;z-index:90}
+.account-trigger{display:inline-flex;align-items:center;gap:8px;max-width:210px;min-height:34px;padding:7px 11px;border:1px solid var(--line,#45483f);border-radius:3px;background:rgba(25,28,23,.88);color:var(--paper,#e9e5d8);font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-dot{display:inline-block;width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#a9b27b;box-shadow:0 0 0 3px rgba(169,178,123,.12)}
+.account-popover{position:absolute;right:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 28px));padding:20px;background:#1b1e19;border:1px solid #55594b;box-shadow:0 18px 48px rgba(0,0,0,.42);color:#e9e5d8;z-index:1000;text-align:left}
+.account-popover-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #45483f}
+.account-popover-head small,.account-footnote{font-size:9px;letter-spacing:.12em;color:#a8a994}
+.account-popover-head h3{margin:6px 0 0;font-family:inherit;font-size:18px;font-weight:600;letter-spacing:.01em}
+.account-close{border:0;background:transparent;color:#e9e5d8;font-size:24px;line-height:1;cursor:pointer}
+.account-copy,.account-email,.account-message,.account-error,.account-sync{font-size:12px;line-height:1.55;color:#d0d0c5;margin:14px 0}
+.account-email{overflow-wrap:anywhere;color:#e9d8a6}
+.account-sync{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.account-error{padding:9px;background:rgba(160,75,60,.13);border-left:2px solid #b66f60;color:#f0b4a8;overflow-wrap:anywhere}
+.account-message{padding:9px;background:rgba(169,178,123,.1);border-left:2px solid #a9b27b}
+.account-action{display:block;width:100%;min-height:38px;margin:9px 0 0;padding:9px 12px;border:1px solid #77785f;border-radius:2px;background:#8f916b;color:#171912;font:inherit;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.account-action:disabled{opacity:.45;cursor:not-allowed}
+.account-google{background:#e8e4d8;border-color:#e8e4d8;color:#20221c}
+.account-apple{background:transparent;color:#c1c1b4;border-color:#55594b}
+.account-email-label{display:block;margin:16px 0 5px;color:#c6c6b8;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.account-email-label input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:10px;border:1px solid #55594b;border-radius:2px;background:#11140f;color:#f0eee4;font:inherit;font-size:13px}
+.account-footnote{display:block;margin-top:13px;line-height:1.5;letter-spacing:.03em;text-transform:none}
+@media(max-width:700px){.account-control{margin-left:5px}.account-trigger{max-width:132px;padding:7px 8px;font-size:9px}.account-popover{position:fixed;top:64px;right:12px;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 84px);overflow:auto}}

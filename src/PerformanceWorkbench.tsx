@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import './PerformanceWorkbench.css';
 import { localizeTree, type Language } from './i18n';
+import { useCloudAuth, useWorkspaceState } from './CloudAuth';
 
 type VodEvent = {
   id: string;
@@ -54,25 +55,6 @@ function isValidVodReview(value: unknown): value is VodReview {
     item.events.every(isValidVodEvent);
 }
 
-function readReviews(): VodReview[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(VOD_KEY) || '[]');
-    if (!Array.isArray(value)) return [];
-    return value.filter(isValidVodReview).slice(0, MAX_REVIEWS);
-  } catch {
-    return [];
-  }
-}
-
-function readArray(key: string): unknown[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(key) || '[]');
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
-  }
-}
-
 function isValidBackup(value: unknown): value is {
   schemaVersion: number;
   data: { completedLessons: unknown[]; practiceHistory: unknown[]; vodReviews: VodReview[] };
@@ -103,14 +85,14 @@ function isValidBackup(value: unknown): value is {
     data.vodReviews.every(isValidVodReview);
 }
 
-function downloadBackup(reviews: VodReview[]) {
+function downloadBackup(reviews: VodReview[], completedLessons: unknown[], practiceHistory: unknown[]) {
   const payload = {
     schemaVersion: 1,
     exportedAt: new Date().toISOString(),
     product: 'Siege Institute',
     data: {
-      completedLessons: readArray(COMPLETED_KEY),
-      practiceHistory: readArray(HISTORY_KEY),
+      completedLessons,
+      practiceHistory,
       vodReviews: reviews
     }
   };
@@ -126,7 +108,10 @@ function downloadBackup(reviews: VodReview[]) {
 }
 
 export default function PerformanceWorkbench({lang}:{lang:Language}) {
-  const [reviews, setReviews] = useState<VodReview[]>(readReviews);
+  const {session,workspaceReady}=useCloudAuth();
+  const [reviews, setReviews] = useWorkspaceState<VodReview[]>(VOD_KEY, []);
+  const [completedLessons, setCompletedLessons] = useWorkspaceState<unknown[]>(COMPLETED_KEY, []);
+  const [practiceHistory, setPracticeHistory] = useWorkspaceState<unknown[]>(HISTORY_KEY, []);
   const [selectedId, setSelectedId] = useState('');
   const [map, setMap] = useState('Bank');
   const [mode, setMode] = useState('Ranked');
@@ -142,11 +127,6 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    try { localStorage.setItem(VOD_KEY, JSON.stringify(reviews)); }
-    catch { setNotice('Browser storage is full or unavailable. Export your work before continuing.'); }
-  }, [reviews]);
 
   const selected = reviews.find((review) => review.id === selectedId) || null;
   const eventCount = useMemo(() => reviews.reduce((sum, review) => sum + review.events.length, 0), [reviews]);
@@ -188,7 +168,7 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
     setDecision('');
     setLearning('');
     setError('');
-    setNotice('Timeline entry saved locally.');
+    setNotice('Timeline entry saved to your workspace.');
   };
 
   const deleteEvent = (eventId: string) => {
@@ -212,21 +192,12 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
       const parsed: unknown = JSON.parse(await file.text());
       if (!isValidBackup(parsed)) throw new Error('This file is not a valid Siege Institute backup (schema v1).');
       const data = parsed.data;
-      if (!window.confirm('Importing this backup will replace the academy progress, practice history and VOD reviews currently stored in this browser. Continue?')) return;
-      const previous = [COMPLETED_KEY, HISTORY_KEY, VOD_KEY].map((key) => localStorage.getItem(key));
-      try {
-        localStorage.setItem(COMPLETED_KEY, JSON.stringify(data.completedLessons));
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(data.practiceHistory));
-        localStorage.setItem(VOD_KEY, JSON.stringify(data.vodReviews));
-      } catch (storageError) {
-        [COMPLETED_KEY, HISTORY_KEY, VOD_KEY].forEach((key, index) => {
-          if (previous[index] === null) localStorage.removeItem(key);
-          else localStorage.setItem(key, previous[index] as string);
-        });
-        throw storageError;
-      }
-      setNotice('Backup imported. Reloading the page to restore all progress…');
-      window.setTimeout(() => window.location.reload(), 700);
+      if (!window.confirm('Importing this backup will replace the academy progress, practice history and VOD reviews in your account workspace. Continue?')) return;
+      setCompletedLessons(data.completedLessons);
+      setPracticeHistory(data.practiceHistory);
+      setReviews(data.vodReviews);
+      setSelectedId('');
+      setNotice('Backup imported into your current workspace.');
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not import this backup.');
     } finally {
@@ -234,14 +205,17 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
     }
   };
 
+  if(!session)return <section className="block performance-workbench"><small>ACCOUNT REQUIRED / VOD STUDIO</small><h2>{lang==='es'?'Inicia sesión para guardar tus revisiones.':'Sign in to save your reviews.'}</h2><p className="muted">{lang==='es'?'Las revisiones VOD son privadas y se sincronizan con tu cuenta. Usa el botón Acceder de la barra superior.':'VOD reviews are private and sync to your account. Use the Sign in control in the top bar.'}</p></section>;
+  if(!workspaceReady)return <section className="block performance-workbench"><h2>{lang==='es'?'Sincronizando tu espacio…':'Syncing your workspace…'}</h2></section>;
+
   return <>{localizeTree(<section className="block performance-workbench">
     <small>PERFORMANCE WORKBENCH / 01 · MANUAL VOD REVIEW</small>
     <h2>Turn rounds into evidence.</h2>
-    <p className="muted">Build a match review, annotate decisive moments and convert observations into specific practice actions. Everything is stored in this browser; no video is uploaded.</p>
+    <p className="muted">Build a match review, annotate decisive moments and convert observations into specific practice actions. Your private account workspace syncs across devices. No video is uploaded.</p>
     <div className="workbench-stats">
       <div><b>{reviews.length}</b><span>REVIEWS</span></div>
       <div><b>{eventCount}</b><span>TIMELINE ENTRIES</span></div>
-      <div><b>LOCAL</b><span>STORAGE ONLY</span></div>
+      <div><b>CLOUD</b><span>ACCOUNT SYNC</span></div>
     </div>
 
     <div className="vod-layout">
@@ -294,9 +268,9 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
     </div>
 
     <div className="backup-panel">
-      <div><small>DATA PORTABILITY / 02</small><h3>Your progress belongs to you.</h3><p>Export academy completion, practice history and VOD reviews to a JSON backup. Importing replaces the current local data on this device.</p></div>
-      <div className="backup-actions"><button type="button" className="quiet-button" onClick={() => downloadBackup(reviews)}>Export backup ↓</button><button type="button" className="quiet-button" onClick={() => fileRef.current?.click()}>Import backup ↑</button><input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event.target.files?.[0])} /></div>
+      <div><small>DATA PORTABILITY / 02</small><h3>Your progress belongs to you.</h3><p>Export academy completion, practice history and VOD reviews to a JSON backup. Importing replaces the current account workspace records.</p></div>
+      <div className="backup-actions"><button type="button" className="quiet-button" onClick={() => downloadBackup(reviews, completedLessons, practiceHistory)}>Export backup ↓</button><button type="button" className="quiet-button" onClick={() => fileRef.current?.click()}>Import backup ↑</button><input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event.target.files?.[0])} /></div>
     </div>
-    <p className="vod-footnote">Privacy note: reviews and backups remain under your control. The application does not upload match footage, player notes or personal progress to a server.</p>
+    <p className="vod-footnote">Privacy note: reviews and backups remain under your control. Signed-in notes and progress are stored in your private account workspace; match footage is never uploaded.</p>
   </section>,lang)}</>;
 }

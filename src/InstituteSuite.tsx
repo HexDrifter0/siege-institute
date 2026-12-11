@@ -1,6 +1,7 @@
 
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
 import './InstituteSuite.css';
+import { useCloudAuth, useWorkspaceState } from './CloudAuth';
 
 type Lang = 'en' | 'es';
 type PlayerRecord = { name:string; platform:string; rank:string; rp:number; kd:number; winRate:number; matches:number; kost:number; entry:number; updated:string };
@@ -8,7 +9,6 @@ type RosterMember = { id:string; name:string; role:string; availability:string }
 type VodNote = { id:string; map:string; round:string; timestamp:string; category:string; note:string; action:string };
 type Scrim = { id:string; opponent:string; map:string; score:string; result:string; notes:string };
 type Strategy = { id:string; map:string; site:string; side:string; title:string; notes:string };
-const readStore = <T,>(key:string, fallback:T):T => { try { const raw=localStorage.getItem(key); return raw?JSON.parse(raw) as T:fallback; } catch { return fallback; } };
 const uid = () => `${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
 const initialPlayer:PlayerRecord = {name:'My player profile',platform:'PC',rank:'Not connected',rp:0,kd:1,winRate:50,matches:0,kost:50,entry:50,updated:'Manual profile'};
 const tabs = [
@@ -21,23 +21,19 @@ const tabs = [
 ] as const;
 export default function InstituteSuite({lang,initialTab='player'}:{lang:Lang;initialTab?:'player'|'team'|'tactics'|'vod'|'events'|'intel'}) {
  const es=lang==='es';
+ const {session,workspaceReady}=useCloudAuth();
  const [tab,setTab]=useState<(typeof tabs)[number]['id']>(initialTab);
- const [player,setPlayer]=useState<PlayerRecord>(()=>readStore('si_player_lab',initialPlayer));
- const [roster,setRoster]=useState<RosterMember[]>(()=>readStore('si_team_roster',[]));
- const [vod,setVod]=useState<VodNote[]>(()=>readStore('si_vod_intelligence',[]));
- const [scrims,setScrims]=useState<Scrim[]>(()=>readStore('si_scrims',[]));
- const [strategies,setStrategies]=useState<Strategy[]>(()=>readStore('si_strategies',[]));
+ const [player,setPlayer]=useWorkspaceState<PlayerRecord>('si_player_lab',initialPlayer);
+ const [roster,setRoster]=useWorkspaceState<RosterMember[]>('si_team_roster',[]);
+ const [vod,setVod]=useWorkspaceState<VodNote[]>('si_vod_intelligence',[]);
+ const [scrims,setScrims]=useWorkspaceState<Scrim[]>('si_scrims',[]);
+ const [strategies,setStrategies]=useWorkspaceState<Strategy[]>('si_strategies',[]);
  const [name,setName]=useState(''),[role,setRole]=useState('Flex');
  const [map,setMap]=useState('Bank'),[site,setSite]=useState('CEO Office'),[side,setSide]=useState('Attack'),[strategyTitle,setStrategyTitle]=useState(''),[strategyNotes,setStrategyNotes]=useState('');
  const [vMap,setVMap]=useState('Bank'),[vRound,setVRound]=useState('1'),[vTime,setVTime]=useState('00:00'),[vCategory,setVCategory]=useState('Decision'),[vNote,setVNote]=useState(''),[vAction,setVAction]=useState('');
  const [opponent,setOpponent]=useState(''),[scrimMap,setScrimMap]=useState('Bank'),[score,setScore]=useState(''),[result,setResult]=useState('W'),[scrimNotes,setScrimNotes]=useState('');
  const [goal,setGoal]=useState('Improve first-contact decisions');
  const [feedFilter,setFeedFilter]=useState('All');
- useEffect(()=>{try{localStorage.setItem('si_player_lab',JSON.stringify(player))}catch{}},[player]);
- useEffect(()=>{try{localStorage.setItem('si_team_roster',JSON.stringify(roster))}catch{}},[roster]);
- useEffect(()=>{try{localStorage.setItem('si_vod_intelligence',JSON.stringify(vod))}catch{}},[vod]);
- useEffect(()=>{try{localStorage.setItem('si_scrims',JSON.stringify(scrims))}catch{}},[scrims]);
- useEffect(()=>{try{localStorage.setItem('si_strategies',JSON.stringify(strategies))}catch{}},[strategies]);
  const metric=(value:number)=>Number.isFinite(value)?value:0;
  const recommendations=useMemo(()=>{
   const items:{title:string;why:string;drill:string;priority:string}[]=[];
@@ -59,6 +55,8 @@ export default function InstituteSuite({lang,initialTab='player'}:{lang:Lang;ini
   {category:'COMPETITIVE',title:es?'Tendencias competitivas':'Competitive trends',body:es?'Documenta tendencias observadas en partidos o torneos y separa observación de hipótesis.':'Document trends observed in matches or tournaments and separate observation from hypothesis.',source:'Siege Esports',url:'https://www.ubisoft.com/en-us/esports/rainbow-six/siege'},
   {category:'RESEARCH',title:es?'Método de análisis':'Analysis methodology',body:es?'Cada conclusión debe indicar muestra, contexto, limitaciones y fecha de revisión.':'Every conclusion should state sample, context, limitations and review date.',source:'Siege Institute standards',url:'#'}
  ];
+ if(!session)return <section className="si-suite block"><div className="si-panel"><small>ACCOUNT REQUIRED / 01</small><h2>{es?'Inicia sesión para abrir tu espacio personal.':'Sign in to open your personal workspace.'}</h2><p>{es?'El contenido público del Instituto sigue disponible. El perfil, equipo, tácticas y análisis VOD se guardan en tu cuenta y se sincronizan entre dispositivos. Usa el botón Acceder de la barra superior.':'Public Institute content remains available. Player profiles, teams, tactics and VOD reviews are saved to your account and synced across devices. Use the Sign in control in the top bar.'}</p></div></section>;
+ if(!workspaceReady)return <section className="si-suite block"><div className="si-panel"><h2>{es?'Sincronizando tu espacio…':'Syncing your workspace…'}</h2></div></section>;
  return <section className="si-suite block">
   <div className="si-suite-head"><div><small>INSTITUTE WORKSTATIONS / 09</small><h2>{es?'Centro de rendimiento':'Performance centre'}</h2><p>{es?'Herramientas conectadas para medir, entrenar, preparar equipos y revisar partidas. Los datos se guardan en este dispositivo.':'Connected workspaces to measure, train, prepare teams and review matches. Data is stored on this device.'}</p></div><span className="si-local-tag">● {es?'DATOS LOCALES':'LOCAL DATA'}</span></div>
   <div className="si-tabs" role="tablist" aria-label={es?'Módulos de rendimiento':'Performance modules'}>{tabs.map(t=><button key={t.id} role="tab" aria-selected={tab===t.id} className={tab===t.id?'active':''} onClick={()=>setTab(t.id)}>{es?t.es:t.en}</button>)}</div>
