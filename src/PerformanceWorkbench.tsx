@@ -28,14 +28,36 @@ const HISTORY_KEY = 'si_practice_history';
 const MAX_REVIEWS = 50;
 const MAX_EVENTS = 300;
 
+function isValidVodEvent(value: unknown): value is VodEvent {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.id === 'string' && item.id.length <= 100 &&
+    typeof item.createdAt === 'string' && !Number.isNaN(Date.parse(item.createdAt)) &&
+    typeof item.timestamp === 'string' && /^\\d{1,2}:\\d{2}$/.test(item.timestamp) &&
+    Number(item.timestamp.split(':')[1]) <= 59 &&
+    typeof item.round === 'number' && Number.isInteger(item.round) && item.round >= 1 && item.round <= 9 &&
+    ['Preparation', 'Action', 'Post-round'].includes(String(item.phase)) &&
+    ['Information', 'Positioning', 'Utility', 'Decision', 'Execution', 'Communication', 'Trade'].includes(String(item.category)) &&
+    ['observation', 'decision', 'learning'].every((key) => typeof item[key] === 'string' && (item[key] as string).length <= 500);
+}
+
+function isValidVodReview(value: unknown): value is VodReview {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Record<string, unknown>;
+  return typeof item.id === 'string' && item.id.length <= 100 &&
+    typeof item.map === 'string' && item.map.length <= 60 &&
+    typeof item.mode === 'string' && item.mode.length <= 40 &&
+    typeof item.opponent === 'string' && item.opponent.length <= 80 &&
+    typeof item.matchDate === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(item.matchDate) &&
+    Array.isArray(item.events) && item.events.length <= MAX_EVENTS &&
+    item.events.every(isValidVodEvent);
+}
+
 function readReviews(): VodReview[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(VOD_KEY) || '[]');
     if (!Array.isArray(value)) return [];
-    return value.filter((item): item is VodReview =>
-      item && typeof item === 'object' && typeof item.id === 'string' &&
-      typeof item.map === 'string' && Array.isArray(item.events)
-    ).slice(0, MAX_REVIEWS);
+    return value.filter(isValidVodReview).slice(0, MAX_REVIEWS);
   } catch {
     return [];
   }
@@ -58,33 +80,29 @@ function isValidBackup(value: unknown): value is {
   const backup = value as Record<string, unknown>;
   if (backup.schemaVersion !== 1 || !backup.data || typeof backup.data !== 'object') return false;
   const data = backup.data as Record<string, unknown>;
-  const validEvent = (event: unknown) => {
-    if (!event || typeof event !== 'object') return false;
-    const item = event as Record<string, unknown>;
-    return typeof item.id === 'string' && typeof item.createdAt === 'string' && typeof item.timestamp === 'string' &&
-      /^\d{1,2}:\d{2}$/.test(item.timestamp) && typeof item.round === 'number' &&
-      Number.isInteger(item.round) && item.round >= 1 && item.round <= 9 &&
-      ['Preparation', 'Action', 'Post-round'].includes(String(item.phase)) &&
-      ['Information', 'Positioning', 'Utility', 'Decision', 'Execution', 'Communication', 'Trade'].includes(String(item.category)) &&
-      ['observation', 'decision', 'learning'].every((key) => typeof item[key] === 'string' && (item[key] as string).length <= 500);
+  const validPracticeSession = (session: unknown) => {
+    if (!session || typeof session !== 'object') return false;
+    const item = session as Record<string, unknown>;
+    return typeof item.id === 'string' && item.id.length <= 100 &&
+      typeof item.date === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(item.date) &&
+      typeof item.focus === 'string' && item.focus.length <= 80 &&
+      typeof item.duration === 'number' && Number.isInteger(item.duration) && item.duration >= 1 && item.duration <= 240 &&
+      typeof item.notes === 'string' && item.notes.length <= 2000 &&
+      Array.isArray(item.blocks) && item.blocks.length <= 20 &&
+      item.blocks.every((block) => typeof block === 'string' && block.length <= 80);
   };
   return Array.isArray(data.completedLessons) &&
-    Array.isArray(data.practiceHistory) &&
-    Array.isArray(data.vodReviews) &&
     data.completedLessons.length <= 1000 &&
+    data.completedLessons.every((lesson) => typeof lesson === 'string' && lesson.length <= 120) &&
+    Array.isArray(data.practiceHistory) &&
     data.practiceHistory.length <= 1000 &&
+    data.practiceHistory.every(validPracticeSession) &&
+    Array.isArray(data.vodReviews) &&
     data.vodReviews.length <= MAX_REVIEWS &&
-    data.vodReviews.every((review) => {
-      if (!review || typeof review !== 'object') return false;
-      const item = review as Record<string, unknown>;
-      return typeof item.id === 'string' && typeof item.map === 'string' &&
-        typeof item.mode === 'string' && typeof item.matchDate === 'string' &&
-        Array.isArray(item.events) && item.events.length <= MAX_EVENTS &&
-        item.events.every(validEvent);
-    });
+    data.vodReviews.every(isValidVodReview);
 }
 
-function downloadBackup() {
+function downloadBackup(reviews: VodReview[]) {
   const payload = {
     schemaVersion: 1,
     exportedAt: new Date().toISOString(),
@@ -92,7 +110,7 @@ function downloadBackup() {
     data: {
       completedLessons: readArray(COMPLETED_KEY),
       practiceHistory: readArray(HISTORY_KEY),
-      vodReviews: readReviews()
+      vodReviews: reviews
     }
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -276,7 +294,7 @@ export default function PerformanceWorkbench() {
 
     <div className="backup-panel">
       <div><small>DATA PORTABILITY / 02</small><h3>Your progress belongs to you.</h3><p>Export academy completion, practice history and VOD reviews to a JSON backup. Importing replaces the current local data on this device.</p></div>
-      <div className="backup-actions"><button type="button" className="quiet-button" onClick={downloadBackup}>Export backup ↓</button><button type="button" className="quiet-button" onClick={() => fileRef.current?.click()}>Import backup ↑</button><input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event.target.files?.[0])} /></div>
+      <div className="backup-actions"><button type="button" className="quiet-button" onClick={() => downloadBackup(reviews)}>Export backup ↓</button><button type="button" className="quiet-button" onClick={() => fileRef.current?.click()}>Import backup ↑</button><input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event.target.files?.[0])} /></div>
     </div>
     <p className="vod-footnote">Privacy note: reviews and backups remain under your control. The application does not upload match footage, player notes or personal progress to a server.</p>
   </section>;
