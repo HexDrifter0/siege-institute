@@ -51,7 +51,7 @@ function readRoute(){
   window.history.replaceState(null,'',redirect);
  }
  const path=window.location.pathname;
- const relative=path.startsWith(SITE_BASE)?path.slice(SITE_BASE.length):path.replace(/^\\//,'');
+ const relative=path.startsWith(SITE_BASE)?path.slice(SITE_BASE.length):path.replace(/^\//,'');
  const segments=relative.split('/').filter(Boolean);
  if(segments[0]==='maps'&&segments[1]){
   const map=maps.find(item=>slugify(item.name)===segments[1]);
