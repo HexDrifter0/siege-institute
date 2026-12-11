@@ -1,7 +1,7 @@
 
 import { useMemo, useState, type FormEvent } from 'react';
 import './InstituteSuite.css';
-import { useWorkspaceState } from './CloudAuth';
+import { useCloudAuth, useWorkspaceState } from './CloudAuth';
 
 type Lang = 'en' | 'es';
 type PlayerRecord = { name:string; platform:string; rank:string; rp:number; kd:number; winRate:number; matches:number; kost:number; entry:number; updated:string };
