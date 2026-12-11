@@ -18,10 +18,10 @@ const tabs = [
  {id:'events',en:'COMPETITION',es:'COMPETICIÓN'},
  {id:'intel',en:'SIEGE INTELLIGENCE',es:'INTELIGENCIA'}
 ] as const;
-export default function InstituteSuite({lang,initialTab='player'}:{lang:Lang;initialTab?:'player'|'team'|'tactics'|'vod'|'events'|'intel'}) {
+export default function InstituteSuite({lang,initialTab='team'}:{lang:Lang;initialTab?:'player'|'team'|'tactics'|'vod'|'events'|'intel'}) {
  const es=lang==='es';
  const {session,workspaceReady}=useCloudAuth();
- const [tab,setTab]=useState<(typeof tabs)[number]['id']>(initialTab);
+ const [tab,setTab]=useState<'player'|'team'|'tactics'|'vod'|'events'|'intel'>(initialTab);
  const [player,setPlayer]=useWorkspaceState<PlayerRecord>('si_player_lab',initialPlayer);
  const [roster,setRoster]=useWorkspaceState<RosterMember[]>('si_team_roster',[]);
  const [vod,setVod]=useWorkspaceState<VodNote[]>('si_vod_intelligence',[]);
