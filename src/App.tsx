@@ -8,7 +8,7 @@ const labels: Record<'en'|'es',Record<string,string>> = {
   en:{overview:'Overview',academy:'Academy',maps:'Map library',players:'Pro settings',research:'Research',archive:'Archive',competitive:'Competitive',tools:'Tools',institute:'The Institute',mission:'Our mission',search:'Search records…',all:'All',open:'Open record',sources:'Sources and further reading',disclaimer:'Siege Institute is an independent educational and research project. It is not affiliated with, endorsed by or sponsored by Ubisoft. Rainbow Six Siege and related marks belong to their respective owners.'},
   es:{overview:'Inicio',academy:'Academia',maps:'Mapas',players:'Sensibilidad pro',research:'Investigación',archive:'Archivo',competitive:'Competición',tools:'Herramientas',institute:'El Instituto',mission:'Nuestra misión',search:'Buscar registros…',all:'Todos',open:'Abrir registro',sources:'Fuentes y lecturas',disclaimer:'Siege Institute es un proyecto educativo y de investigación independiente. No está afiliado, respaldado ni patrocinado por Ubisoft. Rainbow Six Siege y sus marcas pertenecen a sus respectivos titulares.'}
 };
-function Footer({t,lang}:{t:Record<string,string>;lang:Language}){return localizeTree(<footer className="footer"><div><i className="mark"/><b>SIEGE INSTITUTE</b></div><p>{t.disclaimer}</p><small>© {new Date().getFullYear()} · INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM</small></footer>,lang)}
+function Footer({t,lang}:{t:Record<string,string>;lang:Language}){return <>{localizeTree(<footer className="footer"><div><i className="mark"/><b>SIEGE INSTITUTE</b></div><p>{t.disclaimer}</p><small>© {new Date().getFullYear()} · INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM</small></footer>,lang)}</>}
 function PageHead({code,section,title,sub}:{code:string;section:string;title:string;sub:string}){return <header className="pagehead"><small>{code} / {section}</small><h1>{title}</h1><p>{sub}</p><div className="rule"><span>SI / {code}</span><span>SIEGE INSTITUTE · DEC 2026 · 0.3</span></div></header>}
 function Notice({children}:{children:ReactNode}){return <aside className="notice"><b>i</b><span>{children}</span></aside>}
 export default function App(){
@@ -47,7 +47,7 @@ export default function App(){
  const profileB=players.find(p=>p.name===compareB)||players[1];
  const effectiveEdpi=Math.round(dpi*sens*mult/0.02);
  const navLabel=(n:Section)=>t[n];
- return localizeTree(<div className="layout">
+ return <>{localizeTree(<div className="layout">
   <a className="skip-link" href="#main-content">Skip to content</a>
   <aside id="site-navigation" className={menu?'sidebar open':'sidebar'}>
    <button className="brand" onClick={()=>go('overview')}><i className="mark"/><span><b>SIEGE</b><small>INSTITUTE</small></span></button>
@@ -115,5 +115,5 @@ export default function App(){
     <section className="block"><small>DIVISION MAP</small><div className="division">{divisions.map(d=><div key={d[0]}><small>{d[0]}</small><b>{d[1]}</b><span>{d[2]}</span></div>)}</div></section>
     <Notice>Legal checklists are planning documents, not legal advice or proof of compliance. Professional review is required before collecting personal data, serving minors, taking payments or operating in additional jurisdictions.</Notice><Footer t={t} lang={lang}/></div>}
   </main>
- </div>,lang);
+ </div>,lang)}</>;
 }
