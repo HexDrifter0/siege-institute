@@ -875,8 +875,8 @@ const en: Record<string, string> = {
 
 export function translateText(value: string, language: Language): string {
   const dictionary = language === 'es' ? es : en;
-  const leading = value.match(/^\\s*/)?.[0] ?? '';
-  const trailing = value.match(/\\s*$/)?.[0] ?? '';
+  const leading = value.match(/^\s*/)?.[0] ?? '';
+  const trailing = value.match(/\s*$/)?.[0] ?? '';
   const key = value.trim();
   const translated = dictionary[key];
   return translated ? leading + translated + trailing : value;
