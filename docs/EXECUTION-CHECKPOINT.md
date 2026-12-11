@@ -32,10 +32,11 @@
 
 - Pull request #8: https://github.com/HexDrifter0/siege-institute/pull/8
 - Branch: `feature/vod-review-and-local-backup`
-- CI run for the current PR head was not visible through the available GitHub run lookup at checkpoint time.
+- GitHub Actions CI run #89 completed successfully for PR head `b13940783b784198c1351d684fac040c603d811a` (typecheck and production build both passed). A subsequent small import-confirmation change produced head `63bbed0ca504a0dbb97d77d87f2b1023f9d6e375`; a fresh CI run for that exact head was not yet visible when this checkpoint was updated.
 - Local build could not be run in this environment because the GitHub repository could not be cloned (network/DNS unavailable).
 - Manual mobile, keyboard, screen-reader, import/export and storage-quota QA has not been performed.
 - No merge to `main` and no production deployment were performed.
+- PR #8 remains draft and unmerged; the exact latest head must be rechecked for CI before release.
 
 ## Next actions
 
