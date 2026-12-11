@@ -19,6 +19,12 @@ Build an evidence-led Rainbow Six Siege knowledge and player-development platfor
 
 Hybrid VOD means manual annotation is always available, with assisted analysis introduced only when it can be delivered within the free-only budget and privacy boundaries. Release 1 stores notes and timeline events, not video files. No paid AI/transcription API is assumed.
 
+## Player intelligence and live statistics
+
+- Public player scouting should use a documented provider/API with explicit platform selection, attribution, freshness timestamps, rate-limit handling and clear unavailable states.
+- The current static GitHub Pages runtime must not embed private API keys. Until a secure server-side proxy or approved public endpoint exists, the Player Scout UI links to independent public trackers rather than pretending to fetch live values.
+- A linked personal account and synchronised private player profile require the separate authenticated backend phase; browser-local practice data is not a cloud account.
+
 ## Phases
 
 ### Phase 0 — Stabilise current release
