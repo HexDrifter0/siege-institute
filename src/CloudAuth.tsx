@@ -129,6 +129,11 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
   </CloudContext.Provider>;
 }
 
+export function useCloudAuth() {
+  const { session, authReady, workspaceReady, syncError } = useCloudContext();
+  return { session, user: session?.user ?? null, authReady, workspaceReady, syncError };
+}
+
 function useCloudContext() {
   const value = useContext(CloudContext);
   if (!value) throw new Error('Cloud hooks must be used inside AuthWorkspaceProvider.');
