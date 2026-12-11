@@ -58,19 +58,30 @@ function isValidBackup(value: unknown): value is {
   const backup = value as Record<string, unknown>;
   if (backup.schemaVersion !== 1 || !backup.data || typeof backup.data !== 'object') return false;
   const data = backup.data as Record<string, unknown>;
+  const validEvent = (event: unknown) => {
+    if (!event || typeof event !== 'object') return false;
+    const item = event as Record<string, unknown>;
+    return typeof item.id === 'string' && typeof item.timestamp === 'string' &&
+      /^\\d{1,2}:\\d{2}$/.test(item.timestamp) && typeof item.round === 'number' &&
+      Number.isInteger(item.round) && item.round >= 1 && item.round <= 9 &&
+      ['Preparation', 'Action', 'Post-round'].includes(String(item.phase)) &&
+      ['Information', 'Positioning', 'Utility', 'Decision', 'Execution', 'Communication', 'Trade'].includes(String(item.category)) &&
+      ['observation', 'decision', 'learning'].every((key) => typeof item[key] === 'string' && (item[key] as string).length <= 500);
+  };
   return Array.isArray(data.completedLessons) &&
     Array.isArray(data.practiceHistory) &&
     Array.isArray(data.vodReviews) &&
     data.completedLessons.length <= 1000 &&
     data.practiceHistory.length <= 1000 &&
     data.vodReviews.length <= MAX_REVIEWS &&
-    data.vodReviews.every((review) =>
-      !!review && typeof review === 'object' &&
-      typeof (review as Record<string, unknown>).id === 'string' &&
-      typeof (review as Record<string, unknown>).map === 'string' &&
-      Array.isArray((review as Record<string, unknown>).events) &&
-      ((review as Record<string, unknown>).events as unknown[]).length <= MAX_EVENTS
-    );
+    data.vodReviews.every((review) => {
+      if (!review || typeof review !== 'object') return false;
+      const item = review as Record<string, unknown>;
+      return typeof item.id === 'string' && typeof item.map === 'string' &&
+        typeof item.mode === 'string' && typeof item.matchDate === 'string' &&
+        Array.isArray(item.events) && item.events.length <= MAX_EVENTS &&
+        item.events.every(validEvent);
+    });
 }
 
 function downloadBackup() {
@@ -92,7 +103,7 @@ function downloadBackup() {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export default function PerformanceWorkbench() {
@@ -151,7 +162,7 @@ export default function PerformanceWorkbench() {
     };
     setReviews((current) => current.map((review) =>
       review.id === selected.id
-        ? { ...review, events: [...review.events, event].slice(0, MAX_EVENTS).sort((a, b) => a.round - b.round || a.timestamp.localeCompare(b.timestamp)) }
+        ? { ...review, events: [...review.events, event].slice(0, MAX_EVENTS).sort((a, b) => a.round - b.round || (Number(a.timestamp.split(':')[0]) * 60 + Number(a.timestamp.split(':')[1])) - (Number(b.timestamp.split(':')[0]) * 60 + Number(b.timestamp.split(':')[1]))) }
         : review
     ));
     setObservation('');
@@ -182,9 +193,18 @@ export default function PerformanceWorkbench() {
       const parsed: unknown = JSON.parse(await file.text());
       if (!isValidBackup(parsed)) throw new Error('This file is not a valid Siege Institute backup (schema v1).');
       const data = parsed.data;
-      localStorage.setItem(COMPLETED_KEY, JSON.stringify(data.completedLessons));
-      localStorage.setItem(HISTORY_KEY, JSON.stringify(data.practiceHistory));
-      localStorage.setItem(VOD_KEY, JSON.stringify(data.vodReviews));
+      const previous = [COMPLETED_KEY, HISTORY_KEY, VOD_KEY].map((key) => localStorage.getItem(key));
+      try {
+        localStorage.setItem(COMPLETED_KEY, JSON.stringify(data.completedLessons));
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(data.practiceHistory));
+        localStorage.setItem(VOD_KEY, JSON.stringify(data.vodReviews));
+      } catch (storageError) {
+        [COMPLETED_KEY, HISTORY_KEY, VOD_KEY].forEach((key, index) => {
+          if (previous[index] === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, previous[index] as string);
+        });
+        throw storageError;
+      }
       setNotice('Backup imported. Reloading the page to restore all progress…');
       window.setTimeout(() => window.location.reload(), 700);
     } catch (caught) {
