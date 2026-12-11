@@ -518,3 +518,84 @@ button,a{touch-action:manipulation}
 .legal-disclaimer p{margin:9px 0 0;color:#68756c;font-size:11px;line-height:1.75}
 @media(max-width:850px){.footer{grid-template-columns:1fr 1fr}.footer-identity{grid-column:1;grid-row:1}.footer>p{grid-column:1/-1;grid-row:2}.footer-legal{grid-column:2;grid-row:1}.footer-copyright{grid-row:3}}
 @media(max-width:600px){.footer{grid-template-columns:1fr;gap:18px}.footer-identity,.footer>p,.footer-legal{grid-column:1;grid-row:auto}.footer-legal{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.footer-legal small{grid-column:1/-1}.footer-copyright{grid-row:auto}.legal-block{grid-template-columns:1fr;gap:8px}.legal-index{padding:0}.legal-nav button{flex:1 1 auto}}
+
+/* Siege Institute — institutional tactical identity / 2026 */
+:root{
+ --ink:#101611;--paper:#e9e5d8;--muted:#a4a99a;
+ --line:rgba(184,157,101,.22);--teal:#7c8e70;--brass:#b99a61;
+ --signal:#d0b477;--panel:#18211a;--panel-2:#202b22;
+}
+body{
+ background:
+  radial-gradient(ellipse at 74% 2%,rgba(116,139,99,.13),transparent 36rem),
+  radial-gradient(ellipse at 8% 52%,rgba(184,157,101,.055),transparent 32rem),
+  repeating-linear-gradient(0deg,transparent 0 79px,rgba(190,177,139,.018) 80px),
+  repeating-linear-gradient(90deg,transparent 0 79px,rgba(190,177,139,.018) 80px),var(--ink);
+}
+.sidebar{background:rgba(11,17,13,.97);border-right:1px solid rgba(185,154,97,.26)}
+.top{background:rgba(15,22,17,.92);border-color:var(--line)}
+.top:after{background:linear-gradient(90deg,transparent,rgba(185,154,97,.55),rgba(124,142,112,.45),transparent)}
+.brand,.mobilebrand{gap:13px}
+.crest{display:block;width:44px;height:44px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.brand .crest{width:48px;height:48px}
+.mobilebrand .crest{width:31px;height:31px}
+.footer-identity .crest{width:34px;height:34px}
+.radar-core .crest{width:58px;height:58px;transform:rotate(-45deg);filter:drop-shadow(0 0 12px rgba(208,180,119,.25))}
+.brand b{letter-spacing:.24em}
+.brand small{color:#b99a61;letter-spacing:.34em}
+.sidebar nav button.active{background:linear-gradient(90deg,rgba(185,154,97,.17),rgba(124,142,112,.035));box-shadow:inset 2px 0 var(--signal)}
+.sidebar nav em,.side-foot>span{color:var(--signal)}
+.sidebar nav button:hover{background:#20291f}
+.eyebrow{color:var(--signal);border-color:rgba(208,180,119,.36);background:rgba(185,154,97,.07)}
+.hero:before{background:linear-gradient(115deg,rgba(124,142,112,.075),transparent 44%,rgba(185,154,97,.045))}
+.hero:after{background:repeating-linear-gradient(90deg,transparent 0 59px,rgba(208,180,119,.035) 60px),repeating-linear-gradient(0deg,transparent 0 59px,rgba(208,180,119,.035) 60px)}
+.eyebrow,.pagehead>small,.block>small,.evidence>div>small{color:var(--signal)}
+.primary{background:var(--signal);color:#12170f;box-shadow:0 8px 26px rgba(185,154,97,.12)}
+.primary:hover{background:#e2c991;box-shadow:0 12px 32px rgba(185,154,97,.2)}
+.plain{border-color:rgba(185,154,97,.48)}
+.top>span i,.rule span:last-child{color:var(--signal)}
+.top>div>small,.lang:hover{color:var(--signal)}
+.lang{border-color:rgba(185,154,97,.38)}
+.lang:hover{background:rgba(185,154,97,.14);color:var(--paper)}
+.radar-ring{border-color:rgba(124,142,112,.38)}
+.ring-three{border-color:rgba(185,154,97,.24)}
+.radar-grid{background:linear-gradient(rgba(185,154,97,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(185,154,97,.09) 1px,transparent 1px)}
+.radar-sweep{background:conic-gradient(from 0deg,transparent 0 76%,rgba(124,142,112,.025) 82%,rgba(185,154,97,.28) 99%,transparent)}
+.radar-core{border-color:rgba(208,180,119,.8);box-shadow:0 0 0 12px rgba(124,142,112,.05),0 0 55px rgba(185,154,97,.16),inset 0 0 30px rgba(124,142,112,.12)}
+.radar-point{background:var(--signal);box-shadow:0 0 0 6px rgba(185,154,97,.12),0 0 18px var(--signal)}
+.point-b{background:var(--teal);box-shadow:0 0 0 6px rgba(124,142,112,.12),0 0 18px var(--teal)}
+.match-card{border-color:rgba(185,154,97,.3);background:linear-gradient(145deg,rgba(34,46,35,.97),rgba(14,20,15,.97))}
+.match-top b,.match-score small,.match-bottom b{color:var(--signal)}
+.match-bars i{background:linear-gradient(to top,var(--teal),var(--signal))}
+.ticker{border-top-color:rgba(185,154,97,.18);background:rgba(124,142,112,.045)}
+.ticker-track b{color:var(--signal)}
+.pillars button:before,.cards article:before{background:var(--brass)}
+.pillars button:hover,.cards article:hover{border-color:rgba(208,180,119,.55);background:linear-gradient(145deg,#293629,#19221a)}
+.pillars button:hover:before,.cards article:hover:before{background:var(--signal)}
+.pillars button>small,.cards article>small,.lesson-meta small,.lesson-meta span,.playercard small,.resource-list small{color:#b9a06c}
+.pillars strong,.calcresult b,.progress-panel b{color:var(--signal)}
+.filters button.chosen{border-color:var(--signal);color:var(--signal);background:rgba(185,154,97,.09)}
+.stats>div,.mapcard:hover,.mapcard.selected{background:rgba(124,142,112,.09)}
+.mapcard:hover,.mapcard.selected{border-color:var(--signal)}
+.source-line a,.playerfoot a,.resource-list a,.lesson summary{color:var(--signal)}
+.progress-track i{background:linear-gradient(90deg,var(--teal),var(--signal))}
+.complete-toggle.is-complete{border-color:rgba(208,180,119,.45);color:var(--signal);background:rgba(185,154,97,.08)}
+.operator-playbook{background:linear-gradient(145deg,rgba(124,142,112,.07),rgba(185,154,97,.035))}
+.attack-guide{border-left-color:var(--teal)}
+.defence-guide{border-left-color:var(--signal)}
+.operator-guide small,.playbook-heading small,.playbook-heading>span{color:#b9a06c}
+.playbook-cycle>b,.operator-guide a{color:var(--signal)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline-color:var(--signal)}
+.footer-identity{display:flex;align-items:center;gap:12px}
+.footer-legal{display:flex;justify-content:flex-end;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.footer-legal small{width:100%;text-align:right;color:var(--signal);font:8px ui-monospace,monospace;letter-spacing:.16em}
+.footer-legal button{padding:5px 0;border:0;border-bottom:1px solid transparent;background:none;color:#b5b8a9;font-size:10px}
+.footer-legal button:hover{color:var(--signal);border-color:var(--signal)}
+.footer-copyright{grid-column:1/-1}
+@media(max-width:700px){
+ .brand .crest{width:44px;height:44px}
+ .footer-legal{justify-content:flex-start;gap:8px 14px}
+ .footer-legal small{text-align:left}
+ .footer-identity .crest{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){.page{animation:none}}
