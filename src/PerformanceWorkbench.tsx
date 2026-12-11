@@ -234,7 +234,7 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
     }
   };
 
-  return localizeTree(<section className="block performance-workbench">
+  return <>{localizeTree(<section className="block performance-workbench">
     <small>PERFORMANCE WORKBENCH / 01 · MANUAL VOD REVIEW</small>
     <h2>Turn rounds into evidence.</h2>
     <p className="muted">Build a match review, annotate decisive moments and convert observations into specific practice actions. Everything is stored in this browser; no video is uploaded.</p>
@@ -298,5 +298,5 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
       <div className="backup-actions"><button type="button" className="quiet-button" onClick={() => downloadBackup(reviews)}>Export backup ↓</button><button type="button" className="quiet-button" onClick={() => fileRef.current?.click()}>Import backup ↑</button><input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(event) => void importBackup(event.target.files?.[0])} /></div>
     </div>
     <p className="vod-footnote">Privacy note: reviews and backups remain under your control. The application does not upload match footage, player notes or personal progress to a server.</p>
-  </section>,lang);
+  </section>,lang)}</>;
 }
