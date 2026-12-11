@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Siege Institute crest</title><desc id="desc">Original institutional shield with compass, laurel and tactical geometry.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ead8a9"/><stop offset=".48" stop-color="#b99a61"/><stop offset="1" stop-color="#725a34"/></linearGradient>
+ <linearGradient id="field" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#29372b"/><stop offset=".55" stop-color="#18221c"/><stop offset="1" stop-color="#0e1511"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5e0d1"/><stop offset="1" stop-color="#8f9b86"/></linearGradient>
+</defs>
+<path d="M256 20 438 83v143c0 118-74 207-182 266C148 433 74 344 74 226V83z" fill="#0b100d" stroke="url(#gold)" stroke-width="12"/>
+<path d="M256 43 415 98v128c0 103-64 181-159 234-95-53-159-131-159-234V98z" fill="url(#field)" stroke="#8b7951" stroke-width="3"/>
+<path d="M256 58 398 107v118c0 91-56 162-142 211-86-49-142-120-142-211V107z" fill="none" stroke="#66775d" stroke-width="2" stroke-dasharray="3 9"/>
+<!-- heraldic upper arch -->
+<path d="M165 161Q256 89 347 161" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<path d="M181 164Q256 109 331 164" fill="none" stroke="#6f8064" stroke-width="2"/>
+<!-- compass rose -->
+<circle cx="256" cy="236" r="87" fill="#101914" stroke="url(#gold)" stroke-width="4"/>
+<circle cx="256" cy="236" r="73" fill="none" stroke="#708064" stroke-width="2"/>
+<circle cx="256" cy="236" r="54" fill="none" stroke="#9e895b" stroke-width="1.5" stroke-dasharray="2 7"/>
+<path d="M256 145 270 221 347 236 270 251 256 327 242 251 165 236 242 221z" fill="url(#gold)" opacity=".9"/>
+<path d="m256 174 8 54 54 8-54 8-8 54-8-54-54-8 54-8z" fill="#1b2a20" stroke="#d9c18a" stroke-width="2"/>
+<circle cx="256" cy="236" r="15" fill="#d8c28e" stroke="#0b120d" stroke-width="5"/>
+<circle cx="256" cy="236" r="5" fill="#18251b"/>
+<!-- laurel branches -->
+<g fill="none" stroke="#9b986a" stroke-width="3" stroke-linecap="round">
+ <path d="M153 300Q165 359 221 386M359 300Q347 359 291 386"/>
+</g>
+<g fill="#758567" stroke="#b49b65" stroke-width="1.5">
+ <path d="M160 320q-27-4-25-24 23 0 25 24m9 20q-27 1-30-19 23-5 30 19m15 17q-26 7-34-12 21-10 34 12m-6-44q-5-26 14-32 10 21-14 32m-3 53q-22 14-35-1 16-17 35 1"/>
+ <path d="M352 320q27-4 25-24-23 0-25 24m-9 20q27 1 30-19-23-5-30 19m-15 17q26 7 34-12-21-10-34 12m6-44q5-26-14-32-10 21 14 32m3 53q22 14 35-1-16-17-35 1"/>
+</g>
+<!-- institutional book mark -->
+<path d="M199 392q28-14 57 1 29-15 57-1v39q-28-13-57 2-29-15-57-2z" fill="#17231a" stroke="url(#gold)" stroke-width="3"/>
+<path d="M256 394v37m-47-29q22-7 39 3m55-3q-22-7-39 3" fill="none" stroke="#d4c18d" stroke-width="2"/>
+<path d="M218 445h76" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+<path d="M256 454v18" stroke="#b89a61" stroke-width="3"/>
+<path d="M243 471h26" stroke="#b89a61" stroke-width="3" stroke-linecap="round"/>
+</svg>
