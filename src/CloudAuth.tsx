@@ -76,10 +76,13 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
         nextWorkspace = data.workspace as Record<string, unknown>;
       } else {
         nextWorkspace = {};
-        for (const key of LEGACY_KEYS) {
-          const raw = localStorage.getItem(key);
-          if (raw !== null) {
-            try { nextWorkspace[key] = JSON.parse(raw) as unknown; } catch { /* Invalid legacy entries remain untouched for manual recovery. */ }
+        const migrationDone = localStorage.getItem('si_cloud_migration_v1') === 'completed';
+        if (!migrationDone) {
+          for (const key of LEGACY_KEYS) {
+            const raw = localStorage.getItem(key);
+            if (raw !== null) {
+              try { nextWorkspace[key] = JSON.parse(raw) as unknown; } catch { /* Invalid legacy entries remain untouched for manual recovery. */ }
+            }
           }
         }
         const { error: saveError } = await supabase.from('user_workspace').upsert({
@@ -94,6 +97,7 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
           : (user.email?.split('@')[0] ?? 'Player').slice(0, 100)
       }, { onConflict: 'id' });
       if (active) {
+        try { localStorage.setItem('si_cloud_migration_v1', 'completed'); } catch { /* Migration is still protected by the cloud row. */ }
         workspaceRef.current = nextWorkspace;
         setWorkspace(nextWorkspace);
         setWorkspaceReady(true);
@@ -143,24 +147,14 @@ function useCloudContext() {
 export function useWorkspaceState<T>(key: string, fallback: T | (() => T)): [T, Dispatch<SetStateAction<T>>] {
   const { session, workspace, workspaceReady, updateWorkspaceValue } = useCloudContext();
   const defaultValue = typeof fallback === 'function' ? (fallback as () => T)() : fallback;
-  const [guestValue, setGuestValue] = useState<T>(() => readLocal(key, defaultValue));
-
-  useEffect(() => {
-    if (!session) setGuestValue(readLocal(key, defaultValue));
-  }, [session?.user.id, key]);
-
-  const value = session
-    ? (workspaceReady && Object.prototype.hasOwnProperty.call(workspace, key) ? workspace[key] as T : guestValue)
-    : guestValue;
+  const value = session && workspaceReady && Object.prototype.hasOwnProperty.call(workspace, key)
+    ? workspace[key] as T
+    : defaultValue;
 
   const setValue: Dispatch<SetStateAction<T>> = (nextValue) => {
+    if (!session || !workspaceReady) return;
     const next = typeof nextValue === 'function' ? (nextValue as (previous: T) => T)(value) : nextValue;
-    if (session) {
-      updateWorkspaceValue(key, next);
-    } else {
-      setGuestValue(next);
-      try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* Guest mode remains usable when browser storage is unavailable. */ }
-    }
+    updateWorkspaceValue(key, next);
   };
   return [value, setValue];
 }
