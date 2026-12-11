@@ -17,10 +17,11 @@ import { AccountControl, AuthWorkspaceProvider, useCloudAuth, useWorkspaceState 
 const crestSrc = '/siege-institute/siege-institute-crest.svg';
 
 const navGroups: {id:string;title:{en:string;es:string};items:Section[]}[] = [
- {id:'foundation',title:{en:'FOUNDATION',es:'FUNDAMENTOS'},items:['overview','academy','maps','research','archive']},
- {id:'player',title:{en:'PLAYER DEVELOPMENT',es:'DESARROLLO INDIVIDUAL'},items:['player-lab','players','performance-lab']},
- {id:'team',title:{en:'TEAM & TACTICS',es:'EQUIPO Y TÁCTICA'},items:['team-hub','tactical-lab','utility-lab','match-prep','vod-studio']},
- {id:'competitive',title:{en:'COMPETITIVE',es:'COMPETICIÓN'},items:['competitive','operations','intelligence-hub','scouting','competition-centre','tools','institute']}
+ {id:'institute',title:{en:'THE INSTITUTE',es:'EL INSTITUTO'},items:['overview','institute']},
+ {id:'academy',title:{en:'ACADEMY & KNOWLEDGE',es:'ACADEMIA Y CONOCIMIENTO'},items:['academy','maps','research','archive']},
+ {id:'player',title:{en:'INDIVIDUAL DEVELOPMENT',es:'DESARROLLO INDIVIDUAL'},items:['player-lab','players','performance-lab']},
+ {id:'operations',title:{en:'OPERATIONS DESK',es:'CENTRO DE OPERACIONES'},items:['operations','team-hub','tactical-lab','utility-lab','match-prep','vod-studio']},
+ {id:'competitive',title:{en:'COMPETITIVE & INTELLIGENCE',es:'COMPETICIÓN E INTELIGENCIA'},items:['competitive','intelligence-hub','scouting','competition-centre','tools']}
 ];
 const nav: Section[] = navGroups.flatMap(group=>group.items);
 const labels: Record<'en'|'es',Record<string,string>> = {
@@ -76,7 +77,7 @@ function AppContent(){
  const [q,setQ]=useState('');
  const [filter,setFilter]=useState('All');
  const [menu,setMenu]=useState(false);
- const [openNavGroup,setOpenNavGroup]=useState('foundation');
+ const [openNavGroup,setOpenNavGroup]=useState('academy');
  const menuButtonRef=useRef<HTMLButtonElement>(null);
  const [selectedMap,setSelectedMap]=useState(()=>readRoute().mapName);
  const [selectedLesson,setSelectedLesson]=useState(()=>readRoute().lessonId);
@@ -96,7 +97,7 @@ function AppContent(){
  const searchable=(values:unknown[])=>{const collect=(value:unknown):string[]=>Array.isArray(value)?value.flatMap(collect):typeof value==='string'?[value,translateText(value,lang)]:[String(value??'')];return values.flatMap(collect).join(' ').toLowerCase()};
  useEffect(()=>{try{localStorage.setItem('si_language',lang)}catch{/* Language preference is optional. */}},[lang]);
  useEffect(()=>{const label=labels[lang][page]??(lang==='es'?'Instituto':'Institute');document.title=page==='overview'?(lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.'):`${label} | Siege Institute`;document.documentElement.lang=lang;},[lang,page]);
- useEffect(()=>{const syncRoute=()=>{const route=readRoute();setPage(route.page);setSelectedMap(route.mapName);setSelectedLesson(route.lessonId);setOpenNavGroup(navGroups.find(group=>group.items.includes(route.page))?.id??'foundation');setMenu(false);};window.addEventListener('popstate',syncRoute);return()=>window.removeEventListener('popstate',syncRoute);},[]);
+ useEffect(()=>{const syncRoute=()=>{const route=readRoute();setPage(route.page);setSelectedMap(route.mapName);setSelectedLesson(route.lessonId);setOpenNavGroup(navGroups.find(group=>group.items.includes(route.page))?.id??'institute');setMenu(false);};window.addEventListener('popstate',syncRoute);return()=>window.removeEventListener('popstate',syncRoute);},[]);
  useEffect(()=>{if(!menu)return;const panel=document.getElementById('site-navigation');const getFocusable=()=>Array.from(panel?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]).filter(element=>element.offsetParent!==null);getFocusable()[0]?.focus();const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();setMenu(false);return;}if(event.key==='Tab'){const elements=getFocusable();if(elements.length===0){event.preventDefault();return;}const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}};window.addEventListener('keydown',onKeyDown);const isMobile=window.matchMedia('(max-width: 700px)').matches;const previousOverflow=document.body.style.overflow;if(isMobile)document.body.style.overflow='hidden';return()=>{window.removeEventListener('keydown',onKeyDown);if(isMobile)document.body.style.overflow=previousOverflow;menuButtonRef.current?.focus();};},[menu]);
  const savePracticeSession=()=>{if(!authSession||session.length===0)return;const entry={id:String(Date.now()),date:new Date().toISOString().slice(0,10),focus:sessionFocus,duration:sessionDuration,notes:sessionNotes.trim(),blocks:[...session]};setPracticeHistory(old=>[entry,...old].slice(0,30));setSessionNotes('');};
  const go=(p:Section)=>{setPage(p);window.history.pushState(null,'',routeFor(p,selectedMap,selectedLesson));setOpenNavGroup(navGroups.find(group=>group.items.includes(p))?.id??'foundation');setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
