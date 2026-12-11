@@ -446,3 +446,14 @@ button,a{touch-action:manipulation}
 .scout-note{margin:17px 0 0;color:#84958c;font-size:10px;line-height:1.6}
 @media(max-width:800px){.scout-search{grid-template-columns:1fr 140px}.scout-submit{grid-column:1/-1}.scout-providers{grid-template-columns:1fr}}
 @media(max-width:700px){.top{min-height:60px;height:60px;padding-top:env(safe-area-inset-top,0px);background:rgba(17,22,27,.94)}.top:after{left:18px;right:18px}.scout-search{grid-template-columns:1fr}.scout-submit{grid-column:auto}.scout-providers>a{min-height:135px}}
+
+
+/* Navigation overflow: keep the brand and footer in place while the section list scrolls. */
+.sidebar{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.sidebar nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;align-content:start;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#52645f transparent;padding:2px 4px 12px 0}
+.sidebar nav::-webkit-scrollbar{width:5px}
+.sidebar nav::-webkit-scrollbar-track{background:transparent}
+.sidebar nav::-webkit-scrollbar-thumb{background:#52645f;border-radius:8px}
+.sidebar nav button{flex:none}
+.side-foot{flex:none}
+@media(max-width:700px){.sidebar{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}.side-label{margin-top:38px}}
