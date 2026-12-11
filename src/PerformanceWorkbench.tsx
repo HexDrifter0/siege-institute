@@ -224,6 +224,9 @@ export default function PerformanceWorkbench({lang}:{lang:Language}) {
     }
   };
 
+  if(!session)return <section className="block performance-workbench"><small>ACCOUNT REQUIRED / VOD STUDIO</small><h2>{lang==='es'?'Inicia sesión para guardar tus revisiones.':'Sign in to save your reviews.'}</h2><p className="muted">{lang==='es'?'Las revisiones VOD son privadas y se sincronizan con tu cuenta. Usa el botón Acceder de la barra superior.':'VOD reviews are private and sync to your account. Use the Sign in control in the top bar.'}</p></section>;
+  if(!workspaceReady)return <section className="block performance-workbench"><h2>{lang==='es'?'Sincronizando tu espacio…':'Syncing your workspace…'}</h2></section>;
+
   return <>{localizeTree(<section className="block performance-workbench">
     <small>PERFORMANCE WORKBENCH / 01 · MANUAL VOD REVIEW</small>
     <h2>Turn rounds into evidence.</h2>
