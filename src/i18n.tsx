@@ -869,6 +869,22 @@ Object.assign(es, {
   'INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM':'PLATAFORMA INDEPENDIENTE DE CONOCIMIENTO COMPETITIVO',
   'INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM':'PROYECTO INDEPENDIENTE · PLATAFORMA DE CONOCIMIENTO COMPETITIVO'
 });
+Object.assign(es, {
+  'SIEGE INSTITUTE · DEC 2026 · 0.3':'SIEGE INSTITUTE · DIC 2026 · 0.3',
+  '● FOUNDATION / 0.3':'● FUNDAMENTOS / 0.3',
+  '● INDEPENDENT TACTICAL INSTITUTION':'● INSTITUCIÓN TÁCTICA INDEPENDIENTE',
+  'FIELD / 01':'CAMPO / 01',
+  'RESEARCH / 02':'INVESTIGACIÓN / 02',
+  'FIG. 001 — TACTICAL RADAR':'FIG. 001 — RADAR TÁCTICO',
+  'SIEGE INSTITUTE / TACTICAL REFERENCE':'SIEGE INSTITUTE / REFERENCIA TÁCTICA',
+  '10 FIELD GUIDES':'10 GUÍAS DE CAMPO',
+  'SIEGE INSTITUTE FIELD GUIDE':'GUÍA DE CAMPO DE SIEGE INSTITUTE',
+  'PERFORMANCE WORKBENCH / 01 · MANUAL VOD REVIEW':'PUESTO DE RENDIMIENTO / 01 · ANÁLISIS VOD MANUAL',
+  'OBSERVATION':'OBSERVACIÓN',
+  'DATA PORTABILITY / 02':'PORTABILIDAD DE DATOS / 02',
+  'Multiplier':'Multiplicador',
+  'DEC 2026':'DIC 2026'
+});
 const en: Record<string, string> = {
   'Prioriza apertura y control vertical. La actualización Y11S4 añadió una entrada de atacante detrás del edificio, cobertura exterior y cambios en las posiciones defensivas de segunda planta.':'Prioritise hard breach and vertical control. The Y11S4 update added an attacker entrance behind the building, exterior cover and changes to second-floor defensive positions.',
   'Abre una pared principal con Ace o Thermite; reserva Hibana para trampillas y Buck para presión vertical. Dokkaebi ayuda a localizar defensores antes de entrar.':'Open a main wall with Ace or Thermite; save Hibana for hatches and Buck for vertical pressure. Dokkaebi helps locate defenders before entry.',
