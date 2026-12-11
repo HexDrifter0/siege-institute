@@ -39,8 +39,8 @@ export default function App(){
  const savePracticeSession=()=>{if(session.length===0)return;const entry={id:String(Date.now()),date:new Date().toISOString().slice(0,10),focus:sessionFocus,duration:sessionDuration,notes:sessionNotes.trim(),blocks:[...session]};setPracticeHistory(old=>[entry,...old].slice(0,30));setSessionNotes('');};
  const go=(p:Section)=>{setPage(p);setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
  const filteredResearch=useMemo(()=>research.filter(r=>(filter==='All'||r[3]===filter)&&searchable(r).includes(q.toLowerCase())),[filter,q,lang]);
- const filteredArchive=useMemo(()=>archive.filter(r=>(filter==='All'||r[2]===filter)&&searchable(r).includes(q.toLowerCase())),[filter,q]);
- const filteredMaps=useMemo(()=>maps.filter(m=>(filter==='All'||m.group===filter)&&searchable([m.name,m.group,m.status,m.detail,m.attack,m.defence,m.plan,m.commonError]).includes(q.toLowerCase())),[filter,q]);
+ const filteredArchive=useMemo(()=>archive.filter(r=>(filter==='All'||r[2]===filter)&&searchable(r).includes(q.toLowerCase())),[filter,q,lang]);
+ const filteredMaps=useMemo(()=>maps.filter(m=>(filter==='All'||m.group===filter)&&searchable([m.name,m.group,m.status,m.detail,m.attack,m.defence,m.plan,m.commonError]).includes(q.toLowerCase())),[filter,q,lang]);
  const filteredPlayers=useMemo(()=>players.filter(p=>searchable([p.name,p.team,p.status,p.ads,p.note]).includes(q.toLowerCase())),[q,lang]);
  const activeMap=maps.find(m=>m.name===selectedMap)||maps[0];
  const profileA=players.find(p=>p.name===compareA)||players[0];
