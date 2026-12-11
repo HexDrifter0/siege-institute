@@ -127,6 +127,7 @@ function downloadBackup(reviews: VodReview[], completedLessons: unknown[], pract
 }
 
 export default function PerformanceWorkbench({lang}:{lang:Language}) {
+  const {session,workspaceReady}=useCloudAuth();
   const [reviews, setReviews] = useWorkspaceState<VodReview[]>(VOD_KEY, readReviews);
   const [completedLessons, setCompletedLessons] = useWorkspaceState<unknown[]>(COMPLETED_KEY, () => readArray(COMPLETED_KEY));
   const [practiceHistory, setPracticeHistory] = useWorkspaceState<unknown[]>(HISTORY_KEY, () => readArray(HISTORY_KEY));
