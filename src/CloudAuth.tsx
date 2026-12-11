@@ -12,15 +12,6 @@ const LEGACY_KEYS = [
   'si_vod_reviews', 'si_completed_lessons', 'si_practice_history'
 ] as const;
 
-function readLocal<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw === null ? fallback : JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
-}
-
 type CloudContextValue = {
   session: Session | null;
   authReady: boolean;
