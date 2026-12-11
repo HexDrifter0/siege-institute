@@ -739,7 +739,7 @@ export const research=[
   ['RES-PLT-001','Platform and input-method comparability','Methodology','Experimental','PC / Console','A protocol for preventing invalid comparisons across platform, input method, sensitivity, frame conditions and control settings.'],
   ['RES-SET-OBS-001','Published PC settings snapshot register','Player data','Observed','PC','Observed record: the public player directory stores dated PC configuration snapshots with DPI, polling rate, H/V sensitivity, multiplier, ADS, FOV, resolution and aspect ratio where published. This describes the directory sample only; it is not a recommendation or a universal performance finding.'],
   ['RES-MAP-OBS-001','Bank objective and floor reference review','Map systems','Observed','All platforms','Observed reference record: Bank dossier separates the four bomb sites and the roof, second floor, first floor and basement. Room names and route relationships are study references and must be checked against the live game after map updates.'],
-  ['RES-ACA-VER-001','Public learning and assessment standard','Education','Verified','All platforms','Institutional content standard: each public lesson must state an objective, concepts, a guided exercise, a checkpoint and a knowledge assessment. This verifies the educational structure, not every gameplay claim in each lesson.')
+  ['RES-ACA-VER-001','Public learning and assessment standard','Education','Verified','All platforms','Institutional content standard: each public lesson must state an objective, concepts, a guided exercise, a checkpoint and a knowledge assessment. This verifies the educational structure, not every gameplay claim in each lesson.']
 ];
 
 export const archive=[
