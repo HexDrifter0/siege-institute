@@ -77,7 +77,7 @@ function AppContent(){
  const [q,setQ]=useState('');
  const [filter,setFilter]=useState('All');
  const [menu,setMenu]=useState(false);
- const [openNavGroup,setOpenNavGroup]=useState('academy');
+ const [openNavGroup,setOpenNavGroup]=useState(()=>navGroups.find(group=>group.items.includes(readRoute().page))?.id??'institute');
  const menuButtonRef=useRef<HTMLButtonElement>(null);
  const [selectedMap,setSelectedMap]=useState(()=>readRoute().mapName);
  const [selectedLesson,setSelectedLesson]=useState(()=>readRoute().lessonId);
