@@ -138,15 +138,22 @@ function useCloudContext() {
 export function useWorkspaceState<T>(key: string, fallback: T | (() => T)): [T, Dispatch<SetStateAction<T>>] {
   const { session, workspace, workspaceReady, updateWorkspaceValue } = useCloudContext();
   const defaultValue = typeof fallback === 'function' ? (fallback as () => T)() : fallback;
-  const localValue = readLocal(key, defaultValue);
+  const [guestValue, setGuestValue] = useState<T>(() => readLocal(key, defaultValue));
+
+  useEffect(() => {
+    if (!session) setGuestValue(readLocal(key, defaultValue));
+  }, [session?.user.id, key]);
+
   const value = session
-    ? (workspaceReady && Object.prototype.hasOwnProperty.call(workspace, key) ? workspace[key] as T : localValue)
-    : localValue;
+    ? (workspaceReady && Object.prototype.hasOwnProperty.call(workspace, key) ? workspace[key] as T : guestValue)
+    : guestValue;
+
   const setValue: Dispatch<SetStateAction<T>> = (nextValue) => {
     const next = typeof nextValue === 'function' ? (nextValue as (previous: T) => T)(value) : nextValue;
     if (session) {
       updateWorkspaceValue(key, next);
     } else {
+      setGuestValue(next);
       try { localStorage.setItem(key, JSON.stringify(next)); } catch { /* Guest mode remains usable when browser storage is unavailable. */ }
     }
   };
