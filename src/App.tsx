@@ -72,7 +72,7 @@ function AppContent(){
  const {session:authSession}=useCloudAuth();
  const [lang,setLang]=useState<Language>(()=>{try{return localStorage.getItem('si_language')==='es'?'es':'en'}catch{return 'en'}});
  const [page,setPage]=useState<Section>(()=>readRoute().page);
- const [operationsTab,setOperationsTab]=useState<'player'|'team'|'tactics'|'vod'|'events'|'intel'>('player');
+ const [operationsTab,setOperationsTab]=useState<'player'|'team'|'tactics'|'vod'|'events'|'intel'>('team');
  const [q,setQ]=useState('');
  const [filter,setFilter]=useState('All');
  const [menu,setMenu]=useState(false);
