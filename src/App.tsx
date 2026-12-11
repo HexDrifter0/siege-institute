@@ -4,7 +4,7 @@ import InstituteSuite from './InstituteSuite';
 import DivisionPage from './DivisionPage';
 import LegalPage from './LegalPage';
 import MapDossier from './MapDossier';
-import { archive, bankOperatorGuides, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
+import { archive, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
 import { localizeTree, translateText, type Language } from './i18n';
 import { AccountControl, AuthWorkspaceProvider, useCloudAuth, useWorkspaceState } from './CloudAuth';
 
