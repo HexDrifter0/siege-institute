@@ -61,7 +61,7 @@ function isValidBackup(value: unknown): value is {
   const validEvent = (event: unknown) => {
     if (!event || typeof event !== 'object') return false;
     const item = event as Record<string, unknown>;
-    return typeof item.id === 'string' && typeof item.timestamp === 'string' &&
+    return typeof item.id === 'string' && typeof item.createdAt === 'string' && typeof item.timestamp === 'string' &&
       /^\d{1,2}:\d{2}$/.test(item.timestamp) && typeof item.round === 'number' &&
       Number.isInteger(item.round) && item.round >= 1 && item.round <= 9 &&
       ['Preparation', 'Action', 'Post-round'].includes(String(item.phase)) &&
