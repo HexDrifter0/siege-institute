@@ -831,6 +831,31 @@ Object.assign(es, {
   'ProSettings — R6 player settings':'ProSettings — configuraciones de jugadores de R6'
 });
 
+Object.assign(es, {
+  'A practical attacking role system.':'Un sistema práctico de roles de ataque.',
+  'The video’s six-role framework has been expanded into a flexible responsibility model. It is not a mandatory six-player lineup: assign functions first, then select operators for the map, site, bans and opponent.':'El modelo de seis roles del vídeo se ha ampliado hasta convertirlo en un sistema flexible de responsabilidades. No es una alineación obligatoria de seis jugadores: asigna primero las funciones y después elige operadores según el mapa, el emplazamiento, los vetos y el rival.',
+  'Role-specific instructions for Bank operations.':'Instrucciones específicas por rol para jugar en Bank.',
+  'ATTACKING DOCTRINE / SIX RESPONSIBILITIES':'DOCTRINA DE ATAQUE / SEIS RESPONSABILIDADES',
+  'ATTACKING ROLE':'ROL DE ATAQUE',
+  'Responsibilities':'Responsabilidades',
+  'Dependencies':'Dependencias',
+  'Common failure:':'Error habitual:',
+  'Example operators:':'Operadores de ejemplo:',
+  'ROLE SEQUENCE / NOT A FIXED ORDER':'SECUENCIA DE ROLES / NO ES UN ORDEN FIJO',
+  '01 · INFORMATION':'01 · INFORMACIÓN',
+  '02 · ACCESS':'02 · ACCESO',
+  '03 · PRESSURE':'03 · PRESIÓN',
+  '04 · FLANK SECURITY':'04 · SEGURIDAD DE FLANCOS',
+  '05 · EXECUTION':'05 · EJECUCIÓN',
+  'Source note: adapted and rewritten from the user-provided video credited on-screen to @yul0zera. Operator examples are illustrative, not exclusive or patch-proof recommendations.':'Nota de fuente: contenido adaptado y reescrito a partir del vídeo proporcionado por el usuario, que muestra el crédito @yul0zera. Los operadores son ejemplos ilustrativos, no recomendaciones exclusivas ni inmunes a cambios de parche.',
+  '30 minutes':'30 minutos',
+  '45 minutes':'45 minutos',
+  '60 minutes':'60 minutos',
+  '90 minutes':'90 minutos',
+  '120 minutes':'120 minutos',
+  'Ranked additional':'Igualadas adicionales',
+  'INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM':'PLATAFORMA INDEPENDIENTE DE CONOCIMIENTO COMPETITIVO'
+});
 const en: Record<string, string> = {
   'Prioriza apertura y control vertical. La actualización Y11S4 añadió una entrada de atacante detrás del edificio, cobertura exterior y cambios en las posiciones defensivas de segunda planta.':'Prioritise hard breach and vertical control. The Y11S4 update added an attacker entrance behind the building, exterior cover and changes to second-floor defensive positions.',
   'Abre una pared principal con Ace o Thermite; reserva Hibana para trampillas y Buck para presión vertical. Dokkaebi ayuda a localizar defensores antes de entrar.':'Open a main wall with Ace or Thermite; save Hibana for hatches and Buck for vertical pressure. Dokkaebi helps locate defenders before entry.',
@@ -964,7 +989,7 @@ export function translateText(value: string, language: Language): string {
   const leading = value.match(/^\s*/)?.[0] ?? '';
   const trailing = value.match(/\s*$/)?.[0] ?? '';
   const key = value.trim();
-  const translated = dictionary[key];
+  const translated = dictionary[key] ?? (language === 'en' && key.startsWith('Top 50 histórico #') ? `Historical Top 50 #${key.slice('Top 50 histórico #'.length)}` : undefined);
   return translated ? leading + translated + trailing : value;
 }
 
