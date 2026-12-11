@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { translateText, type Language } from './i18n';
-import type { Section } from './data';
 import { lessons } from './data';
 import { useCloudAuth, useWorkspaceState } from './CloudAuth';
 
