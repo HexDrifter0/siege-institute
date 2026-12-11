@@ -47,7 +47,6 @@ The database contains:
 - `profiles`: display name and optional player identity fields.
 - `user_workspace`: private JSON workspace for Player Lab, Team Hub, VOD notes, scrims, strategies and related personal modules.
 - `academy_progress`: per-user lesson completion records.
-- `practice_history`: per-user practice log records.
 
 RLS is enabled on every table. Policies require `auth.uid()` to match the row owner. The `anon` role has no table privileges; the `authenticated` role receives the required CRUD grants. The frontend never uses a service-role key.
 
@@ -61,7 +60,7 @@ Personal progress and workstations are account-gated. Public learning and refere
 
 After schema changes, verify:
 
-- RLS is enabled on all four public tables.
+- RLS is enabled on all three public tables.
 - Policies are scoped to `authenticated` and compare the owner column with `auth.uid()`.
 - No service-role key appears in the built frontend or repository.
 - Security, performance and health advisors return no unresolved high-severity findings.
