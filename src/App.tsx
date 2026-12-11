@@ -31,6 +31,7 @@ export default function App(){
  const [sessionFocus,setSessionFocus]=useState('Ranked consistency');
  const [sessionNotes,setSessionNotes]=useState('');
  const t=labels[lang];
+ const searchable=(values:unknown[])=>{const collect=(value:unknown):string[]=>Array.isArray(value)?value.flatMap(collect):typeof value==='string'?[value,translateText(value,lang)]:[String(value??'')];return values.flatMap(collect).join(' ').toLowerCase()};
  useEffect(()=>{try{localStorage.setItem('si_language',lang)}catch{/* Language preference is optional. */}},[lang]);
  useEffect(()=>{document.title=lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.';document.documentElement.lang=lang;},[lang]);
  useEffect(()=>{if(!menu)return;const panel=document.getElementById('site-navigation');const getFocusable=()=>Array.from(panel?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]).filter(element=>element.offsetParent!==null);getFocusable()[0]?.focus();const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();setMenu(false);return;}if(event.key==='Tab'){const elements=getFocusable();if(elements.length===0){event.preventDefault();return;}const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}};window.addEventListener('keydown',onKeyDown);const isMobile=window.matchMedia('(max-width: 700px)').matches;const previousOverflow=document.body.style.overflow;if(isMobile)document.body.style.overflow='hidden';return()=>{window.removeEventListener('keydown',onKeyDown);if(isMobile)document.body.style.overflow=previousOverflow;menuButtonRef.current?.focus();};},[menu]);
@@ -46,7 +47,6 @@ export default function App(){
  const profileA=players.find(p=>p.name===compareA)||players[0];
  const profileB=players.find(p=>p.name===compareB)||players[1];
  const effectiveEdpi=Math.round(dpi*sens*mult/0.02);
- const searchable=(values:unknown[])=>{const collect=(value:unknown):string[]=>Array.isArray(value)?value.flatMap(collect):typeof value==='string'?[value,translateText(value,lang)]:[String(value??'')];return values.flatMap(collect).join(' ').toLowerCase()};
  const navLabel=(n:Section)=>t[n];
  return <>{localizeTree(<div className="layout">
   <a className="skip-link" href="#main-content">Skip to content</a>
