@@ -885,6 +885,13 @@ Object.assign(es, {
   'Multiplier':'Multiplicador',
   'DEC 2026':'DIC 2026'
 });
+Object.assign(es, {
+  'Professional · Ranked · Y11S4':'Profesional · Igualadas · Y11S4',
+  'Ranked additional · según rotación':'Igualadas adicionales · según rotación'
+});
+Object.assign(en, {
+  'Ranked additional · según rotación':'Additional Ranked pool · rotation dependent'
+});
 const en: Record<string, string> = {
   'Prioriza apertura y control vertical. La actualización Y11S4 añadió una entrada de atacante detrás del edificio, cobertura exterior y cambios en las posiciones defensivas de segunda planta.':'Prioritise hard breach and vertical control. The Y11S4 update added an attacker entrance behind the building, exterior cover and changes to second-floor defensive positions.',
   'Abre una pared principal con Ace o Thermite; reserva Hibana para trampillas y Buck para presión vertical. Dokkaebi ayuda a localizar defensores antes de entrar.':'Open a main wall with Ace or Thermite; save Hibana for hatches and Buck for vertical pressure. Dokkaebi helps locate defenders before entry.',
