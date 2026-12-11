@@ -93,7 +93,7 @@ export default function MapDossier({ map, lang, onBack }: Props) {
           <p>{lang === 'es' ? floorData.esNote : floorData.note}</p>
           <div className="floor-room-grid">{(lang === 'es' ? floorData.esRooms : floorData.rooms).map(room => <span key={room}>{room}</span>)}</div>
           <a className="map-external-link" href="https://r6coach.com/maps/bank/" target="_blank" rel="noreferrer">{lang === 'es' ? 'EXPLORAR GEOMETRÍA 3D Y HABITACIONES ↗' : 'EXPLORE 3D GEOMETRY & ROOMS ↗'}</a>
-        </div>
+        </div>}
         <p className="map-source-note">{lang === 'es' ? 'La estructura se ha contrastado con referencias de planos y callouts de la comunidad. El visor 3D es un recurso externo independiente y está en fase pre-alpha.' : 'The structure is cross-checked against community floor-plan and callout references. The 3D viewer is an independent third-party resource in pre-alpha.'}</p>
       </> : <div className="floor-blueprint floor-blueprint-generic">
         <h3>{lang === 'es' ? 'Consulta la geometría de este mapa' : 'Explore this map’s geometry'}</h3>
