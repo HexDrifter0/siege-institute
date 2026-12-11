@@ -88,6 +88,7 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
           : (user.email?.split('@')[0] ?? 'Player').slice(0, 100)
       }, { onConflict: 'id' });
       if (active) {
+        for (const key of LEGACY_KEYS) { try { localStorage.removeItem(key); } catch { /* Cloud remains the source of truth. */ } }
         try { localStorage.setItem('si_cloud_migration_v1', 'completed'); } catch { /* Migration is still protected by the cloud row. */ }
         workspaceRef.current = nextWorkspace;
         setWorkspace(nextWorkspace);
