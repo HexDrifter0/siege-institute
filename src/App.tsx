@@ -8,7 +8,7 @@ import LearningDossier from './LearningDossier';
 import DevelopmentWorkspace from './DevelopmentWorkspace';
 import ScoutingWorkspace from './ScoutingWorkspace';
 import ArchiveWorkspace from './ArchiveWorkspace';
-import { archive, divisions, lessons, levels, maps, players, research, resources, type Section } from './data';
+import { archive, divisions, lessons, levels, maps, players, research, type Section } from './data';
 import { localizeTree, translateText, type Language } from './i18n';
 import { AccountControl, AuthWorkspaceProvider, useCloudAuth, useWorkspaceState } from './CloudAuth';
 
