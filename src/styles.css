@@ -753,3 +753,97 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
  .account-modal-topline,.account-modal-footer{letter-spacing:.06em}
 }
 @media(prefers-reduced-motion:reduce){.account-overlay,.account-modal{animation:none}}
+
+
+/* Command bar layout correction: prevent the breadcrumb and account controls
+   from occupying the same grid cell at tablet widths. */
+@media (min-width:701px) and (max-width:1100px){
+  .top{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:18px;
+  }
+  .top-identity{display:none}
+  .top-context{
+    grid-column:1;
+    grid-row:1;
+    justify-content:flex-start;
+    min-width:0;
+  }
+  .top-context>small{display:inline}
+  .top-actions{
+    grid-column:2;
+    grid-row:1;
+    gap:10px;
+  }
+}
+@media (max-width:700px){
+  .top{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 42px auto;
+    align-items:center;
+    column-gap:9px;
+    row-gap:0;
+    min-height:68px;
+    height:auto;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;
+  }
+  .top-identity{display:contents}
+  .top .mobilebrand{
+    grid-column:1;
+    grid-row:1;
+    min-width:0;
+    width:100%;
+    overflow:hidden;
+  }
+  .top .mobilebrand span{overflow:hidden}
+  .top .mobilebrand b,
+  .top .mobilebrand small{
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .top .hamb{
+    grid-column:2;
+    grid-row:1;
+    width:42px;
+    min-width:42px;
+    height:42px;
+    min-height:42px;
+    margin:0;
+    padding:0;
+    justify-self:center;
+  }
+  .top-context{display:none}
+  .top-actions{
+    grid-column:3;
+    grid-row:1;
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:7px;
+    min-width:0;
+  }
+  .top-actions .lang{min-width:40px;width:40px;min-height:40px;padding:6px}
+  .top-actions .account-control{min-width:0}
+  .top-actions .account-trigger{
+    max-width:clamp(88px,25vw,132px);
+    min-height:40px;
+    padding:8px 9px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+}
+@media (max-width:370px){
+  .top{
+    grid-template-columns:minmax(0,1fr) 40px auto;
+    column-gap:6px;
+    padding-left:10px;
+    padding-right:10px;
+  }
+  .top .mobilebrand{gap:7px}
+  .top .mobilebrand .crest{width:29px;height:29px}
+  .top .mobilebrand small{display:none}
+  .top .hamb{width:40px;min-width:40px;height:40px;min-height:40px}
+  .top-actions{gap:5px}
+  .top-actions .lang{width:38px;min-width:38px}
+  .top-actions .account-trigger{max-width:92px;padding:7px 7px;font-size:8px}
+}
