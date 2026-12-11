@@ -71,7 +71,10 @@ export default function MapDossier({ map, lang, onBack }: Props) {
   const guides = useMemo(() => picks.map(name => ({ name, ...genericGuide(name, side, lang) })), [picks, side, lang]);
   const activeSite = bankSites.find(site => site.id === siteId) || bankSites[0];
   const title = lang === 'es' ? 'DOSSIER DE MAPA' : 'MAP DOSSIER';
-  const externalMapUrl = isBank ? 'https://r6coach.com/maps/bank/' : 'https://r6maps.org/';
+  const mapSlugs: Record<string, string> = { Bank:'bank', Border:'border', Chalet:'chalet', Clubhouse:'club-house', Villa:'villa', Fortress:'fortress', 'Kafe Dostoyevsky':'kafe-dostoyevsky', Lair:'lair', 'Nighthaven Labs':'nighthaven-labs', Oregon:'oregon', Coastline:'coastline', Consulate:'consulate', Kanal:'kanal', Outback:'outback', 'Calypso Casino':'calypso-casino', 'Emerald Plains':'emerald-plains', Favela:'favela', 'Hereford Base':'hereford', House:'house', 'Presidential Plane':'plane', Skyscraper:'skyscraper', 'Stadium Alpha':'stadium-alpha', 'Stadium Bravo':'stadium-bravo', 'Theme Park':'theme-park', Tower:'tower', Yacht:'yacht', 'Close Quarter':'close-quarter' };
+  const mapSlug = mapSlugs[map.name] || map.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const floorToken = floor === 'B' ? 'b' : floor === 'Roof' ? 'r' : floor === '2F' ? '2' : '1';
+  const externalMapUrl = 'https://r6maps.org/#' + mapSlug + '/' + floorToken + '/bomb';
 
   return <div className="page map-dossier-page">
     <div className="map-dossier-top">
@@ -92,13 +95,15 @@ export default function MapDossier({ map, lang, onBack }: Props) {
           <div className="floor-blueprint-head"><div><small>{lang === 'es' ? 'PLANO DE PLANTA / BANCO' : 'FLOOR PLAN / BANK'}</small><h3>{lang === 'es' ? floorData.es : floorData.name}</h3></div><span>{floorData.id} / 04</span></div>
           <p>{lang === 'es' ? floorData.esNote : floorData.note}</p>
           <div className="floor-room-grid">{(lang === 'es' ? floorData.esRooms : floorData.rooms).map(room => <span key={room}>{room}</span>)}</div>
-          <a className="map-external-link" href="https://r6coach.com/maps/bank/" target="_blank" rel="noreferrer">{lang === 'es' ? 'EXPLORAR GEOMETRÍA 3D Y HABITACIONES ↗' : 'EXPLORE 3D GEOMETRY & ROOMS ↗'}</a>
+          <div className="map-embedded-viewer"><iframe title={lang === 'es' ? 'Plano interactivo de Bank · ' + floorData.es : 'Bank interactive floor plan · ' + floorData.name} src={externalMapUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
+          <a className="map-external-link" href="https://r6coach.com/maps/bank/" target="_blank" rel="noreferrer">{lang === 'es' ? 'EXPLORAR MODELO 3D DE BANK ↗' : 'EXPLORE BANK 3D MODEL ↗'}</a>
         </div>}
         <p className="map-source-note">{lang === 'es' ? 'La estructura se ha contrastado con referencias de planos y callouts de la comunidad. El visor 3D es un recurso externo independiente y está en fase pre-alpha.' : 'The structure is cross-checked against community floor-plan and callout references. The 3D viewer is an independent third-party resource in pre-alpha.'}</p>
       </> : <div className="floor-blueprint floor-blueprint-generic">
         <h3>{lang === 'es' ? 'Consulta la geometría de este mapa' : 'Explore this map’s geometry'}</h3>
         <p>{lang === 'es' ? 'La ficha conserva las referencias tácticas y operadores del mapa. El visor externo permite consultar planos interactivos cuando el mapa está disponible.' : 'This dossier keeps the map’s tactical references and operator picks together. The external viewer provides interactive floor plans where the map is supported.'}</p>
-        <a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR MAPAS INTERACTIVOS ↗' : 'OPEN INTERACTIVE MAPS ↗'}</a>
+        <a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR PLANO INTERACTIVO ↗' : 'OPEN INTERACTIVE FLOOR PLAN ↗'}</a>
+        <div className="map-embedded-viewer"><iframe title={lang === 'es' ? 'Plano interactivo de ' + map.name : map.name + ' interactive floor plan'} src={externalMapUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /></div>
         <small className="map-floor-note">{lang === 'es' ? 'Los niveles y las conexiones varían según el mapa. Consulta el visor para ver su geometría exacta.' : 'Floor count and connections vary by map. Use the viewer for exact geometry.'}</small>
       </div>}
     </section>
