@@ -401,3 +401,19 @@ button,a{touch-action:manipulation}
 }
 @keyframes menuBackdropIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.menu-backdrop{animation:none}.sidebar{transition:none!important}}
+
+
+/* Attacking role doctrine — responsive editorial cards */
+.attacking-role-system .attacking-role-card{min-height:100%;padding:20px}
+.attacking-role-card h3{margin:10px 0;color:#f2f5ef;font-size:21px}
+.attacking-role-card h4{margin:18px 0 7px;color:var(--signal);font:10px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.attacking-role-card ul{margin:0;padding-left:19px;color:#aab6af;font-size:12px;line-height:1.75}
+.attacking-role-card li{margin:5px 0}
+.attacking-role-card p{color:#aab6af;font-size:12px;line-height:1.7}
+.attacking-role-card p b{color:#dfe8df}
+.role-sequence{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:8px;background:rgba(112,225,209,.035)}
+.role-sequence>small{color:var(--teal);font:9px ui-monospace,monospace;letter-spacing:.12em}
+.role-sequence>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.role-sequence span{color:#dfe8df;font:10px ui-monospace,monospace;letter-spacing:.04em}
+.role-sequence b{color:var(--signal)}
+@media(max-width:700px){.attacking-role-system .attacking-role-card{padding:16px}.role-sequence>div{align-items:flex-start;flex-direction:column}.role-sequence b{transform:rotate(90deg);margin-left:10px}}
