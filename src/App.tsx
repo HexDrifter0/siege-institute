@@ -6,6 +6,7 @@ import LegalPage from './LegalPage';
 import MapDossier from './MapDossier';
 import LearningDossier from './LearningDossier';
 import AcademyPlatform from './AcademyPlatform';
+import PlayerOnboarding from './PlayerOnboarding';
 import DevelopmentWorkspace from './DevelopmentWorkspace';
 import ScoutingWorkspace from './ScoutingWorkspace';
 import ArchiveWorkspace from './ArchiveWorkspace';
@@ -146,7 +147,7 @@ function AppContent(){
     <Footer t={t} lang={lang} onNavigate={go}/>
    </div>}
 
-   {['academy','academy-lessons','academy-manuals'].includes(page)&&<div className="page"><PageHead code="01" section={lang==='es'?'ACADEMIA / PLAN DE ESTUDIOS':'ACADEMY / LEARNING SYSTEM'} title={page==='academy-manuals'?(lang==='es'?'Apuntes teóricos':'Study manuals'):page==='academy-lessons'?(lang==='es'?'Lecciones y cursos':'Lessons and courses'):(lang==='es'?'Aprende. Practica. Demuestra.':'Learn. Practise. Demonstrate.')} sub={lang==='es'?'Itinerarios, lecciones, documentos de estudio, ejercicios y evaluaciones.':'Learning paths, lessons, study documents, drills and assessments.'}/><AcademyPlatform lang={lang} onOpenLesson={openLessonDossier} initialTab={page==='academy-manuals'?'manuals':'paths'}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
+   {['academy','academy-lessons','academy-manuals'].includes(page)&&<div className="page"><PageHead code="01" section={lang==='es'?'ACADEMIA / PLAN DE ESTUDIOS':'ACADEMY / LEARNING SYSTEM'} title={page==='academy-manuals'?(lang==='es'?'Apuntes teóricos':'Study manuals'):page==='academy-lessons'?(lang==='es'?'Lecciones y cursos':'Lessons and courses'):(lang==='es'?'Aprende. Practica. Demuestra.':'Learn. Practise. Demonstrate.')} sub={lang==='es'?'Itinerarios, lecciones, documentos de estudio, ejercicios y evaluaciones.':'Learning paths, lessons, study documents, drills and assessments.'}/><PlayerOnboarding lang={lang}/><AcademyPlatform lang={lang} onOpenLesson={openLessonDossier} initialTab={page==='academy-manuals'?'manuals':'paths'}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
 
    {page==='lesson-detail'&&<><LearningDossier lessonId={selectedLesson} lang={lang} onBack={()=>go('academy')}/><Footer t={t} lang={lang} onNavigate={go}/></>}
    {page==='maps'&&<div className="page"><PageHead code="02" section="ARCHIVE / MAP INTELLIGENCE" title={lang==='es'?'Estudia el mapa. Diseña la ronda.':'Know the space. Own the options.'} sub={lang==='es'?'Cada mapa abre un dossier independiente con arquitectura por plantas, objetivos, operadores y doctrina táctica.':'Every map opens a dedicated dossier with floor architecture, objectives, operators and tactical doctrine.'}/>
