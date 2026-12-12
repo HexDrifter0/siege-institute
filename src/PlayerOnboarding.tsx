@@ -55,6 +55,17 @@ export default function PlayerOnboarding({lang}:{lang:Language}) {
   },[user?.id]);
 
   useEffect(() => {
+    if (!user || !supabase) return;
+    let active = true;
+    void supabase.from('player_diagnostics').select('answers').eq('user_id',user.id).maybeSingle().then(({data,error})=>{
+      if (!active || error || !data?.answers || !Array.isArray(data.answers)) return;
+      setAnswers(data.answers.slice(0,5).map((value:unknown)=>typeof value==='string'?value:''));
+      setDiagnosticSaved(true);
+    });
+    return () => { active = false; };
+  },[user?.id]);
+
+  useEffect(() => {
     if (window.Tesseract) return;
     const existing = document.querySelector<HTMLScriptElement>('script[data-si-ocr]');
     if (existing) return;
