@@ -121,10 +121,8 @@ export default function PlayerOnboarding({lang}:{lang:Language}) {
   const saveDiagnostic = async () => {
     if (!user || !supabase || answers.some(a=>!a)) return;
     setBusy(true);
-    const { error } = await supabase.from('user_workspace').upsert({
-      user_id:user.id,
-      workspace:{si_player_diagnostic:{answers,score,recommended,completed_at:new Date().toISOString()}},
-      updated_at:new Date().toISOString()
+    const { error } = await supabase.from('player_diagnostics').upsert({
+      user_id:user.id, answers, score, recommended, completed_at:new Date().toISOString()
     },{onConflict:'user_id'});
     setBusy(false);
     setDiagnosticSaved(!error);
