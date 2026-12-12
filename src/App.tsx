@@ -6,13 +6,14 @@ import LegalPage from './LegalPage';
 import MapDossier from './MapDossier';
 import LearningDossier from './LearningDossier';
 import AcademyPlatform from './AcademyPlatform';
+import PlayerOnboarding from './PlayerOnboarding';
 import DevelopmentWorkspace from './DevelopmentWorkspace';
 import ScoutingWorkspace from './ScoutingWorkspace';
 import ArchiveWorkspace from './ArchiveWorkspace';
 import CompetitiveIntelligence from './CompetitiveIntelligence';
 import { archive, divisions, lessons, levels, maps, players, research, type Section } from './data';
 import { localizeTree, translateText, type Language } from './i18n';
-import { AccountControl, AuthWorkspaceProvider, useCloudAuth, useWorkspaceState } from './CloudAuth';
+import { AccountControl, AuthWorkspaceProvider, supabase, useCloudAuth, useWorkspaceState } from './CloudAuth';
 
 const crestSrc = '/siege-institute/siege-institute-crest.svg';
 
@@ -33,6 +34,7 @@ const labels: Record<'en'|'es',Record<string,string>> = {
 function Footer({t,lang,onNavigate}:{t:Record<string,string>;lang:Language;onNavigate:(section:Section)=>void}){return <>{localizeTree(<footer className="footer"><div className="footer-identity"><img className="crest" src={crestSrc} alt="" aria-hidden="true"/><b>SIEGE INSTITUTE</b></div><p>{t.disclaimer}</p><nav className="footer-legal" aria-label={lang==='es'?'Información legal':'Legal information'}><small>{lang==='es'?'INFORMACIÓN':'INFORMATION'}</small><button onClick={()=>onNavigate('legal')}>{lang==='es'?'Aviso legal':'Legal notice'}</button><button onClick={()=>onNavigate('privacy')}>{lang==='es'?'Política de privacidad':'Privacy policy'}</button><button onClick={()=>onNavigate('cookies')}>{lang==='es'?'Política de cookies':'Cookie policy'}</button><button onClick={()=>onNavigate('terms')}>{lang==='es'?'Condiciones de uso':'Terms of use'}</button><button onClick={()=>onNavigate('contact')}>{lang==='es'?'Contacto':'Contact'}</button></nav><small className="footer-copyright">© {new Date().getFullYear()} · INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM</small></footer>,lang)}</>}
 function PageHead({code,section,title,sub}:{code:string;section:string;title:string;sub:string}){return <header className="pagehead"><small>{code} / {section}</small><h1>{title}</h1><p>{sub}</p><div className="rule"><span>SI / {code}</span><span>SIEGE INSTITUTE · DEC 2026 · 0.3</span></div></header>}
 function Notice({children}:{children:ReactNode}){return <aside className="notice"><b>i</b><span>{children}</span></aside>}
+function FeatureLocked({lang,feature}:{lang:Language;feature:string}){return <div className="page"><section className="block"><small>ACCESS CONTROL / VERIFIED PLAYER</small><h2>{lang==='es'?'Función bloqueada':'Feature locked'}</h2><p>{lang==='es'?`El acceso a ${feature} requiere una verificación de rango y una concesión de acceso activa. Completa el onboarding de jugador en Academy y espera la revisión de la evidencia.`:`Access to ${feature} requires verified rank evidence and an active entitlement. Complete player onboarding in the Academy and wait for evidence review.`}</p><p className="muted">{lang==='es'?'El rango introducido manualmente o detectado por OCR no concede acceso.':'A manually entered rank or OCR result does not grant access.'}</p></section></div>}
 
 const SITE_BASE='/siege-institute/';
 const sectionSlugs:Partial<Record<Section,string>>={
@@ -73,6 +75,9 @@ function readRoute(){
 
 function AppContent(){
  const {session:authSession}=useCloudAuth();
+ const [featureEntitlements,setFeatureEntitlements]=useState<{feature_key:string;expires_at:string|null}[]>([]);
+ useEffect(()=>{let active=true;if(!authSession?.user||!supabase){setFeatureEntitlements([]);return;}void supabase.from('player_feature_entitlements').select('feature_key,expires_at').then(({data,error})=>{if(active&&!error)setFeatureEntitlements((data??[]) as {feature_key:string;expires_at:string|null}[]);});return()=>{active=false;};},[authSession?.user.id]);
+ const hasFeature=(key:string)=>featureEntitlements.some(item=>item.feature_key===key&&(!item.expires_at||new Date(item.expires_at)>new Date()));
  const [lang,setLang]=useState<Language>(()=>{try{return localStorage.getItem('si_language')==='es'?'es':'en'}catch{return 'en'}});
  const [page,setPage]=useState<Section>(()=>readRoute().page);
  const [operationsTab,setOperationsTab]=useState<'player'|'team'|'tactics'|'vod'|'events'|'intel'>('team');
@@ -128,10 +133,10 @@ function AppContent(){
    <div className="top"><div className="top-identity"><button className="mobilebrand" type="button" onClick={()=>go('overview')} aria-label="Siege Institute — inicio"><img className="crest" src={crestSrc} alt="" aria-hidden="true"/><span><b>SIEGE INSTITUTE</b></span></button><button ref={menuButtonRef} className="hamb" type="button" aria-label={menu?(lang==='es'?'Cerrar menú':'Close navigation'):(lang==='es'?'Abrir menú':'Open navigation')} aria-controls="site-navigation" aria-expanded={menu} onClick={()=>setMenu(open=>!open)}><span aria-hidden="true">{menu?'×':'☰'}</span></button></div><div className="top-context"><span>INSTITUTE <i>/</i> {navLabel(page).toUpperCase()}</span><small>FOUNDATION 0.3</small></div></div>
 
    {['player-lab','performance-lab'].includes(page)&&<><DevelopmentWorkspace section={page as 'player-lab'|'performance-lab'} lang={lang}/><Footer t={t} lang={lang} onNavigate={go}/></>}
-   {page==='scouting'&&<><ScoutingWorkspace lang={lang}/><Footer t={t} lang={lang} onNavigate={go}/></>}
-   {['team-hub','tactical-lab','utility-lab','match-prep','competition-centre'].includes(page)&&<><DivisionPage section={page} lang={lang} onNavigate={go} onOpenWorkspace={openWorkspace}/><Footer t={t} lang={lang} onNavigate={go}/></>}
-   {page==='vod-studio'&&<><DivisionPage section={page} lang={lang} onNavigate={go} onOpenWorkspace={openWorkspace}/><PerformanceWorkbench lang={lang}/><Footer t={t} lang={lang} onNavigate={go}/></>}
-   {page==='intelligence-hub'&&<><CompetitiveIntelligence lang={lang}/><Footer t={t} lang={lang} onNavigate={go}/></>}
+   {page==='scouting'&&<>{hasFeature('scouting_tools')?<ScoutingWorkspace lang={lang}/>:<FeatureLocked lang={lang} feature={lang==='es'?'Scouting':'Scouting'}/>}<Footer t={t} lang={lang} onNavigate={go}/></>}
+   {['team-hub','tactical-lab','utility-lab','match-prep','competition-centre'].includes(page)&&<>{page==='team-hub'&&!hasFeature('team_analytics')?<FeatureLocked lang={lang} feature={lang==='es'?'Analítica de equipo':'Team analytics'}/>:page==='competition-centre'&&!hasFeature('competitive_lab')?<FeatureLocked lang={lang} feature={lang==='es'?'Laboratorio competitivo':'Competitive Lab'}/>:<DivisionPage section={page} lang={lang} onNavigate={go} onOpenWorkspace={openWorkspace}/>}<Footer t={t} lang={lang} onNavigate={go}/></>}
+   {page==='vod-studio'&&<>{hasFeature('advanced_vod')?<><DivisionPage section={page} lang={lang} onNavigate={go} onOpenWorkspace={openWorkspace}/><PerformanceWorkbench lang={lang}/></>:<FeatureLocked lang={lang} feature={lang==='es'?'Análisis VOD avanzado':'Advanced VOD analysis'}/>}<Footer t={t} lang={lang} onNavigate={go}/></>}
+   {page==='intelligence-hub'&&<>{hasFeature('competitive_lab')?<CompetitiveIntelligence lang={lang}/>:<FeatureLocked lang={lang} feature={lang==='es'?'Centro de inteligencia competitiva':'Competitive intelligence hub'}/>}<Footer t={t} lang={lang} onNavigate={go}/></>}
    {page==='operations'&&<div className="page operations-page"><PageHead code="09" section={lang==='es'?'OPERACIONES / ESPACIO DE TRABAJO':'OPERATIONS / WORKSPACE'} title={lang==='es'?'Todo el trabajo competitivo, en un solo lugar.':'Your competitive work, in one place.'} sub={lang==='es'?'Gestiona tu perfil, equipo, preparación táctica, VOD y competición desde un espacio unificado. Inicia sesión para sincronizar tus datos privados entre dispositivos.':'Manage your player profile, team, tactical preparation, VOD and competition from one unified workspace. Sign in to sync your private data across devices.'}/><InstituteSuite lang={lang} initialTab={operationsTab}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
    {['legal','privacy','cookies','terms','contact'].includes(page)&&<><LegalPage section={page} lang={lang} onNavigate={go}/><Footer t={t} lang={lang} onNavigate={go}/></>}
 
@@ -146,7 +151,7 @@ function AppContent(){
     <Footer t={t} lang={lang} onNavigate={go}/>
    </div>}
 
-   {['academy','academy-lessons','academy-manuals'].includes(page)&&<div className="page"><PageHead code="01" section={lang==='es'?'ACADEMIA / PLAN DE ESTUDIOS':'ACADEMY / LEARNING SYSTEM'} title={page==='academy-manuals'?(lang==='es'?'Apuntes teóricos':'Study manuals'):page==='academy-lessons'?(lang==='es'?'Lecciones y cursos':'Lessons and courses'):(lang==='es'?'Aprende. Practica. Demuestra.':'Learn. Practise. Demonstrate.')} sub={lang==='es'?'Itinerarios, lecciones, documentos de estudio, ejercicios y evaluaciones.':'Learning paths, lessons, study documents, drills and assessments.'}/><AcademyPlatform lang={lang} onOpenLesson={openLessonDossier} initialTab={page==='academy-manuals'?'manuals':'paths'}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
+   {['academy','academy-lessons','academy-manuals'].includes(page)&&<div className="page"><PageHead code="01" section={lang==='es'?'ACADEMIA / PLAN DE ESTUDIOS':'ACADEMY / LEARNING SYSTEM'} title={page==='academy-manuals'?(lang==='es'?'Apuntes teóricos':'Study manuals'):page==='academy-lessons'?(lang==='es'?'Lecciones y cursos':'Lessons and courses'):(lang==='es'?'Aprende. Practica. Demuestra.':'Learn. Practise. Demonstrate.')} sub={lang==='es'?'Itinerarios, lecciones, documentos de estudio, ejercicios y evaluaciones.':'Learning paths, lessons, study documents, drills and assessments.'}/><PlayerOnboarding lang={lang}/><AcademyPlatform lang={lang} onOpenLesson={openLessonDossier} initialTab={page==='academy-manuals'?'manuals':'paths'}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
 
    {page==='lesson-detail'&&<><LearningDossier lessonId={selectedLesson} lang={lang} onBack={()=>go('academy')}/><Footer t={t} lang={lang} onNavigate={go}/></>}
    {page==='maps'&&<div className="page"><PageHead code="02" section="ARCHIVE / MAP INTELLIGENCE" title={lang==='es'?'Estudia el mapa. Diseña la ronda.':'Know the space. Own the options.'} sub={lang==='es'?'Cada mapa abre un dossier independiente con arquitectura por plantas, objetivos, operadores y doctrina táctica.':'Every map opens a dedicated dossier with floor architecture, objectives, operators and tactical doctrine.'}/>
