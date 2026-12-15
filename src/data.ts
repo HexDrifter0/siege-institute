@@ -1,6 +1,6 @@
 import { playerProfiles } from './playerProfiles';
 
-export type Section='overview'|'academy'|'academy-lessons'|'academy-manuals'|'lesson-detail'|'maps'|'map-detail'|'players'|'research'|'archive'|'competitive'|'tools'|'institute'|'player-lab'|'team-hub'|'tactical-lab'|'utility-lab'|'match-prep'|'vod-studio'|'performance-lab'|'scouting'|'competition-centre'|'operations'|'intelligence-hub'|'legal'|'privacy'|'cookies'|'terms'|'contact';
+export type Section='overview'|'academy'|'academy-lessons'|'academy-manuals'|'lesson-detail'|'maps'|'map-detail'|'players'|'research'|'archive'|'competitive'|'tools'|'institute'|'player-lab'|'team-hub'|'tactical-lab'|'utility-lab'|'match-prep'|'vod-studio'|'performance-lab'|'scouting'|'competition-centre'|'operations'|'intelligence-hub'|'legal'|'privacy'|'cookies'|'terms'|'contact'|'coming-soon';
 
 export const levels=[
   ['Recruit','Foundational','Understand the round, objective, terminology and basic mechanics.'],
@@ -43,7 +43,7 @@ export const lessons=[
   ],exercise:'Choose one map and site. Assign all six responsibilities to a five-player lineup (some players may cover multiple functions). Name the operator choice, prerequisite, timing cue and fallback for each responsibility.',checkpoint:'Can you identify which attacking responsibility is missing from a plan and explain how that gap could affect the execute?',refs:['Video reference supplied by the user; adapted into an original role framework.','RES-OPS-001; ARC-OPS-001']}
 ];
 
-type MapRecord={name:string;group:string;status:string;detail:string;attack:string;defence:string;source:string;attackPicks?:string[];defencePicks?:string[];plan?:string;commonError?:string};
+export type MapRecord={name:string;group:string;status:string;detail:string;attack:string;defence:string;source:string;sourceUrl:string;sourceName:string;verifiedAt:string;statusReview:'verified'|'needs_review';attackPicks?:string[];defencePicks?:string[];plan?:string;commonError?:string};
 export const maps:MapRecord[] = [
   {
     "name": "Bank",
@@ -68,7 +68,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Prioriza apertura y control vertical. No gastes todos los recursos de brecha antes de confirmar dónde está la defensa. En Y11S4, adapta los holds de segunda planta a la geometría actualizada.",
     "commonError": "No atacar sin abrir la pared clave ni entrar sin información.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Border",
@@ -93,7 +97,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Coordina apertura y flashes; conserva un jugador para vigilar el flanco durante la ejecución.",
     "commonError": "No lanzar flashes sin limpiar ADS/MAG-NET ni descuidar los flancos.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Chalet",
@@ -118,7 +126,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Ataca con apertura coordinada y presión vertical; evita concentrar a todo el equipo en una sola puerta.",
     "commonError": "No intentes abrir una pared electrificada sin plan de counter.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Clubhouse",
@@ -143,7 +155,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "En CCTV/Cash, prepara la disputa por Garage y la pared exterior; en Church/Arsenal, valora la protección de trampillas y la presión vertical.",
     "commonError": "No dejar Garage o las trampillas sin disputar cuando sean esenciales para el objetivo.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Villa",
@@ -168,7 +184,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Aprovecha la verticalidad y adapta el plan a los emplazamientos disponibles tras la actualización del mapa.",
     "commonError": "No asumir que las antiguas rutas o salas siguen idénticas tras el rework.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Fortress",
@@ -193,7 +213,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Prioriza drones y control de espacios antes de comprometerte a una entrada.",
     "commonError": "No ejecutar por una única ruta: el diseño favorece rutas y conexiones alternativas.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Kafe Dostoyevsky",
@@ -218,7 +242,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Gana control de la planta superior o inferior antes de entrar al objetivo; usa la verticalidad para desalojar anclajes.",
     "commonError": "No entrar al objetivo sin controlar las posiciones verticales que dominan la sala.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Lair",
@@ -243,7 +271,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Usa drones para despejar salas conectadas y evita dispersar al equipo por los múltiples accesos.",
     "commonError": "No avanzar a ciegas por corredores ni dejar que el equipo pierda el control de rutas.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Nighthaven Labs",
@@ -268,7 +300,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Divide el mapa en sectores: despeja, controla rotaciones y ejecuta con utilidad restante.",
     "commonError": "No sobreextenderse en el roaming ofensivo ni ignorar rutas de rotación.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Oregon",
@@ -293,7 +329,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Planifica la apertura antes de entrar y controla las plantas adyacentes al objetivo.",
     "commonError": "No gastar la utilidad de apertura antes de eliminar la denegación defensiva.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Coastline",
@@ -318,7 +358,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "El mapa permite rondas dinámicas: combina información y control de flancos con una ejecución rápida.",
     "commonError": "No asumir que una entrada rápida sustituye el control de información.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Consulate",
@@ -343,7 +387,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Coordina la brecha con la limpieza de utilidades y mantén un jugador vigilando la retaguardia.",
     "commonError": "No intentar abrir paredes electrificadas sin eliminar o evitar la denegación.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Kanal",
@@ -368,7 +416,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Ten presente la separación entre edificios y los cambios de ruta; asegura el spawn y el trayecto antes de comprometerte.",
     "commonError": "No rotar entre edificios sin cubrir el desplazamiento.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Outback",
@@ -393,7 +445,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Controla las salas conectadas al objetivo y evita que el equipo se fragmente.",
     "commonError": "No entrar sin drones ni ignorar las rotaciones interiores.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Calypso Casino",
@@ -418,7 +474,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Explora las rutas verticales y la red de drones; la actualización del mapa incluye nuevas conexiones y opciones de acceso.",
     "commonError": "No tratarlo como un mapa plano: comprueba siempre las rutas verticales.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Emerald Plains",
@@ -443,7 +503,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Divide el ataque por pisos y mantén drones vivos para evitar perder el control del recorrido.",
     "commonError": "No avanzar por escaleras o pasillos sin limpiar las salas adyacentes.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Favela",
@@ -468,7 +532,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Aprovecha la destrucción y la información para limpiar rutas antes de entrar.",
     "commonError": "No correr por puertas sin revisar trampas.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Hereford Base",
@@ -493,7 +561,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Usa la verticalidad y despeja por sectores, sin perder el control de las escaleras.",
     "commonError": "No agruparse en una misma escalera o entrada.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "House",
@@ -518,7 +590,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "En partidas casuales, prioriza limpiar habitaciones y vigilar ventanas y accesos.",
     "commonError": "No confundir la velocidad de la ronda con entrar sin comprobar trampas.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Presidential Plane",
@@ -543,7 +619,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "La geometría estrecha favorece escudos, flashes y control de pasillos; avanza con apoyo y cobertura.",
     "commonError": "No separar al escudero del equipo ni ignorar trampas en puertas.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Skyscraper",
@@ -568,7 +648,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Controla el exterior y los flancos antes de entrar; utiliza la presión vertical para desalojar posiciones.",
     "commonError": "No exponerse a runouts ni dejar ventanas y balcones sin vigilancia.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Stadium Alpha",
@@ -593,7 +677,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Adapta la composición al modo y al emplazamiento activo; no des por hecho que se juega con reglas de Ranked.",
     "commonError": "No extrapolar automáticamente estrategias de mapas competitivos a variantes de evento.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Stadium Bravo",
@@ -618,7 +706,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Confirma el modo y el diseño activo antes de elegir operadores; juega con control de flancos y utilidad coordinada.",
     "commonError": "No asumir que las reglas o el layout de una edición de Stadium son idénticos a otra.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Theme Park",
@@ -643,7 +735,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Limpia salas conectadas al objetivo y coordina el avance por más de una ruta.",
     "commonError": "No ejecutar desde un único acceso sin despejar las salas laterales.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Tower",
@@ -668,7 +764,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "La información y la orientación son prioritarias: avanza en grupo y confirma cada planta.",
     "commonError": "No dispersarse ni perder tiempo buscando al último defensor sin información.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Yacht",
@@ -693,7 +793,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Aprovecha los pasillos estrechos con utilidad y avance coordinado.",
     "commonError": "No entrar en fila por un pasillo sin drones ni control de trampas.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   },
   {
     "name": "Close Quarter",
@@ -718,7 +822,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Adapta la elección a tu precisión, sensibilidad y estilo de combate; rota y evita repetir la misma línea de visión.",
     "commonError": "No aplicar composiciones de Bombas a un modo de reaparición.",
-    "source": ""
+    "source": "",
+    "sourceUrl": "",
+    "sourceName": "",
+    "verifiedAt": "",
+    "statusReview": "needs_review"
   }
 ];
 
