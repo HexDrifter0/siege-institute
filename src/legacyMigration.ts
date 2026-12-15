@@ -110,7 +110,7 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
   const local = readLegacyLocalStorage(storage);
   let owner: string | null;
   try { owner = storage.getItem('si_legacy_owner'); }
-  catch { owner = userId; }
+  catch { owner = '__legacy_owner_unreadable__'; }
 
   // A browser's legacy records can be claimed by exactly one account.
   if (owner && owner !== userId) {
@@ -122,7 +122,7 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
   }
 
   if (!owner && local.present.length) {
-    try { storage.setItem('si_legacy_owner', userId); }
+    try { storage.setItem('si_legacy_owner', userId); owner = userId; }
     catch {
       let syncError = 'Could not safely claim this browser’s legacy data; local records were left untouched.';
       try { await adapters.upsertProfile(); } catch (error) {
