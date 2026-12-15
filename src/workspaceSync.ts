@@ -37,18 +37,20 @@ export function createDebouncedSave<T>(
   };
 
   const flush = async (options?: SaveOptions<T>): Promise<void> => {
-    if (timer !== undefined) {
-      clearTimeout(timer);
-      timer = undefined;
-    }
-    if (hasPending) {
-      const value = pending as T;
-      pending = undefined;
-      hasPending = false;
-      await enqueue(value, options);
-      return;
-    }
-    await queue;
+    do {
+      if (timer !== undefined) {
+        clearTimeout(timer);
+        timer = undefined;
+      }
+      if (hasPending) {
+        const value = pending as T;
+        pending = undefined;
+        hasPending = false;
+        await enqueue(value, options);
+      } else {
+        await queue;
+      }
+    } while (hasPending);
   };
 
   const schedule = (value: T): void => {
