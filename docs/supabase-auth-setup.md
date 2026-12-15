@@ -52,7 +52,11 @@ RLS is enabled on every table. Policies require `auth.uid()` to match the row ow
 
 ## Legacy data migration
 
-On the first successful account sign-in, if that account has no cloud workspace, the app imports the known legacy localStorage records once. It does not overwrite an existing cloud workspace with browser data. A local migration marker prevents a second account on the same browser from inheriting the first account's legacy records.
+Legacy migration is account-scoped and non-destructive. The first account that encounters legacy browser records claims them by writing `si_legacy_owner=<userId>` to localStorage. That claim is browser-wide: a different account on the same browser must not import, modify or delete those records. The completion marker is also account-scoped (`si_cloud_migration_v1:<userId>`), never a single global flag. A resolved conflict is acknowledged per user and key with `si_legacy_conflict_ack:<userId>:<key>` and records the resolved local JSON fingerprint; the same value is not reprocessed on later logins, while a changed value is treated as new local data. If a different account owns the browser's legacy data and the current account has no `user_workspace` row, the current account receives a new empty workspace without importing or deleting the owner's local records.
+
+For the owning account, each known key is merged independently. If a key is absent from `user_workspace.workspace`, valid JSON from localStorage is imported. If it exists in both places with the same JSON value, the local copy is eligible for cleanup. If the values differ, the cloud value wins and the local value is preserved in `si_legacy_backup_<userId>_<key>`; the user is shown a bilingual conflict notice. Malformed JSON is neither imported nor deleted.
+
+A local key is removed only after the workspace upsert succeeds, the row is read back from Supabase, and the stored JSON value passes a deep equality check against the local value. Profile upsert errors are surfaced without blocking the loaded workspace and without deleting local records. Failed writes or verification leave local data intact; the next sign-in retries the migration. The migration planner is pure and covered by Vitest regression tests.
 
 Personal progress and workstations are account-gated. Public learning and reference content remain accessible without signing in. The JSON backup/import workflow remains available inside the authenticated VOD workspace.
 

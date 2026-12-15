@@ -1,17 +1,13 @@
 import { createPortal } from 'react-dom';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react';
 import { createClient, type Session } from '@supabase/supabase-js';
+import { migrateLegacyWorkspace } from './legacyMigration';
 
 const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || 'https://gxqsyjqvzgugivwnwxgz.supabase.co';
 const supabaseKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || 'sb_publishable_CeIbguiwJZr9WDqPOZY4og_AquTgPtT';
 export const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
 }) : null;
-
-const LEGACY_KEYS = [
-  'si_player_lab', 'si_team_roster', 'si_vod_intelligence', 'si_scrims', 'si_strategies',
-  'si_vod_reviews', 'si_completed_lessons', 'si_practice_history'
-] as const;
 
 type CloudContextValue = {
   session: Session | null;
@@ -61,38 +57,45 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
     setWorkspaceReady(false);
     setSyncError('');
     const load = async () => {
-      const { data, error } = await supabase.from('user_workspace').select('workspace').eq('user_id', user.id).maybeSingle();
-      if (error) throw error;
-      let nextWorkspace: Record<string, unknown>;
-      if (data?.workspace && typeof data.workspace === 'object' && !Array.isArray(data.workspace)) {
-        nextWorkspace = data.workspace as Record<string, unknown>;
-      } else {
-        nextWorkspace = {};
-        const migrationDone = localStorage.getItem('si_cloud_migration_v1') === 'completed';
-        if (!migrationDone) {
-          for (const key of LEGACY_KEYS) {
-            const raw = localStorage.getItem(key);
-            if (raw !== null) {
-              try { nextWorkspace[key] = JSON.parse(raw) as unknown; } catch { /* Invalid legacy entries remain untouched for manual recovery. */ }
-            }
-          }
+      const result = await migrateLegacyWorkspace({
+        userId: user.id,
+        storage: localStorage,
+        loadCloud: async () => {
+          const { data, error } = await supabase.from('user_workspace')
+            .select('workspace').eq('user_id', user.id).maybeSingle();
+          if (error) throw error;
+          return data?.workspace && typeof data.workspace === 'object' && !Array.isArray(data.workspace)
+            ? data.workspace as Record<string, unknown>
+            : null;
+        },
+        saveCloud: async (nextWorkspace) => {
+          const { error } = await supabase.from('user_workspace').upsert({
+            user_id: user.id, workspace: nextWorkspace, updated_at: new Date().toISOString()
+          }, { onConflict: 'user_id' });
+          if (error) throw error;
+        },
+        readCloud: async () => {
+          const { data, error } = await supabase.from('user_workspace')
+            .select('workspace').eq('user_id', user.id).maybeSingle();
+          if (error) throw error;
+          return data?.workspace && typeof data.workspace === 'object' && !Array.isArray(data.workspace)
+            ? data.workspace as Record<string, unknown>
+            : null;
+        },
+        upsertProfile: async () => {
+          const { error } = await supabase.from('profiles').upsert({
+            id: user.id,
+            display_name: typeof user.user_metadata?.full_name === 'string'
+              ? user.user_metadata.full_name.slice(0, 100)
+              : (user.email?.split('@')[0] ?? 'Player').slice(0, 100)
+          }, { onConflict: 'id' });
+          if (error) throw error;
         }
-        const { error: saveError } = await supabase.from('user_workspace').upsert({
-          user_id: user.id, workspace: nextWorkspace, updated_at: new Date().toISOString()
-        }, { onConflict: 'user_id' });
-        if (saveError) throw saveError;
-      }
-      await supabase.from('profiles').upsert({
-        id: user.id,
-        display_name: typeof user.user_metadata?.full_name === 'string'
-          ? user.user_metadata.full_name.slice(0, 100)
-          : (user.email?.split('@')[0] ?? 'Player').slice(0, 100)
-      }, { onConflict: 'id' });
+      });
       if (active) {
-        for (const key of LEGACY_KEYS) { try { localStorage.removeItem(key); } catch { /* Cloud remains the source of truth. */ } }
-        try { localStorage.setItem('si_cloud_migration_v1', 'completed'); } catch { /* Migration is still protected by the cloud row. */ }
-        workspaceRef.current = nextWorkspace;
-        setWorkspace(nextWorkspace);
+        workspaceRef.current = result.workspace;
+        setWorkspace(result.workspace);
+        setSyncError(result.syncError);
         setWorkspaceReady(true);
       }
     };
