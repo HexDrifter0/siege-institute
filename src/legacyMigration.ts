@@ -111,71 +111,131 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
   const marker = `si_cloud_migration_v1:${userId}`;
   const cloud = await adapters.loadCloud();
   const local = readLegacyLocalStorage(storage);
+
   let owner: string | null;
   try { owner = storage.getItem('si_legacy_owner'); }
   catch { owner = '__legacy_owner_unreadable__'; }
 
-  // A browser's legacy records can be claimed by exactly one account.
-  if (owner && owner !== userId) {
-    let syncError = '';
-    try { await adapters.upsertProfile(); } catch (error) {
-      syncError = error instanceof Error ? error.message : 'Profile sync failed.';
-    }
-    return { workspace: cloud ?? {}, imported: [], conflicts: [], invalid: local.invalid, syncError };
-  }
-
+  const ownsLegacyData = !owner || owner === userId;
   if (!owner && local.present.length) {
-    try { storage.setItem('si_legacy_owner', userId); owner = userId; }
-    catch {
-      let syncError = 'Could not safely claim this browser’s legacy data; local records were left untouched.';
-      try { await adapters.upsertProfile(); } catch (error) {
-        syncError = error instanceof Error ? error.message : syncError;
-      }
-      return { workspace: cloud ?? {}, imported: [], conflicts: [], invalid: local.invalid, syncError };
-    }
-  }
-
-  const ownsLegacyData = owner === userId || (!owner && local.present.length > 0);
-  const plan = ownsLegacyData
-    ? planMigration(cloud, local.values)
-    : { merged: cloud ?? {}, imported: [] as LegacyKey[], conflicts: [] as LegacyKey[], toDelete: [] as LegacyKey[] };
-
-  // Preserve every local conflict before attempting any cloud write.
-  for (const key of plan.conflicts) {
-    const backupKey = `si_legacy_backup_${userId}_${key}`;
     try {
-      if (storage.getItem(backupKey) === null) {
-        storage.setItem(backupKey, JSON.stringify(local.values[key]));
-      }
+      storage.setItem('si_legacy_owner', userId);
+      owner = userId;
     } catch {
       return {
-        workspace: cloud ?? {}, imported: [], conflicts: plan.conflicts, invalid: local.invalid,
-        syncError: 'A local conflict backup could not be saved; no legacy data was removed.',
+        workspace: cloud ?? {}, imported: [], conflicts: [], invalid: local.invalid,
+        syncError: 'No se pudo reclamar de forma segura los datos locales; no se modificaron. / Could not safely claim local data; nothing was changed.',
       };
     }
   }
 
-  const hasLocalValues = ownsLegacyData && Object.keys(local.values).length > 0;
-  let persisted = cloud ?? {};
-  if (!cloud || hasLocalValues) {
+  const localValues: Partial<Record<LegacyKey, unknown>> = {};
+  const acknowledged: LegacyKey[] = [];
+  if (ownsLegacyData) {
+    for (const key of Object.keys(local.values) as LegacyKey[]) {
+      let isAcknowledged = false;
+      try { isAcknowledged = storage.getItem(`si_legacy_conflict_ack:${userId}:${key}`) === 'completed'; }
+      catch { /* Treat an unreadable acknowledgement as unresolved; never discard local data. */ }
+      if (isAcknowledged) acknowledged.push(key);
+      else localValues[key] = local.values[key];
+    }
+  }
+
+  const hasPendingLocal = Object.keys(localValues).length > 0;
+  let migrationCompleted = false;
+  try { migrationCompleted = storage.getItem(marker) === 'completed'; } catch { /* Retry safely. */ }
+
+  // A different account must never claim or clean up this browser's legacy values.
+  // It still receives an empty cloud workspace if it has no row yet.
+  if (!ownsLegacyData) {
+    let workspace = cloud ?? {};
+    let syncError = '';
+    if (!cloud) {
+      try {
+        await adapters.saveCloud({});
+        const verified = await adapters.readCloud();
+        if (!verified || Object.keys(verified).length !== 0) {
+          throw new Error('Empty cloud workspace verification failed.');
+        }
+        workspace = verified;
+      } catch (error) {
+        syncError = error instanceof Error ? error.message : 'Cloud workspace creation failed.';
+      }
+    }
+    try { await adapters.upsertProfile(); }
+    catch (error) {
+      syncError = [syncError, error instanceof Error ? error.message : 'Profile sync failed.'].filter(Boolean).join(' / ');
+    }
+    return { workspace, imported: [], conflicts: [], invalid: [], syncError };
+  }
+
+  // Once complete, do not write or re-read the cloud workspace unless new, valid,
+  // unacknowledged legacy keys have appeared since the last successful migration.
+  if (migrationCompleted && !hasPendingLocal && cloud) {
+    let syncError = '';
+    try { await adapters.upsertProfile(); }
+    catch (error) { syncError = error instanceof Error ? error.message : 'Profile sync failed.'; }
+    if (local.invalid.length) {
+      syncError = [syncError,
+        'Hay datos locales con JSON inválido; se conservaron para recuperarlos manualmente. / Some legacy records contain invalid JSON; they were kept for manual recovery.'
+      ].filter(Boolean).join(' / ');
+    }
+    return { workspace: cloud, imported: [], conflicts: [], invalid: local.invalid, syncError };
+  }
+
+  const plan = planMigration(cloud, localValues);
+
+  // Save conflict copies before any cloud operation; never overwrite an existing backup.
+  for (const key of plan.conflicts) {
+    const backupKey = `si_legacy_backup_${userId}_${key}`;
     try {
-      await adapters.saveCloud(plan.merged);
-      const verified = await adapters.readCloud();
+      if (storage.getItem(backupKey) === null) {
+        storage.setItem(backupKey, JSON.stringify(localValues[key]));
+      }
+    } catch {
+      return {
+        workspace: cloud ?? {}, imported: [], conflicts: plan.conflicts, invalid: local.invalid,
+        syncError: 'No se pudo guardar una copia local del conflicto; no se eliminó ningún dato. / Could not save a local conflict backup; no data was removed.',
+      };
+    }
+  }
+
+  let persisted = cloud ?? {};
+  let verified: Workspace | null = null;
+  const needsWorkspaceWrite = !cloud || plan.imported.length > 0;
+
+  try {
+    if (needsWorkspaceWrite) await adapters.saveCloud(plan.merged);
+
+    // A read-back is required for imports and conflicts alike. For conflict-only
+    // migrations this verifies the cloud winner without issuing a redundant upsert.
+    if (needsWorkspaceWrite || plan.conflicts.length > 0 || plan.toDelete.length > 0 || !cloud) {
+      verified = await adapters.readCloud();
       if (!verified) throw new Error('Cloud workspace verification returned no row.');
-      for (const key of [...plan.imported, ...plan.toDelete]) {
+      for (const key of [...plan.imported, ...plan.toDelete, ...plan.conflicts]) {
         if (!Object.prototype.hasOwnProperty.call(verified, key) ||
-            !deepEqualJson(verified[key], local.values[key])) {
+            !deepEqualJson(verified[key], (cloud && Object.prototype.hasOwnProperty.call(cloud, key))
+              ? cloud[key]
+              : localValues[key])) {
           throw new Error(`Cloud verification failed for legacy key: ${key}`);
         }
       }
       persisted = verified;
-    } catch (error) {
-      const syncError = error instanceof Error ? error.message : 'Cloud workspace migration failed.';
-      return { workspace: cloud ?? {}, imported: [], conflicts: plan.conflicts, invalid: local.invalid, syncError };
+    }
+  } catch (error) {
+    const syncError = error instanceof Error ? error.message : 'Cloud workspace migration failed.';
+    return { workspace: cloud ?? {}, imported: [], conflicts: plan.conflicts, invalid: local.invalid, syncError };
+  }
+
+  // Only after the verified cloud winner and its local backup both exist, acknowledge
+  // a conflict so future logins do not re-process or re-notify about that key.
+  for (const key of plan.conflicts) {
+    try { storage.setItem(`si_legacy_conflict_ack:${userId}:${key}`, 'completed'); }
+    catch {
+      // The backup and cloud value remain safe; without the ack this conflict is retried.
     }
   }
 
-  // Profile errors are surfaced but must not prevent the workspace from loading.
   let syncError = '';
   try { await adapters.upsertProfile(); }
   catch (error) {
@@ -186,15 +246,14 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
     return { workspace: persisted, imported: plan.imported, conflicts: plan.conflicts, invalid: local.invalid, syncError };
   }
 
-  // Delete only values proven present in the re-read cloud JSON.
+  // Remove only byte-identical local values whose parsed JSON was verified in cloud.
   for (const key of plan.toDelete) {
     try {
-      // Do not remove a value that changed in this tab while the cloud write was running.
       if (storage.getItem(key) === local.rawValues[key]) storage.removeItem(key);
     } catch { /* Retaining a local copy is always safe. */ }
   }
 
-  try { storage.setItem(marker, 'completed'); } catch { /* Marker is advisory; migration remains idempotent. */ }
+  try { storage.setItem(marker, 'completed'); } catch { /* Advisory marker; migration remains idempotent. */ }
 
   if (plan.conflicts.length) {
     syncError = 'Conflicto de datos locales: se guardó una copia de seguridad y se mantuvo la versión cloud. / Local data conflict: a backup was saved and the cloud version was kept.';
