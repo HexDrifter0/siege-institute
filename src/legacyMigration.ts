@@ -155,16 +155,21 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
   const hasLocalValues = ownsLegacyData && Object.keys(local.values).length > 0;
   let persisted = cloud ?? {};
   if (!cloud || hasLocalValues) {
-    await adapters.saveCloud(plan.merged);
-    const verified = await adapters.readCloud();
-    if (!verified) throw new Error('Cloud workspace verification returned no row.');
-    for (const key of [...plan.imported, ...plan.toDelete]) {
-      if (!Object.prototype.hasOwnProperty.call(verified, key) ||
-          !deepEqualJson(verified[key], local.values[key])) {
-        throw new Error(`Cloud verification failed for legacy key: ${key}`);
+    try {
+      await adapters.saveCloud(plan.merged);
+      const verified = await adapters.readCloud();
+      if (!verified) throw new Error('Cloud workspace verification returned no row.');
+      for (const key of [...plan.imported, ...plan.toDelete]) {
+        if (!Object.prototype.hasOwnProperty.call(verified, key) ||
+            !deepEqualJson(verified[key], local.values[key])) {
+          throw new Error(`Cloud verification failed for legacy key: ${key}`);
+        }
       }
+      persisted = verified;
+    } catch (error) {
+      const syncError = error instanceof Error ? error.message : 'Cloud workspace migration failed.';
+      return { workspace: cloud ?? {}, imported: [], conflicts: plan.conflicts, invalid: local.invalid, syncError };
     }
-    persisted = verified;
   }
 
   // Profile errors are surfaced but must not prevent the workspace from loading.
