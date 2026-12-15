@@ -122,7 +122,8 @@ describe('legacy workspace migration', () => {
       readCloud: async () => cloud ? structuredClone(cloud) : null, upsertProfile: async () => {},
     });
     expect(result.workspace.si_scrims).toEqual(['once']);
-    expect(saveCloud).toHaveBeenCalledTimes(2);
+    // The first upsert persisted the payload; retry only verifies it and cleans up.
+    expect(saveCloud).toHaveBeenCalledTimes(1);
     expect(storage.getItem('si_scrims')).toBeNull();
   });
 
