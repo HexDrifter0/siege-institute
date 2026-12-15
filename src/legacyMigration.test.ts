@@ -79,7 +79,8 @@ describe('legacy workspace migration', () => {
   it('does not delete local records when workspace upsert fails', async () => {
     const storage = makeStorage({ si_scrims: JSON.stringify(['keep']) });
     const harness = adapters(storage, null, { saveCloud: async () => { throw new Error('workspace upsert failed'); } });
-    await expect(harness.run()).rejects.toThrow('workspace upsert failed');
+    const result = await harness.run();
+    expect(result.syncError).toContain('workspace upsert failed');
     expect(storage.getItem('si_scrims')).not.toBeNull();
   });
 
@@ -109,10 +110,11 @@ describe('legacy workspace migration', () => {
     const storage = makeStorage({ si_scrims: JSON.stringify(['once']) });
     let cloud: Workspace | null = null;
     const saveCloud = vi.fn(async (workspace: Workspace) => { cloud = structuredClone(workspace); });
-    await expect(migrateLegacyWorkspace({
+    const interrupted = await migrateLegacyWorkspace({
       userId: userA, storage, loadCloud: async () => cloud, saveCloud,
       readCloud: async () => { throw new Error('temporary read failure'); }, upsertProfile: async () => {},
-    })).rejects.toThrow('temporary read failure');
+    });
+    expect(interrupted.syncError).toContain('temporary read failure');
     expect(storage.getItem('si_scrims')).not.toBeNull();
 
     const result = await migrateLegacyWorkspace({
