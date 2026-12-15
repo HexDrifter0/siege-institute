@@ -126,6 +126,55 @@ describe('legacy workspace migration', () => {
     expect(storage.getItem('si_scrims')).toBeNull();
   });
 
+
+  it('does not reprocess an acknowledged conflict on the second login', async () => {
+    const storage = makeStorage({
+      si_scrims: JSON.stringify(['local-version']),
+    });
+    const harness = adapters(storage, { si_scrims: ['cloud-version'] });
+    const first = await harness.run();
+    expect(first.conflicts).toContain('si_scrims');
+    expect(storage.getItem(`si_legacy_backup_${userA}_si_scrims`)).toBe(JSON.stringify(['local-version']));
+    expect(storage.getItem(`si_legacy_conflict_ack:${userA}:si_scrims`)).toBe('completed');
+
+    harness.saveCloud.mockClear();
+    harness.readCloud.mockClear();
+    const second = await harness.run();
+    expect(harness.saveCloud).not.toHaveBeenCalled();
+    expect(harness.readCloud).not.toHaveBeenCalled();
+    expect(second.conflicts).toEqual([]);
+    expect(second.syncError).toBe('');
+    expect(storage.getItem('si_scrims')).toBe(JSON.stringify(['local-version']));
+  });
+
+  it('skips cloud writes and read-back when the account marker is completed and no local data is pending', async () => {
+    const storage = makeStorage({ [`si_cloud_migration_v1:${userA}`]: 'completed' });
+    const harness = adapters(storage, { existing: true });
+    const result = await harness.run();
+    expect(result.workspace).toEqual({ existing: true });
+    expect(harness.saveCloud).not.toHaveBeenCalled();
+    expect(harness.readCloud).not.toHaveBeenCalled();
+  });
+
+  it('creates an empty workspace for a second account that has no cloud row', async () => {
+    const storage = makeStorage({
+      si_legacy_owner: userA,
+      si_scrims: JSON.stringify(['owned-by-a']),
+    });
+    let cloud: Workspace | null = null;
+    const saveCloud = vi.fn(async (workspace: Workspace) => { cloud = structuredClone(workspace); });
+    const readCloud = vi.fn(async () => cloud ? structuredClone(cloud) : null);
+    const result = await migrateLegacyWorkspace({
+      userId: userB, storage, loadCloud: async () => null, saveCloud, readCloud,
+      upsertProfile: async () => {},
+    });
+    expect(saveCloud).toHaveBeenCalledWith({});
+    expect(readCloud).toHaveBeenCalledOnce();
+    expect(result.workspace).toEqual({});
+    expect(storage.getItem('si_scrims')).toBe(JSON.stringify(['owned-by-a']));
+    expect(storage.getItem('si_legacy_owner')).toBe(userA);
+  });
+
   it('does not import or delete invalid JSON', async () => {
     const storage = makeStorage({ si_scrims: '{invalid json' });
     const result = await adapters(storage, {}).run();
