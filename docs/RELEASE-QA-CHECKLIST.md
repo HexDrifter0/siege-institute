@@ -1,4 +1,4 @@
-# Release QA Checklist — Foundation 0.2
+# Release QA Checklist — Foundation 0.3
 
 This checklist defines what must be tested before calling a release production-ready. A checked build pipeline does not replace browser, device or accessibility testing.
 
@@ -14,7 +14,7 @@ This checklist defines what must be tested before calling a release production-r
 
 - [ ] Workspace histories stop at 500 records, expose JSON export, and never silently discard existing entries.
 
-- [ ] All nine navigation destinations open.
+- [ ] Every public navigation destination opens; disabled destinations remain absent from visible menus and cards.
 - [ ] Sidebar and mobile navigation work at 320 px, 390 px, tablet and desktop widths.
 - [ ] Language toggle changes the intended labels and page title; untranslated content is not falsely represented as fully translated.
 - [ ] Search filters the intended dataset and empty states are understandable.
@@ -60,6 +60,57 @@ This checklist defines what must be tested before calling a release production-r
 - [ ] No unnecessary third-party requests.
 - [ ] Main content remains usable on a slow mobile connection.
 - [ ] Long pages do not cause excessive layout or animation work.
+
+## Manual launch pass — owner: Marcos
+
+Run these checks against the deployed Pages URL after the PR CI is green. Record the tested commit, date, browser/version, device or viewport, result, and screenshots for every failure. Do not mark a check complete based only on CI.
+
+### Desktop browser pass
+
+- [ ] Test the deployed site at 1440×900 and 1280×800 in current Chrome and Firefox (Safari where available).
+- [ ] With all five feature flags disabled, confirm the menu contains no Scouting, Operations, Team Hub, Tactical Lab, Utility Lab, Match Preparation, VOD Studio, Competitive, Competition Centre or Intelligence Hub entry.
+- [ ] Confirm the overview page has no Competitive card and no visible control that routes to a disabled section.
+- [ ] Open each public destination from the menu and from its in-page links; verify the URL, page heading and browser Back/Forward behaviour.
+- [ ] Paste direct URLs for each disabled route (including nested VOD/competitive routes); each must resolve to the Coming soon page without rendering gated content.
+- [ ] Expand and collapse every navigation group; verify active-page indication and no clipped labels.
+- [ ] Switch EN → ES → EN on the overview, Academy, lessons/manuals, maps, player settings, research, archive, tools and legal pages. Check headings, body copy, controls, empty states, placeholders, document title and `html[lang]`.
+- [ ] Exercise search, filters, map dossiers, lesson dossiers, player comparison, sensitivity calculator, session builder, print and JSON export where available.
+- [ ] Confirm form labels remain visible, validation is understandable, and no sample/demo values are presented as live or verified user data.
+- [ ] Use keyboard only: Tab/Shift+Tab, Enter, Space and Escape. Confirm the skip link, visible focus, menu focus containment, Escape dismissal and focus return to the menu trigger.
+- [ ] Check all images for meaningful alternative text or intentional decorative treatment; inspect headings and landmark order with browser accessibility tools.
+- [ ] Check text and control contrast against WCAG 2.2 AA (4.5:1 normal text, 3:1 large text and meaningful UI boundaries); verify hover, active, disabled and focus states.
+- [ ] Set browser zoom to 200% and 400%; confirm no horizontal page overflow, hidden controls or overlapping text.
+- [ ] Enable reduced motion in the OS/browser; confirm navigation and page transitions do not animate unnecessarily.
+
+### Mobile and tablet pass
+
+- [ ] Test real mobile hardware where possible, plus responsive viewports 320×720, 390×844, 768×1024 and 1024×768.
+- [ ] Open/close the menu using its button, backdrop and Escape (with a keyboard); confirm the page behind the open drawer does not scroll.
+- [ ] Confirm menu items and all primary controls have usable touch targets (aim for at least 44×44 CSS px) and do not overlap safe areas.
+- [ ] Scroll every public page; check cards, tables, forms, filters, dialogs, footer links and long headings for clipping or horizontal scrolling.
+- [ ] Switch language while the mobile menu is open and closed; confirm labels and page title update without layout breakage.
+- [ ] Rotate between portrait and landscape and repeat the menu, navigation, search and form checks.
+
+### Lighthouse and performance evidence
+
+- [ ] Run Chrome DevTools Lighthouse on the deployed production URL, not the Vite development server.
+- [ ] Save separate Mobile and Desktop reports for the exact tested commit; record URL, commit SHA, date, browser version and throttling profile.
+- [ ] Run Performance, Accessibility, Best Practices and SEO categories. Investigate every error and every serious/critical accessibility finding; do not hide warnings by disabling audits.
+- [ ] Record Performance, Accessibility, Best Practices and SEO scores, plus LCP, INP/TBT proxy, CLS, FCP and Speed Index. Note that Lighthouse lab TBT is not field INP.
+- [ ] Use the release targets as goals, not as claimed results: LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile when field data exists.
+- [ ] Inspect failed network requests, console errors, image/font payloads, layout shifts and third-party requests. Repeat once on a slow mobile profile.
+- [ ] Attach both Lighthouse HTML/JSON reports and a short issue list to the release record. Do not claim Core Web Vitals compliance from a single Lighthouse run.
+
+### Sign-off record
+
+- Tested commit:
+- Date and tester:
+- Desktop browser / OS:
+- Mobile device / browser:
+- Lighthouse Mobile report:
+- Lighthouse Desktop report:
+- Open defects / follow-up PRs:
+- Sign-off:
 
 ## Current release note
 

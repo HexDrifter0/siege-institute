@@ -909,3 +909,9 @@ body{background:#10171b!important;color:#edf2eb}
 .account-modal .account-profile-form select:focus{border-color:var(--signal);outline:2px solid rgba(208,180,119,.16);outline-offset:1px}
 .account-profile-form .account-footnote{margin:0 0 7px;color:#8f9b8e;line-height:1.55}
 .account-profile-form .account-action{margin-top:12px}
+
+
+/* Launch QA: keep the mobile navigation control comfortably tappable. */
+@media (max-width:700px){
+  .top .hamb{width:44px;height:44px;min-width:44px;min-height:44px;flex-basis:44px}
+}
