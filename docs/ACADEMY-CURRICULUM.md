@@ -42,6 +42,7 @@ These are internal educational stages, not official game ranks, Ubisoft certific
 - EDU-UTL-001 — Utility as a finite resource
 - EDU-TEAM-001 — Information that creates action
 - EDU-TEAM-002 — Trading, spacing and refrag potential
+- EDU-TEAM-003 — The six attacking roles: responsibilities and synergy
 - EDU-ADV-001 — Tempo, pressure and adaptation
 - EDU-ADV-002 — Mid-round problem solving
 - EDU-ANL-001 — VOD review without hindsight bias
