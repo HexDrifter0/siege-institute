@@ -60,7 +60,6 @@ describe('legacy workspace migration', () => {
     const result = await adapters(storage, {
       si_scrims: { cloud: true }, si_strategies: { cloud: true },
     }).run();
-    expect(result.workspace.si_strims).toBeUndefined();
     expect(result.workspace.si_scrims).toEqual({ cloud: true });
     expect(result.conflicts).toContain('si_strategies');
     expect(storage.getItem('si_scrims')).toBeNull();
@@ -110,11 +109,19 @@ describe('legacy workspace migration', () => {
     const storage = makeStorage({ si_scrims: JSON.stringify(['once']) });
     let cloud: Workspace | null = null;
     const saveCloud = vi.fn(async (workspace: Workspace) => { cloud = structuredClone(workspace); });
-    const first = await migrateLegacyWorkspace({
+    await expect(migrateLegacyWorkspace({
       userId: userA, storage, loadCloud: async () => cloud, saveCloud,
       readCloud: async () => { throw new Error('temporary read failure'); }, upsertProfile: async () => {},
+    })).rejects.toThrow('temporary read failure');
+    expect(storage.getItem('si_scrims')).not.toBeNull();
+
+    const result = await migrateLegacyWorkspace({
+      userId: userA, storage, loadCloud: async () => cloud, saveCloud,
+      readCloud: async () => cloud ? structuredClone(cloud) : null, upsertProfile: async () => {},
     });
-    expect(first).toBeUndefined();
+    expect(result.workspace.si_scrims).toEqual(['once']);
+    expect(saveCloud).toHaveBeenCalledTimes(2);
+    expect(storage.getItem('si_scrims')).toBeNull();
   });
 
   it('does not import or delete invalid JSON', async () => {
