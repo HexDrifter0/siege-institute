@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  LEGACY_KEYS, migrateLegacyWorkspace, planMigration, type StorageLike, type Workspace,
+  migrateLegacyWorkspace, planMigration, type StorageLike, type Workspace,
 } from './legacyMigration';
 
 const userA = 'user-a';
