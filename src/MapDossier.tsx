@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 type MapRecord = {
   name: string; group: string; status: string; detail: string; attack: string; defence: string;
   attackPicks?: string[]; defencePicks?: string[]; plan?: string; commonError?: string;
-  sourceUrl?: string; sourceName?: string; verifiedAt?: string; statusReview?: 'verified' | 'needs_review';
 };
 type Props = { map: MapRecord; lang: 'en' | 'es'; onBack: () => void };
 
@@ -86,7 +85,7 @@ export default function MapDossier({ map, lang, onBack }: Props) {
       <div><small>SI / MAP INTELLIGENCE · {map.status.toUpperCase()}</small><h1>{map.name}</h1><p>{map.detail}</p></div>
       <div className="map-dossier-stamp"><b>SI</b><span>TACTICAL<br/>REFERENCE</span><small>{map.group}</small></div>
     </header>
-    <div className="map-dossier-metrics"><div><b>{isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'PLANTAS' : 'FLOORS'}</small></div><div><b>{isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'SITIOS DE BOMBA' : 'BOMB SITES'}</small></div><div><b>{map.verifiedAt || (lang === 'es' ? 'Sin verificar' : 'Unverified')}</b><small>{lang === 'es' ? 'FECHA DE VERIFICACIÓN' : 'VERIFIED AT'}</small></div></div>
+    <div className="map-dossier-metrics"><div><b>{isBank ? '4' : '—'}</b><small>{lang === 'es' ? 'PLANTAS' : 'FLOORS'}</small></div><div><b>{isBank ? '4' : '—'}</b><small>{lang === 'es' ? 'SITIOS DE BOMBA' : 'BOMB SITES'}</small></div><div><b>Y11S4</b><small>{lang === 'es' ? 'CONTEXTO DE JUEGO' : 'GAME CONTEXT'}</small></div></div>
 
     <section className="map-dossier-section">
       <div className="map-section-heading"><div><small>01 / ARCHITECTURE</small><h2>{lang === 'es' ? 'Estructura y plantas' : 'Building architecture'}</h2><p>{lang === 'es' ? 'Selecciona una planta para consultar su estructura, zonas clave y conexiones.' : 'Select a floor to review its structure, key areas and connections.'}</p></div><a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR VISOR DE MAPA ↗' : 'OPEN MAP VIEWER ↗'}</a></div>
@@ -101,7 +100,7 @@ export default function MapDossier({ map, lang, onBack }: Props) {
         </div>}
         <p className="map-source-note">{lang === 'es' ? 'El visor integrado es R6 Maps, un proyecto comunitario basado en el proyecto abierto R6Maps (MIT); los planos y recursos del juego derivan de Ubisoft. Los diseños pueden cambiar con las actualizaciones de temporada.' : 'Embedded viewer: R6 Maps, a community project based on the open-source R6Maps project (MIT); floor plans and game assets derive from Ubisoft. Layouts may change with seasonal updates.'}</p>
       </> : <div className="floor-blueprint floor-blueprint-generic">
-        <h3>{lang === 'es' ? 'Plano en preparación' : 'Floor plan in preparation'}</h3>
+        <h3>{lang === 'es' ? 'Consulta la geometría de este mapa' : 'Explore this map’s geometry'}</h3>
         <p>{lang === 'es' ? 'La ficha reúne la doctrina y los operadores del mapa. La disponibilidad del plano interactivo depende de la cobertura publicada por R6 Maps; algunos mapas recientes solo ofrecen vistas de referencia.' : 'This dossier keeps the map’s tactical references and operator picks together. Interactive floor-plan coverage depends on R6 Maps; some newer maps currently provide reference previews only.'}</p>
         <a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR PLANO INTERACTIVO ↗' : 'OPEN INTERACTIVE FLOOR PLAN ↗'}</a>
         <div className="map-viewer-link"><b>{lang === 'es' ? 'VISOR INTERACTIVO EXTERNO' : 'EXTERNAL INTERACTIVE VIEWER'}</b><p>{lang === 'es' ? 'Abre el plano en una pestaña independiente. La cobertura depende del proveedor.' : 'Open the map in a separate tab. Coverage depends on the provider.'}</p></div>
@@ -124,7 +123,6 @@ export default function MapDossier({ map, lang, onBack }: Props) {
       <div className="dossier-operator-grid">{guides.map((guide, index) => <article key={guide.name} className="dossier-operator-card"><div><small>{String(index + 1).padStart(2, '0')} / {side.toUpperCase()}</small><h3>{guide.name}</h3></div><b>{guide.title}</b><p>{guide.body}</p></article>)}</div>
     </section>
 
-    <section className="map-dossier-section"><div className="map-section-heading"><div><small>EDITORIAL PROVENANCE</small><h2>{lang === 'es' ? 'Fuente y verificación' : 'Source & verification'}</h2></div></div><p>{map.sourceUrl ? <a href={map.sourceUrl} target="_blank" rel="noreferrer">{map.sourceName || map.sourceUrl}</a> : (lang === 'es' ? 'Sin fuente verificable registrada' : 'No verifiable source recorded')} · {map.verifiedAt || (lang === 'es' ? 'Sin fecha' : 'No date')}</p>{map.statusReview !== 'verified' && <small>{lang === 'es' ? 'Pendiente de revisar' : 'Needs review'}</small>}</section>
     <section className="map-dossier-section map-dossier-last">
       <div className="map-section-heading"><div><small>04 / FIELD NOTES</small><h2>{lang === 'es' ? 'Plan y errores que evitar' : 'Plan & common mistakes'}</h2></div></div>
       <div className="cards two"><article><small>PLAN FOCUS</small><p>{map.plan || map.detail}</p></article><article><small>COMMON RISK</small><p>{map.commonError || (lang === 'es' ? 'No fijes una composición sin confirmar el objetivo, los vetos y el estilo rival.' : 'Do not lock a lineup before confirming the site, bans and opponent style.')}</p></article></div>

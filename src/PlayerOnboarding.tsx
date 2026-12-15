@@ -1,4 +1,3 @@
-import { featureFlags } from './featureFlags';
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
 import { supabase, useCloudAuth } from './CloudAuth';
 
@@ -146,7 +145,7 @@ export default function PlayerOnboarding({lang}:{lang:Language}) {
     <div className="si-onboarding-heading"><small>PLAYER DEVELOPMENT / ONBOARDING</small><h2>{es?'Configura tu perfil competitivo':'Set up your competitive profile'}</h2><p>{es?'El rango orienta el punto de partida; el diagnóstico identifica competencias. Una captura no se considera verificada hasta su revisión.':'Rank helps orient the starting point; the diagnostic identifies competencies. A screenshot is not verified until reviewed.'}</p></div>
     {!user ? <div className="notice"><b>i</b><span>{es?'Inicia sesión para guardar tu diagnóstico y enviar evidencias de rango.':'Sign in to save your diagnostic and submit rank evidence.'}</span></div> : <>
       <div className="si-onboarding-grid">
-        {featureFlags.rankUpload && <article className="si-onboarding-card">
+        <article className="si-onboarding-card">
           <small>01 / RANK EVIDENCE</small><h3>{es?'Verificación de rango':'Rank verification'}</h3>
           <p>{es?'Selecciona plataforma, Ubisoft ID, rango y temporada. Adjunta una captura legible de la pantalla de rango.':'Choose platform, Ubisoft ID, rank and season. Attach a readable screenshot of the rank screen.'}</p>
           <label>{es?'Plataforma':'Platform'}<select value={platform} onChange={e=>setPlatform(e.target.value)}><option>PC</option><option>PlayStation</option><option>Xbox</option></select></label>
@@ -158,7 +157,7 @@ export default function PlayerOnboarding({lang}:{lang:Language}) {
           {ocrRank&&<p className="si-ocr-result">{es?'Rango detectado:':'Detected rank:'} <b>{ocrRank}</b> · {es?'confirma manualmente':'confirm manually'}</p>}
           <button className="primary" type="button" disabled={!file||!ubisoftName.trim()||busy||ocrBusy} onClick={submit}>{busy?(es?'Enviando…':'Submitting…'):(es?'Enviar para revisión':'Submit for review')}</button>
           <small className="si-muted">{es?'La imagen se guarda en almacenamiento privado y solo tu cuenta puede leerla. No se conecta a Ubisoft ni se solicitan credenciales.':'The image is stored privately and only your account can read it. No Ubisoft connection or credentials are requested.'}</small>
-        </article>}
+        </article>
         <article className="si-onboarding-card">
           <small>02 / COMPETENCY DIAGNOSTIC</small><h3>{es?'Diagnóstico inicial':'Initial diagnostic'}</h3>
           <p>{es?'Indica tu nivel de confianza actual. No es un examen; genera prioridades de aprendizaje.':'Rate your current confidence. This is not an exam; it generates learning priorities.'}</p>
