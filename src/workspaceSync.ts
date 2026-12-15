@@ -12,21 +12,43 @@ export function applyWorkspaceUpdate<T>(
   return { ...workspace, [key]: value };
 }
 
-export function createDebouncedSave<T>(save: (value: T) => Promise<void>, delayMs = 800) {
+type SaveOptions<T> = {
+  keepalive?: boolean;
+  shouldSave?: (value: T) => boolean;
+};
+
+export function createDebouncedSave<T>(
+  save: (value: T, options?: SaveOptions<T>) => Promise<void>,
+  delayMs = 800
+) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let pending: T | undefined;
   let hasPending = false;
+  let queue: Promise<void> = Promise.resolve();
 
-  const flush = async (): Promise<void> => {
+  const enqueue = (value: T, options?: SaveOptions<T>): Promise<void> => {
+    const operation = queue.then(async () => {
+      if (!options?.shouldSave || options.shouldSave(value)) {
+        await save(value, options);
+      }
+    });
+    queue = operation.catch(() => undefined);
+    return operation;
+  };
+
+  const flush = async (options?: SaveOptions<T>): Promise<void> => {
     if (timer !== undefined) {
       clearTimeout(timer);
       timer = undefined;
     }
-    if (!hasPending) return;
-    const value = pending as T;
-    pending = undefined;
-    hasPending = false;
-    await save(value);
+    if (hasPending) {
+      const value = pending as T;
+      pending = undefined;
+      hasPending = false;
+      await enqueue(value, options);
+      return;
+    }
+    await queue;
   };
 
   const schedule = (value: T): void => {
@@ -35,7 +57,7 @@ export function createDebouncedSave<T>(save: (value: T) => Promise<void>, delayM
     if (timer !== undefined) clearTimeout(timer);
     timer = setTimeout(() => {
       timer = undefined;
-      void flush().catch(() => undefined);
+      void flush({ keepalive: true }).catch(() => undefined);
     }, delayMs);
   };
 
