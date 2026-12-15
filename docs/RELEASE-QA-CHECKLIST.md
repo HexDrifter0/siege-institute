@@ -12,6 +12,8 @@ This checklist defines what must be tested before calling a release production-r
 
 ## Navigation and content
 
+- [ ] Workspace histories stop at 500 records, expose JSON export, and never silently discard existing entries.
+
 - [ ] All nine navigation destinations open.
 - [ ] Sidebar and mobile navigation work at 320 px, 390 px, tablet and desktop widths.
 - [ ] Language toggle changes the intended labels and page title; untranslated content is not falsely represented as fully translated.
