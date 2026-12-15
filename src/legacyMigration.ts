@@ -134,7 +134,7 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
   if (ownsLegacyData) {
     for (const key of Object.keys(local.values) as LegacyKey[]) {
       let isAcknowledged = false;
-      try { isAcknowledged = storage.getItem(`si_legacy_conflict_ack:${userId}:${key}`) === 'completed'; }
+      try { isAcknowledged = storage.getItem(`si_legacy_conflict_ack:${userId}:${key}`) === canonical(local.values[key]); }
       catch { /* Treat an unreadable acknowledgement as unresolved; never discard local data. */ }
       if (isAcknowledged) acknowledged.push(key);
       else localValues[key] = local.values[key];
@@ -230,7 +230,7 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
   // Only after the verified cloud winner and its local backup both exist, acknowledge
   // a conflict so future logins do not re-process or re-notify about that key.
   for (const key of plan.conflicts) {
-    try { storage.setItem(`si_legacy_conflict_ack:${userId}:${key}`, 'completed'); }
+    try { storage.setItem(`si_legacy_conflict_ack:${userId}:${key}`, canonical(localValues[key])); }
     catch {
       // The backup and cloud value remain safe; without the ack this conflict is retried.
     }
