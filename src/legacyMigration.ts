@@ -172,6 +172,9 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
   try { await adapters.upsertProfile(); }
   catch (error) {
     syncError = error instanceof Error ? error.message : 'Profile sync failed.';
+    if (plan.conflicts.length) {
+      syncError += ' / Conflicto local: se guardó una copia de seguridad y se mantuvo la versión cloud. / Local conflict: a backup was saved and the cloud version was kept.';
+    }
     return { workspace: persisted, imported: plan.imported, conflicts: plan.conflicts, invalid: local.invalid, syncError };
   }
 
@@ -183,9 +186,9 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
   try { storage.setItem(marker, 'completed'); } catch { /* Marker is advisory; migration remains idempotent. */ }
 
   if (plan.conflicts.length) {
-    syncError = 'Some local records differ from the cloud copy. The cloud version was kept and a local backup was saved.';
+    syncError = 'Conflicto de datos locales: se guardó una copia de seguridad y se mantuvo la versión cloud. / Local data conflict: a backup was saved and the cloud version was kept.';
   } else if (local.invalid.length) {
-    syncError = 'Some legacy records contain invalid JSON and were left in this browser for manual recovery.';
+    syncError = 'Hay datos locales con JSON inválido; se conservaron para recuperarlos manualmente. / Some legacy records contain invalid JSON; they were kept for manual recovery.';
   }
 
   return { workspace: persisted, imported: plan.imported, conflicts: plan.conflicts, invalid: local.invalid, syncError };
