@@ -136,7 +136,7 @@ describe('legacy workspace migration', () => {
     const first = await harness.run();
     expect(first.conflicts).toContain('si_scrims');
     expect(storage.getItem(`si_legacy_backup_${userA}_si_scrims`)).toBe(JSON.stringify(['local-version']));
-    expect(storage.getItem(`si_legacy_conflict_ack:${userA}:si_scrims`)).toBe('[\"local-version\"]');
+    expect(storage.getItem(`si_legacy_conflict_ack:${userA}:si_scrims`)).toBe('completed');
 
     harness.saveCloud.mockClear();
     harness.readCloud.mockClear();
