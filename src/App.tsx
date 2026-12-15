@@ -14,6 +14,7 @@ import CompetitiveIntelligence from './CompetitiveIntelligence';
 import { archive, divisions, lessons, levels, maps, players, research, type Section } from './data';
 import { localizeTree, translateText, type Language } from './i18n';
 import { AccountControl, AuthWorkspaceProvider, supabase, useCloudAuth, useWorkspaceState } from './CloudAuth';
+import { featureFlags } from './featureFlags';
 
 const crestSrc = '/siege-institute/siege-institute-crest.svg';
 
