@@ -915,3 +915,7 @@ body{background:#10171b!important;color:#edf2eb}
 @media (max-width:700px){
   .top .hamb{width:44px;height:44px;min-width:44px;min-height:44px;flex-basis:44px}
 }
+
+
+/* Maintain readable contrast for dense research/archive descriptions on dark panels. */
+.record p,.archiveitem p{color:#aab6af}
