@@ -19,6 +19,7 @@ type CloudContextValue = {
   workspace: Record<string, unknown>;
   syncError: string;
   updateWorkspaceValue: (key: string, value: SetStateAction<unknown>) => void;
+  flushPendingSave: () => Promise<void>;
 };
 
 const CloudContext = createContext<CloudContextValue | null>(null);
@@ -184,14 +185,22 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
     saveDebouncer.current.schedule({ userId: session.user.id, accessToken: session.access_token, workspace: next });
   }, [session?.user.id, workspaceReady]);
 
-  return <CloudContext.Provider value={{ session, authReady, workspaceReady, workspace, syncError, updateWorkspaceValue }}>
+  const flushPendingSave = useCallback(async () => {
+    const userId = sessionRef.current?.user.id;
+    if (!userId) return;
+    await saveDebouncer.current.flush({
+      shouldSave: (pending) => pending.userId === userId && sessionRef.current?.user.id === userId
+    });
+  }, []);
+
+  return <CloudContext.Provider value={{ session, authReady, workspaceReady, workspace, syncError, updateWorkspaceValue, flushPendingSave }}>
     {syncError && !session && <div role="alert" aria-live="assertive" style={{ position: 'fixed', zIndex: 9999, left: '50%', bottom: 16, transform: 'translateX(-50%)', maxWidth: 'min(92vw, 560px)', padding: '12px 16px', border: '1px solid #b45309', borderRadius: 8, background: '#451a03', color: '#fff7ed', boxShadow: '0 8px 28px #0005' }}>{syncError}</div>}
     {children}
   </CloudContext.Provider>;
 }
 
 export function useCloudAuth() {
-  const { session, authReady, workspaceReady, syncError } = useCloudContext();
+  const { session, authReady, workspaceReady, syncError, flushPendingSave } = useCloudContext();
   return { session, user: session?.user ?? null, authReady, workspaceReady, syncError };
 }
 
@@ -324,9 +333,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
     setBusy(true);
     setMessage('');
     try {
-      await saveDebouncer.current.flush({
-        shouldSave: (pending: WorkspaceSave) => pending.userId === user.id && sessionRef.current?.user.id === user.id
-      });
+      await flushPendingSave();
     } catch (error) {
       setBusy(false);
       setMessage(error instanceof Error ? error.message : (es ? 'No se pudieron guardar los cambios pendientes.' : 'Pending changes could not be saved.'));
