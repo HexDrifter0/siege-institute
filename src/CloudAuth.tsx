@@ -30,11 +30,15 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
   const workspaceRef = useRef<Record<string, unknown>>({});
   const saveDebouncer = useRef(createDebouncedSave(async ({ userId, workspace: nextWorkspace }: { userId: string; workspace: Record<string, unknown> }) => {
     if (!supabase) return;
-    const { error } = await supabase.from('user_workspace').upsert({
-      user_id: userId, workspace: nextWorkspace, updated_at: new Date().toISOString()
-    }, { onConflict: 'user_id' });
-    if (error) setSyncError(error.message);
-    else setSyncError('');
+    try {
+      const { error } = await supabase.from('user_workspace').upsert({
+        user_id: userId, workspace: nextWorkspace, updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id' });
+      if (error) setSyncError(error.message);
+      else setSyncError('');
+    } catch (error) {
+      setSyncError(error instanceof Error ? error.message : 'Cloud save failed.');
+    }
   }, 800));
 
   useEffect(() => {
@@ -149,6 +153,7 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
   }, [session?.user.id, workspaceReady]);
 
   return <CloudContext.Provider value={{ session, authReady, workspaceReady, workspace, syncError, updateWorkspaceValue }}>
+    {syncError && !session && <div role="alert" aria-live="assertive" style={{ position: 'fixed', zIndex: 9999, left: '50%', bottom: 16, transform: 'translateX(-50%)', maxWidth: 'min(92vw, 560px)', padding: '12px 16px', border: '1px solid #b45309', borderRadius: 8, background: '#451a03', color: '#fff7ed', boxShadow: '0 8px 28px #0005' }}>{syncError}</div>}
     {children}
   </CloudContext.Provider>;
 }
