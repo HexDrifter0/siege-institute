@@ -23,6 +23,7 @@ export interface LegacyLocalData {
   values: Partial<Record<LegacyKey, unknown>>;
   invalid: LegacyKey[];
   present: LegacyKey[];
+  rawValues: Partial<Record<LegacyKey, string>>;
 }
 
 export interface StorageLike {
@@ -74,16 +75,18 @@ export function readLegacyLocalStorage(storage: StorageLike): LegacyLocalData {
   const values: Partial<Record<LegacyKey, unknown>> = {};
   const invalid: LegacyKey[] = [];
   const present: LegacyKey[] = [];
+  const rawValues: Partial<Record<LegacyKey, string>> = {};
 
   for (const key of LEGACY_KEYS) {
     let raw: string | null;
     try { raw = storage.getItem(key); } catch { continue; }
     if (raw === null) continue;
     present.push(key);
+    rawValues[key] = raw;
     try { values[key] = JSON.parse(raw) as unknown; }
     catch { invalid.push(key); }
   }
-  return { values, invalid, present };
+  return { values, invalid, present, rawValues };
 }
 
 export interface MigrationAdapters {
@@ -185,7 +188,10 @@ export async function migrateLegacyWorkspace(adapters: MigrationAdapters): Promi
 
   // Delete only values proven present in the re-read cloud JSON.
   for (const key of plan.toDelete) {
-    try { storage.removeItem(key); } catch { /* Retaining a local copy is always safe. */ }
+    try {
+      // Do not remove a value that changed in this tab while the cloud write was running.
+      if (storage.getItem(key) === local.rawValues[key]) storage.removeItem(key);
+    } catch { /* Retaining a local copy is always safe. */ }
   }
 
   try { storage.setItem(marker, 'completed'); } catch { /* Marker is advisory; migration remains idempotent. */ }
