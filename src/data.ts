@@ -43,7 +43,7 @@ export const lessons=[
   ],exercise:'Choose one map and site. Assign all six responsibilities to a five-player lineup (some players may cover multiple functions). Name the operator choice, prerequisite, timing cue and fallback for each responsibility.',checkpoint:'Can you identify which attacking responsibility is missing from a plan and explain how that gap could affect the execute?',refs:['Video reference supplied by the user; adapted into an original role framework.','RES-OPS-001; ARC-OPS-001']}
 ];
 
-export type MapRecord={name:string;group:string;status:string;detail:string;attack:string;defence:string;source:string;sourceUrl:string;sourceName:string;verifiedAt:string;statusReview:'verified'|'needs_review';attackPicks?:string[];defencePicks?:string[];plan?:string;commonError?:string};
+type MapRecord={name:string;group:string;status:string;detail:string;attack:string;defence:string;source:string;attackPicks?:string[];defencePicks?:string[];plan?:string;commonError?:string};
 export const maps:MapRecord[] = [
   {
     "name": "Bank",

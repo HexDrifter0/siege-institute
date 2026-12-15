@@ -14,10 +14,6 @@ export const playerProfiles = [
     "aspect": "4:3",
     "updated": "16/11/2026",
     "source": "41a5e543432881218cadfd2d5a15c833",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -35,10 +31,6 @@ export const playerProfiles = [
     "aspect": "4:3",
     "updated": "16/11/2026",
     "source": "41a5e54343288154864ac00cf0590299",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -56,10 +48,6 @@ export const playerProfiles = [
     "aspect": "3:2",
     "updated": "16/11/2026",
     "source": "41a5e54343288109b70dee4bb84492b4",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -77,10 +65,6 @@ export const playerProfiles = [
     "aspect": "4:3",
     "updated": "16/11/2026",
     "source": "41a5e5434328811082b4cca594344882",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -98,10 +82,6 @@ export const playerProfiles = [
     "aspect": "4:3",
     "updated": "16/11/2026",
     "source": "41a5e5434328813aaf5bf2e7cbf640f7",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -119,10 +99,6 @@ export const playerProfiles = [
     "aspect": "3:2",
     "updated": "16/11/2026",
     "source": "41a5e543432881f5ba84e0021e8b80b8",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -140,10 +116,6 @@ export const playerProfiles = [
     "aspect": "No publicado",
     "updated": "16/11/2026",
     "source": "41a5e543432881288030f389450a9eb5",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -161,10 +133,6 @@ export const playerProfiles = [
     "aspect": "No publicado",
     "updated": "16/11/2026",
     "source": "41a5e543432881cabba2d4abb9b9ab9b",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -182,10 +150,6 @@ export const playerProfiles = [
     "aspect": "No publicado",
     "updated": "16/11/2026",
     "source": "41a5e543432881caabaae320bd46e8fe",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -203,10 +167,6 @@ export const playerProfiles = [
     "aspect": "No publicado",
     "updated": "16/11/2026",
     "source": "41a5e543432881729aa1dac16bc57584",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -224,10 +184,6 @@ export const playerProfiles = [
     "aspect": "No publicado",
     "updated": "16/11/2026",
     "source": "41a5e54343288118b446d144004ca493",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -245,10 +201,6 @@ export const playerProfiles = [
     "aspect": "No publicado",
     "updated": "16/11/2026",
     "source": "41a5e54343288142a653d6140704c7ef",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   },
   {
@@ -266,10 +218,6 @@ export const playerProfiles = [
     "aspect": "16:9",
     "updated": "16/11/2026",
     "source": "41a5e543432881fda9a2e618866e5a7d",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review",
     "note": "Player settings snapshot maintained by Siege Institute."
   }
   ,
