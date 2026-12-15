@@ -4,6 +4,8 @@ import { createClient, type Session } from '@supabase/supabase-js';
 import { migrateLegacyWorkspace } from './legacyMigration';
 import { applyWorkspaceUpdate, createDebouncedSave } from './workspaceSync';
 
+type WorkspaceSave = { userId: string; accessToken: string; workspace: Record<string, unknown> };
+
 const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || 'https://gxqsyjqvzgugivwnwxgz.supabase.co';
 const supabaseKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) || 'sb_publishable_CeIbguiwJZr9WDqPOZY4og_AquTgPtT';
 export const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey, {
@@ -28,22 +30,37 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
   const [workspace, setWorkspace] = useState<Record<string, unknown>>({});
   const [syncError, setSyncError] = useState('');
   const workspaceRef = useRef<Record<string, unknown>>({});
-  const saveDebouncer = useRef(createDebouncedSave(async ({ userId, workspace: nextWorkspace }: { userId: string; workspace: Record<string, unknown> }) => {
-    if (!supabase) return;
-    try {
-      const { error } = await supabase.from('user_workspace').upsert({
-        user_id: userId, workspace: nextWorkspace, updated_at: new Date().toISOString()
-      }, { onConflict: 'user_id' });
-      if (error) setSyncError(error.message);
-      else setSyncError('');
-    } catch (error) {
-      setSyncError(error instanceof Error ? error.message : 'Cloud save failed.');
+  const sessionRef = useRef<Session | null>(null);
+  const authTransition = useRef<Promise<void>>(Promise.resolve());
+  const saveDebouncer = useRef(createDebouncedSave<WorkspaceSave>(async ({ userId, accessToken, workspace: nextWorkspace }) => {
+    if (!supabase || sessionRef.current?.user.id !== userId) return;
+    const response = await fetch(`${supabaseUrl}/rest/v1/user_workspace?on_conflict=user_id`, {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify({
+        user_id: userId,
+        workspace: nextWorkspace,
+        updated_at: new Date().toISOString()
+      })
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      const message = detail || `Cloud save failed (HTTP ${response.status}).`;
+      if (sessionRef.current?.user.id === userId) setSyncError(message);
+      throw new Error(message);
     }
+    if (sessionRef.current?.user.id === userId) setSyncError('');
   }, 800));
 
   useEffect(() => {
     const flush = () => {
-      void saveDebouncer.current.flush().catch((error: unknown) => {
+      void saveDebouncer.current.flush({ keepalive: true }).catch((error: unknown) => {
         setSyncError(error instanceof Error ? error.message : 'Cloud save failed.');
       });
     };
@@ -65,12 +82,27 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(({ data, error }) => {
       if (!active) return;
       if (error) setSyncError(error.message);
+      sessionRef.current = data.session;
       setSession(data.session);
       setAuthReady(true);
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      setAuthReady(true);
+      authTransition.current = authTransition.current.then(async () => {
+        if (!active) return;
+        const previous = sessionRef.current;
+        if (previous?.user.id !== nextSession?.user.id && previous?.user.id) {
+          try {
+            await saveDebouncer.current.flush({
+              shouldSave: (pending) => pending.userId === previous.user.id && sessionRef.current?.user.id === previous.user.id
+            });
+          } catch (error) {
+            setSyncError(error instanceof Error ? error.message : 'Pending workspace save failed.');
+          }
+        }
+        sessionRef.current = nextSession;
+        setSession(nextSession);
+        setAuthReady(true);
+      });
     });
     return () => { active = false; subscription.unsubscribe(); };
   }, []);
@@ -149,7 +181,7 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
     const next = applyWorkspaceUpdate(workspaceRef.current, key, value);
     workspaceRef.current = next;
     setWorkspace(next);
-    saveDebouncer.current.schedule({ userId: session.user.id, workspace: next });
+    saveDebouncer.current.schedule({ userId: session.user.id, accessToken: session.access_token, workspace: next });
   }, [session?.user.id, workspaceReady]);
 
   return <CloudContext.Provider value={{ session, authReady, workspaceReady, workspace, syncError, updateWorkspaceValue }}>
@@ -288,8 +320,18 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
   };
 
   const signOut = async () => {
-    if (!supabase) return;
+    if (!supabase || !user) return;
     setBusy(true);
+    setMessage('');
+    try {
+      await saveDebouncer.current.flush({
+        shouldSave: (pending: WorkspaceSave) => pending.userId === user.id && sessionRef.current?.user.id === user.id
+      });
+    } catch (error) {
+      setBusy(false);
+      setMessage(error instanceof Error ? error.message : (es ? 'No se pudieron guardar los cambios pendientes.' : 'Pending changes could not be saved.'));
+      return;
+    }
     const { error } = await supabase.auth.signOut();
     setBusy(false);
     setMessage(error ? error.message : (es ? 'Sesión cerrada.' : 'Signed out.'));
