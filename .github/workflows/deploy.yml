@@ -17,6 +17,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Configure these as repository Actions Variables (Settings → Secrets and variables → Actions → Variables).
+    # Unset/empty values intentionally keep the corresponding feature disabled.
+    env:
+      VITE_FLAG_SCOUTING: ${{ vars.VITE_FLAG_SCOUTING }}
+      VITE_FLAG_RANK_FEATURES: ${{ vars.VITE_FLAG_RANK_FEATURES }}
+      VITE_FLAG_TEAM_TOOLS: ${{ vars.VITE_FLAG_TEAM_TOOLS }}
+      VITE_FLAG_RANK_UPLOAD: ${{ vars.VITE_FLAG_RANK_UPLOAD }}
+      VITE_FLAG_COMPETITIVE: ${{ vars.VITE_FLAG_COMPETITIVE }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
