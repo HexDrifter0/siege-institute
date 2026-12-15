@@ -200,7 +200,7 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
 }
 
 export function useCloudAuth() {
-  const { session, authReady, workspaceReady, syncError, flushPendingSave } = useCloudContext();
+  const { session, authReady, workspaceReady, syncError } = useCloudContext();
   return { session, user: session?.user ?? null, authReady, workspaceReady, syncError };
 }
 
@@ -224,7 +224,7 @@ export function useWorkspaceState<T>(key: string, fallback: T | (() => T)): [T, 
 }
 
 export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
-  const { session, authReady, workspaceReady, syncError } = useCloudContext();
+  const { session, authReady, workspaceReady, syncError, flushPendingSave } = useCloudContext();
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
