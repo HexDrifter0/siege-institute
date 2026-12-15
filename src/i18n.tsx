@@ -888,6 +888,32 @@ Object.assign(es, {
   'Communication':'Comunicación',
   'Trade':'Intercambio'
 });
+Object.assign(es, {
+  'LIVE':'ACTIVO',
+  'FIELD / 01':'CAMPO / 01',
+  'RESEARCH / 02':'INVESTIGACIÓN / 02',
+  'FIG. 001 — TACTICAL RADAR':'FIG. 001 — RADAR TÁCTICO',
+  'Horizontal sensitivity':'Sensibilidad horizontal',
+  'Multiplier':'Multiplicador',
+  'NORMALIZED BASE eDPI':'eDPI BASE NORMALIZADO',
+  'Relative hip-fire value · not an ADS or controller conversion':'Valor relativo desde la cadera · no equivale a ADS ni a una conversión para mando',
+  'Relative comparison using the game’s baseline multiplier of 0.02. Formula: DPI × horizontal sensitivity × multiplier ÷ 0.02.':'Comparación relativa con el multiplicador base del juego (0,02). Fórmula: DPI × sensibilidad horizontal × multiplicador ÷ 0,02.',
+  'Use the same formula to compare PC configurations consistently. ADS magnification, aspect ratio, FOV, sensor behaviour and player adaptation also influence the result.':'Utiliza la misma fórmula para comparar configuraciones de PC. La ampliación ADS, la relación de aspecto, el FOV, el comportamiento del sensor y la adaptación del jugador también influyen.',
+  'Build a focused practice session.':'Diseña una sesión de entrenamiento específica.',
+  'Select the blocks you want in your session. Sign in to save and sync your plans and academy progress across devices.':'Selecciona los bloques de tu sesión. Inicia sesión para guardar y sincronizar tus planes y el progreso de la Academia entre dispositivos.',
+  'Choose how long you want your training session to last.':'Elige la duración de tu sesión de entrenamiento.',
+  'Describe what you want to improve and how you will measure progress.':'Describe qué quieres mejorar y cómo medirás el progreso.',
+  'Controlled repetition with a single target behaviour.':'Repetición controlada centrada en una conducta objetivo.',
+  'Scenario review: facts, unknowns, options and decision.':'Análisis de escenarios: hechos, incógnitas, opciones y decisión.',
+  'Roles, timing, utility dependencies and concise communication.':'Roles, tiempos, dependencias de utilidad y comunicación concisa.',
+  'Capture evidence, identify one improvement and set a follow-up check.':'Registra evidencias, identifica una mejora y fija una comprobación posterior.',
+  'Training history':'Historial de entrenamiento',
+  'Save session':'Guardar sesión',
+  'Print session plan':'Imprimir plan de sesión',
+  'Coaching notes / target behaviour':'Notas de entrenamiento / conducta objetivo',
+  'What exactly do you want to improve? What will count as success?':'¿Qué quieres mejorar exactamente? ¿Cómo medirás el éxito?'
+});
+
 const en: Record<string, string> = {
   'Prioriza apertura y control vertical. La actualización Y11S4 añadió una entrada de atacante detrás del edificio, cobertura exterior y cambios en las posiciones defensivas de segunda planta.':'Prioritise hard breach and vertical control. The Y11S4 update added an attacker entrance behind the building, exterior cover and changes to second-floor defensive positions.',
   'Abre una pared principal con Ace o Thermite; reserva Hibana para trampillas y Buck para presión vertical. Dokkaebi ayuda a localizar defensores antes de entrar.':'Open a main wall with Ace or Thermite; save Hibana for hatches and Buck for vertical pressure. Dokkaebi helps locate defenders before entry.',
@@ -1009,7 +1035,8 @@ const en: Record<string, string> = {
   'Mapa de playlist':'Playlist map',
   'Top 50 histórico #':'Historical Top 50 #',
   'Creador de contenido destacado':'Featured content creator',
-  'Perfil extra destacado':'Additional featured profile'
+  'Perfil extra destacado':'Additional featured profile',
+
 };
 
 Object.assign(en, {
