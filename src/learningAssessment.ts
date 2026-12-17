@@ -1,4 +1,3 @@
-type Language = 'en' | 'es';
 type Copy = { en: string; es: string };
 export type ConceptQuestion = {
   q: Copy;
@@ -25,8 +24,11 @@ export function createConceptQuestion(
 ): ConceptQuestion {
   const seed = [...lessonId].reduce((total, character) => total + character.charCodeAt(0), 0);
   const correctIndex = (seed + conceptIndex) % 3;
+  let distractorIndex = 0;
   const options = Array.from({ length: 3 }, (_, index) => (
-    index === correctIndex ? { en: concept, es: concept } : distractors[(index + conceptIndex) % distractors.length]
+    index === correctIndex
+      ? { en: concept, es: concept }
+      : distractors[distractorIndex++]
   ));
 
   return {
