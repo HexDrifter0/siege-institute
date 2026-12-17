@@ -22,7 +22,7 @@ export default function LearningDossier({lessonId,lang,onBack}:{lessonId:string;
  const quizQuestions=useMemo(()=>quizBase.map((q,i)=>{
   if(i>=lesson.concepts.length)return q;
   const concept=translateText(lesson.concepts[i],lang);
-  return createConceptQuestion(lesson.id, i, concept, lang);
+  return createConceptQuestion(lesson.id, i, concept);
  }),[lesson,lang]);
  const score=useMemo(()=>quizQuestions.reduce((n,q,i)=>n+(answers[i]===q.a?1:0),0),[answers,quizQuestions]);
  const answer=(i:number,v:number)=>{setAnswers(old=>({...old,[i]:v}));setSubmitted(false)};
