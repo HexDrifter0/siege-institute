@@ -22,7 +22,6 @@ export function createConceptQuestion(
   lessonId: string,
   conceptIndex: number,
   concept: string,
-  lang: Language
 ): ConceptQuestion {
   const seed = [...lessonId].reduce((total, character) => total + character.charCodeAt(0), 0);
   const correctIndex = (seed + conceptIndex) % 3;
