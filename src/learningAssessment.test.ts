@@ -17,7 +17,7 @@ describe('createConceptQuestion', () => {
 
   it('does not make the first answer position a fixed pattern', () => {
     const questions = [0, 1, 2].map(index =>
-      createConceptQuestion('EDU-FND-001', index, `Concept ${index}`, 'en')
+      createConceptQuestion('EDU-FND-001', index, `Concept ${index}`)
     );
 
     expect(new Set(questions.map(question => question.a))).toEqual(new Set([0, 1, 2]));
