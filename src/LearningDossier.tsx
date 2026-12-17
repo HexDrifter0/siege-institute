@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { translateText, type Language } from './i18n';
 import { lessons } from './data';
+import { createConceptQuestion } from './learningAssessment';
 import { useCloudAuth, useWorkspaceState } from './CloudAuth';
 import { LessonStudyMaterial } from './AcademyManuals';
 
@@ -21,10 +22,7 @@ export default function LearningDossier({lessonId,lang,onBack}:{lessonId:string;
  const quizQuestions=useMemo(()=>quizBase.map((q,i)=>{
   if(i>=lesson.concepts.length)return q;
   const concept=translateText(lesson.concepts[i],lang);
-  const options=[{es:concept,en:concept},{es:'Actuar sin comprobar la información disponible.',en:'Act without checking available information.'},{es:'Valorar la decisión únicamente por el resultado final.',en:'Judge the decision only by the final outcome.'}];
-  const correct=i%3;
-  const ordered=[...options.slice(correct),...options.slice(0,correct)];
-  return {q:{es:`¿Qué afirmación representa el concepto ${i+1} de esta lección?`,en:`Which statement best represents concept ${i+1} in this lesson?`},o:ordered,a:0,why:{es:'Este principio forma parte del contenido central de esta lección.',en:'This principle is part of this lesson’s core content.'}};
+  return createConceptQuestion(lesson.id, i, concept, lang);
  }),[lesson,lang]);
  const score=useMemo(()=>quizQuestions.reduce((n,q,i)=>n+(answers[i]===q.a?1:0),0),[answers,quizQuestions]);
  const answer=(i:number,v:number)=>{setAnswers(old=>({...old,[i]:v}));setSubmitted(false)};
