@@ -4,7 +4,7 @@ import { createConceptQuestion } from './learningAssessment';
 describe('createConceptQuestion', () => {
   it('places the correct concept at its declared answer index', () => {
     const concepts = ['Map control is purposeful space', 'Utility has opportunity cost', 'A callout must be actionable'];
-    const questions = concepts.map((concept, index) => createConceptQuestion('EDU-FND-001', index, concept, 'en'));
+    const questions = concepts.map((concept, index) => createConceptQuestion('EDU-FND-001', index, concept));
 
     questions.forEach((question, index) => {
       expect(question.o).toHaveLength(3);
@@ -24,7 +24,7 @@ describe('createConceptQuestion', () => {
   });
 
   it('localises the question, options and explanation', () => {
-    const question = createConceptQuestion('EDU-TEAM-001', 0, 'La información debe permitir actuar.', 'es');
+    const question = createConceptQuestion('EDU-TEAM-001', 0, 'La información debe permitir actuar.');
 
     expect(question.q.es).toContain('concepto');
     expect(question.o[question.a].es).toBe('La información debe permitir actuar.');
