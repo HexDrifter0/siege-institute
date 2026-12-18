@@ -20,8 +20,8 @@ insert into public.player_rank_submissions (id, user_id, platform, ubisoft_name,
 
 -- anon sees nothing
 set local role anon;
-select is((select count(*) from public.user_workspace)::int, 0, 'anon cannot read workspaces');
-select is((select count(*) from public.profiles)::int, 0, 'anon cannot read profiles');
+select throws_ok($$select count(*) from public.user_workspace$$, '42501', null, 'anon has no access to workspaces');
+select throws_ok($$select count(*) from public.profiles$$, '42501', null, 'anon has no access to profiles');
 select is((select count(*) from public.player_rank_submissions)::int, 0, 'anon cannot read rank submissions');
 select throws_ok($$insert into public.player_diagnostics(user_id,answers,score,recommended) values ('11111111-1111-1111-1111-111111111111','[]',1,'[]')$$, '42501', null, 'anon cannot write diagnostics');
 reset role;
