@@ -935,3 +935,10 @@ body{background:#10171b!important;color:#edf2eb}
 @media(prefers-reduced-motion:reduce){.site-guide-card{animation:none}}
 .site-guide-sources ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.site-guide-sources li{border-left:2px solid var(--line);padding-left:10px}.site-guide-sources a{text-decoration:underline;text-underline-offset:3px}
 .map-dossier-metrics b{overflow-wrap:anywhere}
+/* Mobile header: brand left, menu button right, no overlap */
+@media(max-width:700px){
+ .top .top-context{display:none!important}
+ .top .top-identity{justify-content:space-between;width:100%}
+ .top .hamb{margin-left:auto}
+ .top .mobilebrand span{overflow:hidden;text-overflow:ellipsis}
+}
