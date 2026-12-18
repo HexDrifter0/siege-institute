@@ -84,6 +84,7 @@ npm run preview
 - [Curriculum map](docs/CURRICULUM-MAP.md)
 - [Research protocol](docs/RESEARCH-PROTOCOL.md)
 - [Rainbow Six Siege intelligence brief — December 2026](docs/INTELLIGENCE-BRIEF-2026-12.md)
+- [Competitive benchmark refresh — 18 December 2026](docs/COMPETITIVE-BENCHMARK-2026-12-18.md)
 - [Database architecture](docs/DATABASE-ARCHITECTURE.md)
 - [Legal and trust checklist](docs/LEGAL-AND-TRUST-CHECKLIST.md)
 - [Data and privacy map](docs/DATA-AND-PRIVACY-MAP.md)
