@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mapGuides } from './mapGuides';
+import { lessons } from './lessonCatalog';
 import { maps } from './data';
 import { getMapProvenance } from './mapProvenance';
 import { slugify } from './slug';
@@ -41,6 +42,10 @@ describe('map guides', () => {
     expect(es).toContain(g.sites[0].attack.es.slice(0, 20));
     expect(pathFor('bank', 'es')).toBe('/siege-institute/es/maps/bank/');
     for (const g of mapGuides) for (const l of ['en', 'es']) expect(sitemap()).toContain(pathFor(g.slug, l));
+  for (const lesson of lessons) for (const lang of ['en', 'es']) {
+    expect(sitemap()).toContain(`/academy/lessons/${lesson.id.toLowerCase()}/`);
+    expect(sitemap()).toContain(`${lang === 'es' ? '/es' : ''}/academy/lessons/${lesson.id.toLowerCase()}/`);
+  }
   const locs = [...sitemap().matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   expect(new Set(locs).size).toBe(locs.length);
   });
