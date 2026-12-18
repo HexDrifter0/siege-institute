@@ -68,11 +68,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Prioriza apertura y control vertical. No gastes todos los recursos de brecha antes de confirmar dónde está la defensa. En Y11S4, adapta los holds de segunda planta a la geometría actualizada.",
     "commonError": "No atacar sin abrir la pared clave ni entrar sin información.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Bank map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/bank/",
+    "sourceName": "MobaAura \u2014 Bank map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Border",
@@ -97,11 +97,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Coordina apertura y flashes; conserva un jugador para vigilar el flanco durante la ejecución.",
     "commonError": "No lanzar flashes sin limpiar ADS/MAG-NET ni descuidar los flancos.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Border map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/border/",
+    "sourceName": "MobaAura \u2014 Border map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Chalet",
@@ -126,11 +126,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Ataca con apertura coordinada y presión vertical; evita concentrar a todo el equipo en una sola puerta.",
     "commonError": "No intentes abrir una pared electrificada sin plan de counter.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Chalet map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/chalet/",
+    "sourceName": "MobaAura \u2014 Chalet map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Clubhouse",
@@ -155,11 +155,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "En CCTV/Cash, prepara la disputa por Garage y la pared exterior; en Church/Arsenal, valora la protección de trampillas y la presión vertical.",
     "commonError": "No dejar Garage o las trampillas sin disputar cuando sean esenciales para el objetivo.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Clubhouse map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/clubhouse/",
+    "sourceName": "MobaAura \u2014 Clubhouse map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Villa",
@@ -184,11 +184,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Aprovecha la verticalidad y adapta el plan a los emplazamientos disponibles tras la actualización del mapa.",
     "commonError": "No asumir que las antiguas rutas o salas siguen idénticas tras el rework.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Villa map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/villa/",
+    "sourceName": "MobaAura \u2014 Villa map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Fortress",
@@ -213,11 +213,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Prioriza drones y control de espacios antes de comprometerte a una entrada.",
     "commonError": "No ejecutar por una única ruta: el diseño favorece rutas y conexiones alternativas.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Fortress map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/fortress/",
+    "sourceName": "MobaAura \u2014 Fortress map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Kafe Dostoyevsky",
@@ -242,11 +242,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Gana control de la planta superior o inferior antes de entrar al objetivo; usa la verticalidad para desalojar anclajes.",
     "commonError": "No entrar al objetivo sin controlar las posiciones verticales que dominan la sala.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Kafe Dostoyevsky map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/kafe-dostoyevsky/",
+    "sourceName": "MobaAura \u2014 Kafe Dostoyevsky map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Lair",
@@ -271,11 +271,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Usa drones para despejar salas conectadas y evita dispersar al equipo por los múltiples accesos.",
     "commonError": "No avanzar a ciegas por corredores ni dejar que el equipo pierda el control de rutas.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Lair map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/lair/",
+    "sourceName": "MobaAura \u2014 Lair map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Nighthaven Labs",
@@ -300,11 +300,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Divide el mapa en sectores: despeja, controla rotaciones y ejecuta con utilidad restante.",
     "commonError": "No sobreextenderse en el roaming ofensivo ni ignorar rutas de rotación.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Nighthaven Labs map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/nighthaven-labs/",
+    "sourceName": "MobaAura \u2014 Nighthaven Labs map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Oregon",
@@ -358,11 +358,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "El mapa permite rondas dinámicas: combina información y control de flancos con una ejecución rápida.",
     "commonError": "No asumir que una entrada rápida sustituye el control de información.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Coastline map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/coastline/",
+    "sourceName": "MobaAura \u2014 Coastline map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Consulate",

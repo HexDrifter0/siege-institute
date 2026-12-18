@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { getMapProvenance } from './mapProvenance';
+import { guideFor } from './mapGuides';
+import SiteGuidePanel from './SiteGuide';
 type MapRecord = {
   name: string; group: string; status: string; detail: string; attack: string; defence: string;
   attackPicks?: string[]; defencePicks?: string[]; plan?: string; commonError?: string;
@@ -68,6 +70,7 @@ export default function MapDossier({ map, lang, onBack }: Props) {
   const [siteId, setSiteId] = useState('ceo');
   const [side, setSide] = useState<'Attack' | 'Defence'>('Attack');
   const isBank = map.name === 'Bank';
+  const guide = guideFor(map.name);
   const floorData = isBank ? bankFloors.find(item => item.id === floor) || bankFloors[1] : null;
   const picks = side === 'Attack' ? (map.attackPicks || []) : (map.defencePicks || []);
   const guides = useMemo(() => picks.map(name => ({ name, ...genericGuide(name, side, lang) })), [picks, side, lang]);
@@ -100,7 +103,8 @@ export default function MapDossier({ map, lang, onBack }: Props) {
       {map.sourceUrl && <p><a href={map.sourceUrl} target="_blank" rel="noreferrer">{map.sourceName || map.sourceUrl}</a></p>}
       {map.verifiedAt && <small>{lang === 'es' ? 'Fecha registrada: ' : 'Recorded review date: '}{map.verifiedAt}</small>}
     </section>
-    <div className="map-dossier-metrics"><div><b>{isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'PLANTAS' : 'FLOORS'}</small></div><div><b>{isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'SITIOS DE BOMBA' : 'BOMB SITES'}</small></div><div><b>{map.verifiedAt || (lang === 'es' ? 'Sin verificar' : 'Unverified')}</b><small>{lang === 'es' ? 'FECHA DE VERIFICACIÓN' : 'VERIFIED AT'}</small></div></div>
+    <div className="map-dossier-metrics"><div><b>{guide ? String(guide.floors.length) : isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'PLANTAS' : 'FLOORS'}</small></div><div><b>{guide ? String(guide.sites.length) : isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'SITIOS DE BOMBA' : 'BOMB SITES'}</small></div><div><b>{map.verifiedAt || (lang === 'es' ? 'Sin verificar' : 'Unverified')}</b><small>{lang === 'es' ? 'FECHA DE VERIFICACIÓN' : 'VERIFIED AT'}</small></div></div>
+    {guide && <SiteGuidePanel guide={guide} lang={lang} />}
 
     <section className="map-dossier-section">
       <div className="map-section-heading"><div><small>01 / ARCHITECTURE</small><h2>{lang === 'es' ? 'Estructura y plantas' : 'Building architecture'}</h2><p>{lang === 'es' ? 'Selecciona una planta para consultar su estructura, zonas clave y conexiones.' : 'Select a floor to review its structure, key areas and connections.'}</p></div><a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR VISOR DE MAPA ↗' : 'OPEN MAP VIEWER ↗'}</a></div>
@@ -123,13 +127,13 @@ export default function MapDossier({ map, lang, onBack }: Props) {
       </div>}
     </section>
 
-    <section className="map-dossier-section">
+    {!guide && <section className="map-dossier-section">
       <div className="map-section-heading"><div><small>02 / OBJECTIVE INTELLIGENCE</small><h2>{lang === 'es' ? 'Preparación por objetivo' : 'Site preparation'}</h2><p>{lang === 'es' ? 'El plan cambia según el sitio. Selecciona el objetivo para ver sus prioridades.' : 'The plan changes with the objective. Select a site to review its priorities.'}</p></div></div>
       {isBank ? <>
         <div className="site-tabs">{bankSites.map(site => <button key={site.id} className={siteId === site.id ? 'active' : ''} onClick={() => { setSiteId(site.id); setFloor(site.floor); }}>{lang === 'es' ? site.es : site.name}</button>)}</div>
         <article className="site-focus"><small>{activeSite.floor} / {lang === 'es' ? 'OBJETIVO' : 'OBJECTIVE'}</small><h3>{lang === 'es' ? activeSite.es : activeSite.name}</h3><p>{lang === 'es' ? activeSite.esFocus : activeSite.focus}</p></article>
       </> : <div className="site-focus"><p>{lang === 'es' ? map.plan || map.attack : map.plan || map.attack}</p><small>{lang === 'es' ? 'PRIORIDADES GENERALES DEL MAPA' : 'GENERAL MAP PRIORITIES'}</small></div>}
-    </section>
+    </section>}
 
     <section className="map-dossier-section">
       <div className="map-section-heading"><div><small>03 / OPERATOR DOCTRINE</small><h2>{lang === 'es' ? 'Operadores y responsabilidades' : 'Operators & responsibilities'}</h2><p>{lang === 'es' ? 'No es una tier list: cada elección debe resolver una necesidad del plan.' : 'This is not a tier list: every pick should solve a requirement in the plan.'}</p></div></div>
