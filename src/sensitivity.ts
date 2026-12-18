@@ -9,7 +9,7 @@ export function parseBoundedNumber(value: string, bounds: NumericBounds): number
 
 export function formatNumericInput(value: string, bounds: NumericBounds, locale: string): string {
   const parsed = parseBoundedNumber(value, bounds);
-  return new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 4 }).format(parsed);
+  return new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 8 }).format(parsed);
 }
 
 export function calculateNormalizedEdpi(dpi: string, sensitivity: string, multiplier: string): number {
