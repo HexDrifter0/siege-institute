@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useWorkspaceState,useCloudAuth } from './CloudAuth';
+import { useCloudAuth } from './CloudAuth';
 import type { Language } from './i18n';
 import { exportHistoryJson, WORKSPACE_HISTORY_LIMIT } from './historyExport';
-type RecordItem={id:string;name:string;platform:string;period:string;source:string;sample:number;maps:string;patterns:string;exceptions:string;confidence:string;response:string;date:string};
+import { useScoutingReports } from './scoutingReports';
 export default function ScoutingWorkspace({lang}:{lang:Language}){
- const es=lang==='es';const {session}=useCloudAuth();const [records,setRecords]=useWorkspaceState<RecordItem[]>('si_scouting_reports',[]);
+ const es=lang==='es';const {session}=useCloudAuth();const [records,setRecords]=useScoutingReports();
  const [name,setName]=useState(''),[platform,setPlatform]=useState('PC'),[period,setPeriod]=useState(''),[source,setSource]=useState(''),[sample,setSample]=useState(''),[maps,setMaps]=useState(''),[patterns,setPatterns]=useState(''),[exceptions,setExceptions]=useState(''),[confidence,setConfidence]=useState('Low'),[response,setResponse]=useState('');
  const [notice,setNotice]=useState('');
  const save=()=>{if(!session){setNotice(es?'Inicia sesión para guardar.':'Sign in to save.');return;}if(!name.trim()||!period.trim()||!patterns.trim())return;if(records.length>=WORKSPACE_HISTORY_LIMIT){setNotice(es?'Has alcanzado el límite de 500 informes. Exporta el historial antes de eliminar o archivar registros. No se ha descartado ningún dato.':'You reached the 500-report limit. Export your history before deleting or archiving records. No data has been discarded.');return;}setRecords(old=>[{id:String(Date.now()),name:name.trim(),platform,period,source,sample:Number(sample)||0,maps,patterns,exceptions,confidence,response,date:new Date().toISOString().slice(0,10)},...old]);setName('');setPatterns('');setResponse('')};
