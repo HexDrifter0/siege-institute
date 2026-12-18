@@ -55,7 +55,7 @@ export function renderPage(template, guide, lang) {
   const body = `<main class="prerender"><article><h1>${esc(guide.name)}</h1><p>${esc(guide.overview[lang])}</p>${sites}<h2>${c.src}</h2><ul>${sources}</ul><p>${c.checked}: ${guide.verifiedAt} · ${esc(guide.season)}</p></article></main>`;
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
-    .replace(/<title>[\s\\S]*?<\/title>/, '')
+    .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
     .replace(/<meta property="og:[^>]*>\s*/g, '')
     .replace(/<meta name="twitter:card"[^>]*>/, '')
@@ -85,7 +85,7 @@ export function renderRoutePage(template, route, lang) {
   ].join('\\n    ');
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
-    .replace(/<title>[\s\\S]*?<\/title>/, '')
+    .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
     .replace(/<link rel="canonical"[^>]*>/, '')
     .replace(/<meta property="og:url"[^>]*>/, '')
