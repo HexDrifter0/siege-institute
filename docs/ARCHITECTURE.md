@@ -49,4 +49,10 @@ Free is a controlled early-release target, not an availability guarantee. Projec
 
 ## Current implementation state
 
-The frontend is still static. PR #8 adds a local VOD workspace and JSON backup. Supabase has not been connected. A dedicated project has not been created because the account's Free project capacity is currently occupied by two active projects belonging to other work. Those projects will not be paused, repurposed or modified without explicit approval.
+The delivery layer remains a static Vite application hosted through GitHub Pages. The current source tree also contains an optional Supabase client integration: `src/CloudAuth.tsx` implements Google OAuth, email magic-link access, profile reads/writes and a per-user `user_workspace` sync path. The browser client uses a publishable key; no service-role key belongs in the client bundle.
+
+The repository includes CLI-managed migrations under `supabase/migrations/`, including the baseline private-data schema, username constraints, rank/entitlement rules and the anonymous-grant revocation for player tables. `supabase/tests/rls.test.sql` is run by the database job in `.github/workflows/ci.yml` through local Supabase CLI startup and pgTAP.
+
+**Verification boundary:** repository code and local database-test wiring are verified; the availability and current configuration of the remote Supabase project, OAuth provider settings, redirect allow-list, email delivery and real-account round trips have not been independently smoke-tested in this audit. Do not describe cloud sync as operational for every deployment until those checks pass. No remote project, provider, credential, secret or hosting settings were changed.
+
+VOD footage is not uploaded by the current first-release workflow; manual VOD notes and user-controlled JSON backup remain the safe baseline. Team spaces and hosted AI/transcription remain future work subject to RLS, privacy and explicit cost approval.
