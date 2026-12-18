@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { getMapProvenance } from './mapProvenance';
 import { guideFor } from './mapGuides';
 import SiteGuidePanel from './SiteGuide';
+import { mapLabel } from './mapLabels';
 type MapRecord = {
   name: string; group: string; status: string; detail: string; attack: string; defence: string;
   attackPicks?: string[]; defencePicks?: string[]; plan?: string; commonError?: string;
@@ -84,12 +85,12 @@ export default function MapDossier({ map, lang, onBack }: Props) {
 
   return <div className="page map-dossier-page">
     <div className="map-dossier-top">
-      <button className="quiet-button" onClick={onBack}>← {lang === 'es' ? 'VOLVER A MAP LIBRARY' : 'BACK TO MAP LIBRARY'}</button>
-      <span>{title} / {map.group.toUpperCase()}</span>
+      <button className="quiet-button" onClick={onBack}>← {lang === 'es' ? 'VOLVER A MAPAS' : 'BACK TO MAP LIBRARY'}</button>
+      <span>{title} / {mapLabel(map.group, lang).toUpperCase()}</span>
     </div>
     <header className="map-dossier-hero">
-      <div><small>SI / MAP INTELLIGENCE · {map.status.toUpperCase()}</small><h1>{map.name}</h1><p>{map.detail}</p></div>
-      <div className="map-dossier-stamp"><b>SI</b><span>TACTICAL<br/>REFERENCE</span><small>{map.group}</small></div>
+      <div><small>{lang === 'es' ? 'SI / INTELIGENCIA DE MAPA' : 'SI / MAP INTELLIGENCE'} · {mapLabel(map.status, lang).toUpperCase()}</small><h1>{map.name}</h1><p>{guide ? guide.overview[lang] : lang === 'es' ? map.detail : 'Full site-by-site guide in preparation. Until it is reviewed, use the interactive floor plan and the operator roles below.'}</p></div>
+      <div className="map-dossier-stamp"><b>SI</b><span>{lang === 'es' ? <>REFERENCIA<br/>TÁCTICA</> : <>TACTICAL<br/>REFERENCE</>}</span><small>{mapLabel(map.group, lang)}</small></div>
     </header>
     <section className="map-dossier-section" role="status" aria-live="polite">
       <div className="map-section-heading"><div><small>{lang === 'es' ? 'PROCEDENCIA EDITORIAL' : 'EDITORIAL PROVENANCE'}</small><h2>{lang === 'es' ? 'Fuente y verificación' : 'Source & verification'}</h2></div><b>{provenance.isVerified ? (lang === 'es' ? 'VERIFICADO' : 'VERIFIED') : (lang === 'es' ? 'PENDIENTE DE REVISIÓN' : 'REVIEW PENDING')}</b></div>
@@ -107,9 +108,9 @@ export default function MapDossier({ map, lang, onBack }: Props) {
     {guide && <SiteGuidePanel guide={guide} lang={lang} />}
 
     <section className="map-dossier-section">
-      <div className="map-section-heading"><div><small>01 / ARCHITECTURE</small><h2>{lang === 'es' ? 'Estructura y plantas' : 'Building architecture'}</h2><p>{lang === 'es' ? 'Selecciona una planta para consultar su estructura, zonas clave y conexiones.' : 'Select a floor to review its structure, key areas and connections.'}</p></div><a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR VISOR DE MAPA ↗' : 'OPEN MAP VIEWER ↗'}</a></div>
+      <div className="map-section-heading"><div><small>{lang === 'es' ? '01 / ESTRUCTURA' : '01 / ARCHITECTURE'}</small><h2>{lang === 'es' ? 'Estructura y plantas' : 'Building architecture'}</h2><p>{lang === 'es' ? 'Selecciona una planta para consultar su estructura, zonas clave y conexiones.' : 'Select a floor to review its structure, key areas and connections.'}</p></div><a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR VISOR DE MAPA ↗' : 'OPEN MAP VIEWER ↗'}</a></div>
       {isBank ? <>
-        <div className="floor-tabs" role="tablist" aria-label="Bank floors">{bankFloors.map(item => <button key={item.id} role="tab" aria-selected={floor === item.id} className={floor === item.id ? 'active' : ''} onClick={() => setFloor(item.id)}>{lang === 'es' ? item.es : item.id}</button>)}</div>
+        <div className="floor-tabs" role="tablist" aria-label={lang === 'es' ? 'Plantas de Bank' : 'Bank floors'}>{bankFloors.map(item => <button key={item.id} role="tab" aria-selected={floor === item.id} className={floor === item.id ? 'active' : ''} onClick={() => setFloor(item.id)}>{lang === 'es' ? item.es : item.id}</button>)}</div>
         {floorData && <div className="floor-blueprint">
           <div className="floor-blueprint-head"><div><small>{lang === 'es' ? 'PLANO DE PLANTA / BANCO' : 'FLOOR PLAN / BANK'}</small><h3>{lang === 'es' ? floorData.es : floorData.name}</h3></div><span>{floorData.id} / 04</span></div>
           <p>{lang === 'es' ? floorData.esNote : floorData.note}</p>
@@ -128,23 +129,23 @@ export default function MapDossier({ map, lang, onBack }: Props) {
     </section>
 
     {!guide && <section className="map-dossier-section">
-      <div className="map-section-heading"><div><small>02 / OBJECTIVE INTELLIGENCE</small><h2>{lang === 'es' ? 'Preparación por objetivo' : 'Site preparation'}</h2><p>{lang === 'es' ? 'El plan cambia según el sitio. Selecciona el objetivo para ver sus prioridades.' : 'The plan changes with the objective. Select a site to review its priorities.'}</p></div></div>
+      <div className="map-section-heading"><div><small>{lang === 'es' ? '02 / OBJETIVOS' : '02 / OBJECTIVE INTELLIGENCE'}</small><h2>{lang === 'es' ? 'Preparación por objetivo' : 'Site preparation'}</h2><p>{lang === 'es' ? 'El plan cambia según el sitio. Selecciona el objetivo para ver sus prioridades.' : 'The plan changes with the objective. Select a site to review its priorities.'}</p></div></div>
       {isBank ? <>
         <div className="site-tabs">{bankSites.map(site => <button key={site.id} className={siteId === site.id ? 'active' : ''} onClick={() => { setSiteId(site.id); setFloor(site.floor); }}>{lang === 'es' ? site.es : site.name}</button>)}</div>
         <article className="site-focus"><small>{activeSite.floor} / {lang === 'es' ? 'OBJETIVO' : 'OBJECTIVE'}</small><h3>{lang === 'es' ? activeSite.es : activeSite.name}</h3><p>{lang === 'es' ? activeSite.esFocus : activeSite.focus}</p></article>
-      </> : <div className="site-focus"><p>{lang === 'es' ? map.plan || map.attack : map.plan || map.attack}</p><small>{lang === 'es' ? 'PRIORIDADES GENERALES DEL MAPA' : 'GENERAL MAP PRIORITIES'}</small></div>}
+      </> : <div className="site-focus"><p>{lang === 'es' ? map.plan || map.attack : 'Site-by-site plans for this map are being researched and sourced. They will appear here once reviewed.'}</p><small>{lang === 'es' ? 'PRIORIDADES GENERALES DEL MAPA' : 'GENERAL MAP PRIORITIES'}</small></div>}
     </section>}
 
     <section className="map-dossier-section">
-      <div className="map-section-heading"><div><small>03 / OPERATOR DOCTRINE</small><h2>{lang === 'es' ? 'Operadores y responsabilidades' : 'Operators & responsibilities'}</h2><p>{lang === 'es' ? 'No es una tier list: cada elección debe resolver una necesidad del plan.' : 'This is not a tier list: every pick should solve a requirement in the plan.'}</p></div></div>
+      <div className="map-section-heading"><div><small>{lang === 'es' ? '03 / DOCTRINA DE OPERADORES' : '03 / OPERATOR DOCTRINE'}</small><h2>{lang === 'es' ? 'Operadores y responsabilidades' : 'Operators & responsibilities'}</h2><p>{lang === 'es' ? 'No es una tier list: cada elección debe resolver una necesidad del plan.' : 'This is not a tier list: every pick should solve a requirement in the plan.'}</p></div></div>
       <div className="side-tabs"><button className={side === 'Attack' ? 'active' : ''} onClick={() => setSide('Attack')}>{lang === 'es' ? 'ATAQUE' : 'ATTACK'} · {map.attackPicks?.length || 0}</button><button className={side === 'Defence' ? 'active' : ''} onClick={() => setSide('Defence')}>{lang === 'es' ? 'DEFENSA' : 'DEFENCE'} · {map.defencePicks?.length || 0}</button></div>
-      <p className="operator-side-context">{lang === 'es' ? (side === 'Attack' ? map.attack : map.defence) : (side === 'Attack' ? map.attack : map.defence)}</p>
-      <div className="dossier-operator-grid">{guides.map((guide, index) => <article key={guide.name} className="dossier-operator-card"><div><small>{String(index + 1).padStart(2, '0')} / {side.toUpperCase()}</small><h3>{guide.name}</h3></div><b>{guide.title}</b><p>{guide.body}</p></article>)}</div>
+      {lang === 'es' && !guide && <p className="operator-side-context">{side === 'Attack' ? map.attack : map.defence}</p>}
+      <div className="dossier-operator-grid">{guides.map((guide, index) => <article key={guide.name} className="dossier-operator-card"><div><small>{String(index + 1).padStart(2, '0')} / {lang === 'es' ? (side === 'Attack' ? 'ATAQUE' : 'DEFENSA') : side.toUpperCase()}</small><h3>{guide.name}</h3></div><b>{guide.title}</b><p>{guide.body}</p></article>)}</div>
     </section>
 
-    <section className="map-dossier-section map-dossier-last">
-      <div className="map-section-heading"><div><small>04 / FIELD NOTES</small><h2>{lang === 'es' ? 'Plan y errores que evitar' : 'Plan & common mistakes'}</h2></div></div>
-      <div className="cards two"><article><small>PLAN FOCUS</small><p>{map.plan || map.detail}</p></article><article><small>COMMON RISK</small><p>{map.commonError || (lang === 'es' ? 'No fijes una composición sin confirmar el objetivo, los vetos y el estilo rival.' : 'Do not lock a lineup before confirming the site, bans and opponent style.')}</p></article></div>
-    </section>
+    {!guide && lang === 'es' && <section className="map-dossier-section map-dossier-last">
+      <div className="map-section-heading"><div><small>{lang === 'es' ? '04 / NOTAS DE CAMPO' : '04 / FIELD NOTES'}</small><h2>{lang === 'es' ? 'Plan y errores que evitar' : 'Plan & common mistakes'}</h2></div></div>
+      <div className="cards two"><article><small>FOCO DEL PLAN</small><p>{map.plan || map.detail}</p></article><article><small>RIESGO COMÚN</small><p>{map.commonError || (lang === 'es' ? 'No fijes una composición sin confirmar el objetivo, los vetos y el estilo rival.' : 'Do not lock a lineup before confirming the site, bans and opponent style.')}</p></article></div>
+    </section>}
   </div>;
 }
