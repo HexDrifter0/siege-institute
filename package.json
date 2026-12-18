@@ -24,8 +24,5 @@
     "vite": "^6.4.4",
     "typescript": "~5.7.2",
     "@vitejs/plugin-react": "^4.7.0"
-  },
-  "overrides": {
-    "tinypool": "^2.1.2"
   }
 }
