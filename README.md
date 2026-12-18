@@ -44,7 +44,13 @@ Player settings are presented as recorded in their published player profiles. Th
 
 React 18 · TypeScript · Vite · CSS · GitHub Pages
 
-The deployed experience is a static, client-side application. Its search, filters, comparisons and practice tools run in the browser. Account systems, persistent player profiles, a CMS, live game-data synchronisation, payment processing and community moderation are not part of the current runtime.
+The deployed experience is a static, client-side application on GitHub Pages. Search, filters, comparisons and practice tools run in the browser.
+
+Optional accounts use Supabase Auth (Google sign-in or an email magic link). A signed-in player's workspace (progress, notes, saved items) syncs to Supabase (`public.user_workspace`, protected by row-level security); without an account, everything stays in the browser's local storage. Feature entitlements and rank-verification tables also live in Supabase. See `supabase/` for migrations and RLS tests.
+
+Not part of the current runtime: a CMS, live game-data synchronisation, payment processing and community moderation.
+
+Map guides: ten ranked maps (Y11S4) have per-site attack/defence guides with cited sources (`src/mapGuides.ts`). `npm run build` also prerenders one static page per map and language (`/maps/<map>/` and `/es/maps/<map>/`) with hreflang, Open Graph images, `sitemap.xml` and `robots.txt` (`scripts/prerender.mjs`).
 
 ### Run locally
 
