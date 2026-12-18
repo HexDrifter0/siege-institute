@@ -115,13 +115,18 @@ export function sitemap() {
   const urls = new Set([ORIGIN + BASE, ORIGIN + routePath('', 'es')]);
   for (const route of menuRoutes) for (const lang of ['en', 'es']) urls.add(ORIGIN + routePath(route.slug, lang));
   for (const lesson of lessons) for (const lang of ['en', 'es']) urls.add(ORIGIN + routePath(`academy/lessons/${lesson.id.toLowerCase()}`, lang));
-  for (const guide of mapGuides) for (const lang of ['en', 'es']) urls.add(ORIGIN + pathFor(guide.slug, lang));
+  const lastmod = new Map();
+  for (const guide of mapGuides) for (const lang of ['en', 'es']) {
+    const url = ORIGIN + pathFor(guide.slug, lang);
+    urls.add(url);
+    lastmod.set(url, guide.verifiedAt);
+  }
   const entries = [...urls].map(url => {
     const path = url.slice(ORIGIN.length);
     const englishPath = path.startsWith(BASE + 'es/') ? path.replace(BASE + 'es/', BASE) : path;
     const spanishPath = path.startsWith(BASE + 'es/') ? path : path.replace(BASE, BASE + 'es/');
     const alternates = `<xhtml:link rel="alternate" hreflang="en" href="${ORIGIN + englishPath}" /><xhtml:link rel="alternate" hreflang="es" href="${ORIGIN + spanishPath}" />`;
-    return `<url><loc>${url}</loc>${alternates}</url>`;
+    return `<url><loc>${url}</loc>${lastmod.has(url) ? `<lastmod>${lastmod.get(url)}</lastmod>` : ''}${alternates}</url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
 }
