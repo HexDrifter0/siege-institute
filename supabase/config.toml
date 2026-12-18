@@ -1,0 +1,14 @@
+# Local-only config for `supabase start` / `supabase test db` (CI). No secrets here.
+project_id = "siege-institute"
+
+[db]
+major_version = 17
+
+[studio]
+enabled = false
+
+[analytics]
+enabled = false
+
+[edge_runtime]
+enabled = false
