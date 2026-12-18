@@ -2,10 +2,11 @@ import { useMemo, useState, type FormEvent, type MouseEvent } from 'react';
 import { useCloudAuth, useWorkspaceState } from './CloudAuth';
 import type { Language } from './i18n';
 import './CompetitiveIntelligence.css';
+import { useScoutingReports } from './scoutingReports';
+import { WORKSPACE_HISTORY_LIMIT } from './historyExport';
 
 type Match={id:string;date:string;opponent:string;map:string;mode:string;ours:number;theirs:number;result:'W'|'L'|'D';side:string;source:string;notes:string};
 type Player={id:string;name:string;platform:string;role:string;kd:number;win:number;kost:number;entry:number;sample:number;updated:string};
-type Report={id:string;name:string;platform:string;period:string;sample:number;source:string;maps:string;patterns:string;exceptions:string;confidence:string;response:string;date:string};
 type Marker={id:string;x:number;y:number;kind:string;label:string};
 type Plan={id:string;title:string;map:string;site:string;side:string;markers:Marker[];route:{x:number;y:number}[];notes:string;date:string};
 type Task={id:string;player:string;title:string;objective:string;due:string;status:'Assigned'|'In progress'|'Complete';feedback:string};
@@ -21,7 +22,7 @@ export default function CompetitiveIntelligence({lang}:{lang:Language}){
  const es=lang==='es';const {session,workspaceReady}=useCloudAuth();const [tab,setTab]=useState<Tab>('matches');
  const [matches,setMatches]=useWorkspaceState<Match[]>('si_ci_matches',[]);
  const [players,setPlayers]=useWorkspaceState<Player[]>('si_ci_players',[]);
- const [reports,setReports]=useWorkspaceState<Report[]>('si_ci_reports',[]);
+ const [reports,setReports]=useScoutingReports();
  const [plans,setPlans]=useWorkspaceState<Plan[]>('si_ci_plans',[]);
  const [tasks,setTasks]=useWorkspaceState<Task[]>('si_ci_tasks',[]);
  const [replays,setReplays]=useWorkspaceState<Replay[]>('si_ci_replays',[]);
@@ -35,7 +36,7 @@ export default function CompetitiveIntelligence({lang}:{lang:Language}){
  const a=players.find(p=>p.id===compareA)||players[0],b=players.find(p=>p.id===compareB)||players[1];
  const addMatch=(e:FormEvent)=>{e.preventDefault();if(!opponent.trim()||ours===''||theirs==='')return;const x=Number(ours),y=Number(theirs);if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0)return;const result:Match['result']=x>y?'W':x<y?'L':'D';setMatches(old=>[{id:uid(),date,opponent:opponent.trim(),map,mode,ours:x,theirs:y,result,side,source,notes:matchNotes.trim()},...old].slice(0,250));setOpponent('');setOurs('');setTheirs('');setMatchNotes('');};
  const addPlayer=(e:FormEvent)=>{e.preventDefault();if(!pName.trim())return;const item:Player={id:uid(),name:pName.trim(),platform:pPlatform,role:pRole,kd:Number(pKd)||0,win:Number(pWin)||0,kost:Number(pKost)||0,entry:Number(pEntry)||0,sample:Number(pSample)||0,updated:today()};setPlayers(old=>[...old.filter(p=>p.name.toLowerCase()!==item.name.toLowerCase()),item].slice(0,40));setCompareA(item.id);if(players.length===1&&!compareB)setCompareB(players[0].id);setPName('');};
- const addReport=(e:FormEvent)=>{e.preventDefault();if(!rName.trim()||!rPeriod.trim()||!rPatterns.trim())return;setReports(old=>[{id:uid(),name:rName.trim(),platform:rPlatform,period:rPeriod.trim(),sample:Number(rSample)||0,source:rSource.trim(),maps:rMaps.trim(),patterns:rPatterns.trim(),exceptions:rExceptions.trim(),confidence:rConfidence,response:rResponse.trim(),date:today()},...old].slice(0,100));setRName('');setRPatterns('');setRResponse('');};
+ const addReport=(e:FormEvent)=>{e.preventDefault();if(!rName.trim()||!rPeriod.trim()||!rPatterns.trim())return;if(reports.length>=WORKSPACE_HISTORY_LIMIT)return;setReports(old=>[{id:uid(),name:rName.trim(),platform:rPlatform,period:rPeriod.trim(),sample:Number(rSample)||0,source:rSource.trim(),maps:rMaps.trim(),patterns:rPatterns.trim(),exceptions:rExceptions.trim(),confidence:rConfidence,response:rResponse.trim(),date:today()},...old]);setRName('');setRPatterns('');setRResponse('');};
  const placeMarker=(e:MouseEvent<HTMLDivElement>)=>{const rect=e.currentTarget.getBoundingClientRect();const point={x:Math.max(0,Math.min(100,Math.round((e.clientX-rect.left)/rect.width*100))),y:Math.max(0,Math.min(100,Math.round((e.clientY-rect.top)/rect.height*100)))};if(routeMode){setRoutePoints(old=>[...old,point]);return;}setDraftMarkers(old=>[...old,{id:uid(),...point,kind:markerKind,label:markerLabel.trim()||markerKind}]);};
  const savePlan=(e:FormEvent)=>{e.preventDefault();if(!planTitle.trim())return;setPlans(old=>[{id:uid(),title:planTitle.trim(),map:planMap,site:planSite.trim(),side:planSide,markers:draftMarkers,route:routePoints,notes:planNotes.trim(),date:today()},...old].slice(0,100));setPlanTitle('');setPlanNotes('');setDraftMarkers([]);setRoutePoints([]);};
  const addTask=(e:FormEvent)=>{e.preventDefault();if(!taskPlayer.trim()||!taskTitle.trim()||!taskObjective.trim())return;setTasks(old=>[{id:uid(),player:taskPlayer.trim(),title:taskTitle.trim(),objective:taskObjective.trim(),due:taskDue,status:'Assigned' as const,feedback:''},...old].slice(0,150));setTaskTitle('');setTaskObjective('');};
