@@ -1,4 +1,4 @@
-// Writes one static HTML page per map guide and language, plus sitemap.xml and robots.txt.
+// Writes one static HTML page per map guide and language, plus sitemap.xml.
 // Runs after `vite build`. Crawlers get real content; the SPA takes over on load.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -13,8 +13,8 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 export const pathFor = (slug, lang) => `${BASE}${lang === 'es' ? 'es/' : ''}maps/${slug}/`;
 
 const copy = {
-  en: { title: n => `${n} guide: every bomb site, attack and defence (Y11S4) | Siege Institute`, atk: 'Attack', def: 'Defence', err: 'Common mistake', src: 'Sources', checked: 'Checked', ops: 'Operators' },
-  es: { title: n => `Guía de ${n}: todos los sitios, ataque y defensa (Y11S4) | Siege Institute`, atk: 'Ataque', def: 'Defensa', err: 'Error común', src: 'Fuentes', checked: 'Comprobado', ops: 'Operadores' },
+  en: { title: n => `${n} guide: every bomb site, attack and defence (Y11S4) | Siege Institute`, atk: 'Attack', def: 'Defence', err: 'Common attacker mistake', src: 'Sources', checked: 'Checked', ops: 'Operators' },
+  es: { title: n => `Guía de ${n}: todos los sitios, ataque y defensa (Y11S4) | Siege Institute`, atk: 'Ataque', def: 'Defensa', err: 'Error común del ataque', src: 'Fuentes', checked: 'Comprobado', ops: 'Operadores' },
 };
 
 export function renderPage(template, guide, lang) {
@@ -52,7 +52,7 @@ export function renderPage(template, guide, lang) {
 }
 
 export function sitemap() {
-  const urls = [`${ORIGIN}${BASE}`, `${ORIGIN}${BASE}maps`];
+  const urls = [`${ORIGIN}${BASE}`];
   const entries = urls.map(u => `<url><loc>${u}</loc></url>`);
   for (const g of mapGuides) for (const lang of ['en', 'es']) {
     const alt = ['en', 'es'].map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN + pathFor(g.slug, l)}"/>`).join('');
@@ -70,6 +70,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     writeFileSync(file, renderPage(template, g, lang));
   }
   writeFileSync(join(dist, 'sitemap.xml'), sitemap());
-  writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
   console.log(`prerendered ${mapGuides.length * 2} map pages`);
 }
