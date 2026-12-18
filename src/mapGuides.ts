@@ -1812,6 +1812,938 @@ export const mapGuides:MapGuide[]=[
   ],
   "verifiedAt": "2026-12-18",
   "season": "Y11S4 Operation Vital Signal"
+ },
+ {
+  "slug": "oregon",
+  "name": "Oregon",
+  "pool": "seasonal",
+  "floors": [
+   "B",
+   "1F",
+   "2F",
+   "3F",
+   "Roof"
+  ],
+  "overview": {
+   "en": "Survivalist compound reworked in March 2026, back in ranked since the October 2026 rotation. The Big and Small Towers overlook the map; whoever owns the floor above a site can usually open it.",
+   "es": "Complejo survivalista rehecho en marzo de 2026, de vuelta en ranked desde la rotación de octubre de 2026. Las torres (Big y Small Tower) dominan el mapa; quien controla la planta de encima de un sitio suele poder abrirlo."
+  },
+  "attackOperators": [
+   "Thermite",
+   "Thatcher",
+   "Buck",
+   "Kali",
+   "Gridlock"
+  ],
+  "defenceOperators": [
+   "Kaid",
+   "Castle",
+   "Mira",
+   "Smoke",
+   "Valkyrie"
+  ],
+  "sites": [
+   {
+    "id": "dorms",
+    "name": "Main Dorms / Kids' Dorms",
+    "floor": "2F",
+    "summary": {
+     "en": "2F site with the Attic above, Master Bedroom and Trophy Room nearby, and a big window outside.",
+     "es": "Sitio de 2F con Attic encima, Master Bedroom y Trophy Room cerca y una ventana grande al exterior."
+    },
+    "attack": {
+     "en": "Split the push: burn Master Bedroom, cut through the Attic with Maverick and take Main and Trophy together. Gridlock protects the plant.",
+     "es": "Divide el empuje: abre Master Bedroom, corta por Attic con Maverick y toma Main y Trophy a la vez. Gridlock protege la bomba."
+    },
+    "defence": {
+     "en": "Camera in the Attic, foot-height holes on the Big Window, contest the Attic (the attack's best vertical route). Vigil roams.",
+     "es": "Cámara en Attic, agujeros a la altura del pie hacia la ventana grande y disputa Attic (la mejor ruta vertical del ataque). Vigil hace roam."
+    },
+    "mistake": {
+     "en": "Entering through the Big Window alone; the foot holes are made for it.",
+     "es": "Entrar solo por la ventana grande: los agujeros a los pies están hechos para eso."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Thatcher",
+     "Maverick",
+     "Buck",
+     "Gridlock"
+    ],
+    "defenceOperators": [
+     "Kaid",
+     "Azami",
+     "Thorn",
+     "Valkyrie",
+     "Vigil"
+    ]
+   },
+   {
+    "id": "kitchen-dining",
+    "name": "Kitchen / Dining Hall",
+    "floor": "1F",
+    "summary": {
+     "en": "1F site sharing the Kitchen with Meeting Hall, near Showers and the Small Tower.",
+     "es": "Sitio de 1F que comparte Kitchen con Meeting Hall, junto a Showers y Small Tower."
+    },
+    "attack": {
+     "en": "Take Garage into the Meeting area, burn the Meeting wall and plant in Kitchen; skip the Small Tower only if someone watches it.",
+     "es": "Entra por Garage a la zona de Meeting, abre la pared de Meeting y planta en Kitchen; sáltate Small Tower solo si alguien la vigila."
+    },
+    "defence": {
+     "en": "Fight from Small Tower early, hold Showers for a crossfire and shoot the hard breacher from above.",
+     "es": "Pelea desde Small Tower al principio, aguanta Showers para el fuego cruzado y dispara al que abre la pared desde arriba."
+    },
+    "mistake": {
+     "en": "Breaching while Small Tower and Showers can still see the breacher.",
+     "es": "Abrir la pared mientras Small Tower y Showers aún ven al que la abre."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Kali",
+     "Ash",
+     "Buck"
+    ],
+    "defenceOperators": [
+     "Kaid",
+     "Castle",
+     "Clash",
+     "Fenrir",
+     "Pulse"
+    ]
+   },
+   {
+    "id": "meeting-kitchen",
+    "name": "Meeting Hall / Kitchen",
+    "floor": "1F",
+    "summary": {
+     "en": "1F site with the Meeting hatch above, the Stage area and Kitchen beside it.",
+     "es": "Sitio de 1F con la trampilla de Meeting encima, Stage y Kitchen al lado."
+    },
+    "attack": {
+     "en": "Come over Meeting Hall from the Big Tower: open the Attic, own the hatch, burn the Stage wall and plant behind the bench.",
+     "es": "Llega por encima de Meeting Hall desde Big Tower: abre Attic, controla la trampilla, abre la pared de Stage y planta detrás del banco."
+    },
+    "defence": {
+     "en": "Shut Stage and the Split side, keep two players upstairs on the Meeting hatch. Caveira roams.",
+     "es": "Cierra Stage y el lado Split y deja dos jugadores arriba en la trampilla de Meeting. Caveira hace roam."
+    },
+    "mistake": {
+     "en": "Pushing Stage at ground level while defenders hold the Meeting hatch.",
+     "es": "Atacar Stage desde 1F con la trampilla de Meeting defendida."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Kali",
+     "Ace",
+     "Thatcher",
+     "Gridlock"
+    ],
+    "defenceOperators": [
+     "Bandit",
+     "Kaid",
+     "Castle",
+     "Kapkan",
+     "Caveira"
+    ]
+   },
+   {
+    "id": "laundry-supply",
+    "name": "Laundry Room / Supply Room",
+    "floor": "B",
+    "summary": {
+     "en": "Basement site reached by the Laundry Stairs and the Bunker; one of Oregon's most played sites.",
+     "es": "Sitio del sótano, por Laundry Stairs y Bunker; de los más jugados de Oregon."
+    },
+    "attack": {
+     "en": "Squeeze from the Tower side and the Bunker at once. Buck opens the 1F soft floors above Laundry.",
+     "es": "Aprieta a la vez desde Tower y Bunker. Buck abre los suelos blandos de 1F sobre Laundry."
+    },
+    "defence": {
+     "en": "Bandit on the walls and a Mira between Laundry and Supply Room to see pushes; Wamai catches utility, Ela roams.",
+     "es": "Bandit en las paredes y una Mira entre Laundry y Supply Room para ver los empujes; Wamai atrapa utilidad y Ela hace roam."
+    },
+    "mistake": {
+     "en": "Committing everyone through the Bunker.",
+     "es": "Meter a todo el equipo por Bunker."
+    },
+    "attackOperators": [
+     "Hibana",
+     "Flores",
+     "Twitch",
+     "Blitz",
+     "Nomad"
+    ],
+    "defenceOperators": [
+     "Bandit",
+     "Mira",
+     "Wamai",
+     "Ela"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "MobaAura — Oregon map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "url": "https://mobaaura.com/r6s/maps/oregon/",
+    "kind": "guide"
+   },
+   {
+    "name": "R6 Coaching — Oregon guide",
+    "url": "https://r6coaching.com/guides/oregon.html",
+    "kind": "guide"
+   },
+   {
+    "name": "Ubisoft — Oregon map page",
+    "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/oregon",
+    "kind": "official"
+   }
+  ],
+  "verifiedAt": "2026-12-18",
+  "season": "Y11S4 Operation Vital Signal"
+ },
+ {
+  "slug": "consulate",
+  "name": "Consulate",
+  "pool": "seasonal",
+  "floors": [
+   "B",
+   "1F",
+   "2F",
+   "Roof"
+  ],
+  "overview": {
+   "en": "French consulate in Abidjan, reworked in September 2025; Y11S3.1 added a Manager's Office and Break Room on 2F. Long and layered, with a split Tellers / Servers site on two floors.",
+   "es": "Consulado francés en Abiyán, rehecho en septiembre de 2025; Y11S3.1 añadió Manager's Office y Break Room en 2F. Largo y por capas, con un sitio partido (Tellers / Servers) en dos plantas."
+  },
+  "attackOperators": [
+   "Thatcher",
+   "Buck",
+   "Nomad",
+   "Thermite",
+   "Gridlock"
+  ],
+  "defenceOperators": [
+   "Kaid",
+   "Goyo",
+   "Aruni",
+   "Valkyrie",
+   "Warden"
+  ],
+  "sites": [
+   {
+    "id": "consul-meeting",
+    "name": "Consul Office / Meeting Room",
+    "floor": "2F",
+    "summary": {
+     "en": "2F site near Administration, with the Consul Office west window outside and the new Manager's Office and Break Room nearby.",
+     "es": "Sitio de 2F junto a Administration, con la ventana oeste de Consul Office al exterior y los nuevos Manager's Office y Break Room cerca."
+    },
+    "attack": {
+     "en": "Take Administration, play vertical from below, clear vending, and send one player through the west window to split the anchors.",
+     "es": "Toma Administration, juega vertical desde abajo, limpia la zona de vending y manda a uno por la ventana oeste para dividir a los anclas."
+    },
+    "defence": {
+     "en": "Power spot in Meeting with a shield near vending, Goyo on the approach, Bandit or Kaid on walls, Warden vs flashes.",
+     "es": "Posición fuerte en Meeting con escudo junto a vending, Goyo en el acceso, Bandit o Kaid en paredes y Warden contra flashes."
+    },
+    "mistake": {
+     "en": "Fighting through one door and never using the window.",
+     "es": "Entrar por una sola puerta y no usar nunca la ventana."
+    },
+    "attackOperators": [
+     "Buck",
+     "Ace",
+     "Flores",
+     "Nomad"
+    ],
+    "defenceOperators": [
+     "Goyo",
+     "Bandit",
+     "Kaid",
+     "Warden",
+     "Jäger"
+    ]
+   },
+   {
+    "id": "piano-exposition",
+    "name": "Piano Room / Exposition Room",
+    "floor": "1F",
+    "summary": {
+     "en": "1F site under the 2F Meeting area, beside the Lounge wall.",
+     "es": "Sitio de 1F bajo Meeting (2F), junto a la pared de Lounge."
+    },
+    "attack": {
+     "en": "Clear 2F above first, then open the Lounge wall and plant against it.",
+     "es": "Limpia 2F primero y luego abre la pared de Lounge y planta pegado a ella."
+    },
+    "defence": {
+     "en": "Kaid and Mira on the Lounge wall, two defenders upstairs for vertical play, Castle and cameras on approaches.",
+     "es": "Kaid y Mira en la pared de Lounge, dos defensores arriba para jugar vertical, Castle y cámaras en los accesos."
+    },
+    "mistake": {
+     "en": "Planting in Piano while defenders above still have vertical angles.",
+     "es": "Plantar en Piano con la defensa de arriba aún con ángulos verticales."
+    },
+    "attackOperators": [
+     "Buck",
+     "Ace",
+     "Kali",
+     "Gridlock"
+    ],
+    "defenceOperators": [
+     "Kaid",
+     "Mira",
+     "Castle",
+     "Valkyrie"
+    ]
+   },
+   {
+    "id": "tellers-servers",
+    "name": "Tellers / Servers",
+    "floor": "1F/B",
+    "summary": {
+     "en": "Split site: Tellers on 1F, Servers in the basement right below. Each room can be defended from the other.",
+     "es": "Sitio partido: Tellers en 1F y Servers en el sótano justo debajo. Cada sala se puede defender desde la otra."
+    },
+    "attack": {
+     "en": "Push the Garage to the basement and plant under the Visa hatch while teammates above keep Tellers busy.",
+     "es": "Entra por Garage al sótano y planta bajo la trampilla de Visa mientras otros mantienen ocupado Tellers arriba."
+    },
+    "defence": {
+     "en": "Bunker in Servers and deny Tellers from below with C4 and vertical angles (or the reverse); Pulse finds attackers above.",
+     "es": "Atrinchérate en Servers y niega Tellers desde abajo con C4 y ángulos verticales (o al revés); Pulse localiza a los de arriba."
+    },
+    "mistake": {
+     "en": "Attacking only one floor and leaving the other to shoot through.",
+     "es": "Atacar solo una planta y dejar que la otra dispare a través del suelo."
+    },
+    "attackOperators": [
+     "Ace",
+     "Thatcher",
+     "Zero",
+     "Buck"
+    ],
+    "defenceOperators": [
+     "Pulse",
+     "Valkyrie",
+     "Mute",
+     "Warden"
+    ]
+   },
+   {
+    "id": "garage-cafeteria",
+    "name": "Garage / Cafeteria",
+    "floor": "B",
+    "summary": {
+     "en": "Basement site behind the Garage breach wall, with Cafeteria beside it.",
+     "es": "Sitio del sótano tras la pared de Garage, con Cafeteria al lado."
+    },
+    "attack": {
+     "en": "Thermite burns the Garage wall while Sens cuts off Cafeteria and Dokkaebi blinds cameras; Flores clears deployables inside.",
+     "es": "Thermite abre la pared de Garage mientras Sens corta Cafeteria y Dokkaebi ciega las cámaras; Flores limpia los dispositivos de dentro."
+    },
+    "defence": {
+     "en": "Anchor at the Garage pillar, Kaid and Mira on the wall, a defender upstairs over Piano. Aruni gates, Azami rebuilds cover.",
+     "es": "Ancla en el pilar de Garage, Kaid y Mira en la pared y un defensor arriba sobre Piano. Puertas de Aruni y coberturas de Azami."
+    },
+    "mistake": {
+     "en": "Burning the wall without denying the Cafeteria side.",
+     "es": "Abrir la pared sin negar el lado de Cafeteria."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Thatcher",
+     "Sens",
+     "Dokkaebi",
+     "Flores"
+    ],
+    "defenceOperators": [
+     "Kaid",
+     "Mira",
+     "Aruni",
+     "Azami"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "MobaAura — Consulate map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "url": "https://mobaaura.com/r6s/maps/consulate/",
+    "kind": "guide"
+   },
+   {
+    "name": "RainbowReplays — Consulate tactics",
+    "url": "https://rainbowreplays.com/maps/consulate/tactics/",
+    "kind": "guide"
+   },
+   {
+    "name": "Ubisoft — Consulate map page",
+    "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/consulate",
+    "kind": "official"
+   }
+  ],
+  "verifiedAt": "2026-12-18",
+  "season": "Y11S4 Operation Vital Signal"
+ },
+ {
+  "slug": "kanal",
+  "name": "Kanal",
+  "pool": "seasonal",
+  "floors": [
+   "B",
+   "1F",
+   "2F",
+   "Roof"
+  ],
+  "overview": {
+   "en": "Hamburg canal buildings joined by bridges, reworked in June 2026 and back in ranked since October 2026. Taking the Skybridge can cut the defence in two.",
+   "es": "Edificios junto a un canal de Hamburgo unidos por puentes, rehecho en junio de 2026 y de vuelta en ranked desde octubre de 2026. Tomar el Skybridge puede partir la defensa en dos."
+  },
+  "attackOperators": [
+   "Thatcher",
+   "Buck",
+   "Ying",
+   "Iana",
+   "Gridlock"
+  ],
+  "defenceOperators": [
+   "Kaid",
+   "Mira",
+   "Melusi",
+   "Mute",
+   "Smoke"
+  ],
+  "sites": [
+   {
+    "id": "server-radar",
+    "name": "Server Room / Radar Room",
+    "floor": "2F",
+    "summary": {
+     "en": "2F site behind the main wall, near the Skybridge and the 90 windows.",
+     "es": "Sitio de 2F tras la pared principal, junto a Skybridge y las ventanas 90."
+    },
+    "attack": {
+     "en": "Take a stairwell first, then Thatcher + Thermite on the main wall, hop the 90 windows; Ying flashes, Zofia clears inside.",
+     "es": "Toma antes una escalera, luego Thatcher + Thermite en la pared principal y entra por las ventanas 90; Ying flashea y Zofia limpia dentro."
+    },
+    "defence": {
+     "en": "Kaid and Mira on the main wall, hold the Skybridge, Wamai protects anchors, Smoke for the plant, Melusi on stairs.",
+     "es": "Kaid y Mira en la pared principal, aguanta Skybridge, Wamai protege a los anclas, Smoke para la bomba y Melusi en escaleras."
+    },
+    "mistake": {
+     "en": "Burning the main wall before taking a stairwell.",
+     "es": "Abrir la pared principal antes de tomar una escalera."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Thatcher",
+     "Ying",
+     "Zofia"
+    ],
+    "defenceOperators": [
+     "Kaid",
+     "Mira",
+     "Wamai",
+     "Smoke",
+     "Melusi"
+    ]
+   },
+   {
+    "id": "security-map",
+    "name": "Security Room / Map Room",
+    "floor": "1F",
+    "summary": {
+     "en": "1F site near the Kitchen and Radio Room, 2F above.",
+     "es": "Sitio de 1F junto a Kitchen y Radio Room, con 2F encima."
+    },
+    "attack": {
+     "en": "Take the floor above, drop the hatches and plant off the Kitchen side; Iana scouts before the drop.",
+     "es": "Toma la planta de arriba, baja por las trampillas y planta por el lado de Kitchen; Iana explora antes de bajar."
+    },
+    "defence": {
+     "en": "Hold the top floor early, then fold back to site (Maestro, Mute, Melusi, Pulse); Bandit on walls.",
+     "es": "Aguanta arriba al principio y luego repliega al sitio (Maestro, Mute, Melusi, Pulse); Bandit en paredes."
+    },
+    "mistake": {
+     "en": "Dropping a hatch before the floor above is clear.",
+     "es": "Bajar por una trampilla sin limpiar arriba."
+    },
+    "attackOperators": [
+     "Ace",
+     "Thatcher",
+     "Buck",
+     "Iana"
+    ],
+    "defenceOperators": [
+     "Maestro",
+     "Mute",
+     "Melusi",
+     "Pulse",
+     "Bandit"
+    ]
+   },
+   {
+    "id": "coastguard-lounge",
+    "name": "Coast Guard Meeting / Lounge",
+    "floor": "1F",
+    "summary": {
+     "en": "1F site on the Coast Guard side, Printer area nearby, long angles across Lounge.",
+     "es": "Sitio de 1F en el lado de Coast Guard, con Printer cerca y ángulos largos en Lounge."
+    },
+    "attack": {
+     "en": "Take Radio Room from below or beside, open the back wall and plant where you can see the defuser.",
+     "es": "Toma Radio Room desde abajo o de lado, abre la pared trasera y planta donde veas el desactivador."
+    },
+    "defence": {
+     "en": "Foot-height holes near Printer, hold Lounge's long angles, one defender below for vertical. Aruni and Castle on doors.",
+     "es": "Agujeros a los pies junto a Printer, aguanta los ángulos largos de Lounge y uno abajo para vertical. Aruni y Castle en puertas."
+    },
+    "mistake": {
+     "en": "Crossing Lounge without smoke.",
+     "es": "Cruzar Lounge sin humo."
+    },
+    "attackOperators": [
+     "Buck",
+     "Ace",
+     "Kali",
+     "Nomad"
+    ],
+    "defenceOperators": [
+     "Aruni",
+     "Castle"
+    ]
+   },
+   {
+    "id": "supply-kayaks",
+    "name": "Supply Room / Kayaks",
+    "floor": "B",
+    "summary": {
+     "en": "Basement site with two hatches above, Pipes nearby, Coast Guard overhead.",
+     "es": "Sitio del sótano con dos trampillas encima, Pipes cerca y Coast Guard arriba."
+    },
+    "attack": {
+     "en": "Take 1F, Hibana both hatches and split through Trench and Yellow stairs; Capitão denies the defuser.",
+     "es": "Toma 1F, Hibana en las dos trampillas y divide por Trench y Yellow stairs; Capitão niega el desactivador."
+    },
+    "defence": {
+     "en": "Seal Pipes, Mute and Jäger on both hatches, camera over Coast Guard, Frost mats under the drops.",
+     "es": "Sella Pipes, Mute y Jäger en las dos trampillas, cámara sobre Coast Guard y felpudos de Frost bajo las bajadas."
+    },
+    "mistake": {
+     "en": "Opening only one hatch.",
+     "es": "Abrir solo una trampilla."
+    },
+    "attackOperators": [
+     "Hibana",
+     "Buck",
+     "Zofia",
+     "Capitão"
+    ],
+    "defenceOperators": [
+     "Mute",
+     "Jäger",
+     "Valkyrie",
+     "Frost"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "MobaAura — Kanal map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "url": "https://mobaaura.com/r6s/maps/kanal/",
+    "kind": "guide"
+   },
+   {
+    "name": "RainbowReplays — Kanal tactics",
+    "url": "https://rainbowreplays.com/maps/kanal/tactics/",
+    "kind": "guide"
+   },
+   {
+    "name": "Ubisoft — Kanal map page",
+    "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/kanal",
+    "kind": "official"
+   }
+  ],
+  "verifiedAt": "2026-12-18",
+  "season": "Y11S4 Operation Vital Signal"
+ },
+ {
+  "slug": "outback",
+  "name": "Outback",
+  "pool": "seasonal",
+  "floors": [
+   "1F",
+   "2F",
+   "Roof"
+  ],
+  "overview": {
+   "en": "Australian roadhouse reworked again in June 2026, back in ranked since October 2026. Two sites upstairs and two below, so the fight is for 2F. Ignore old plans naming Nature, Bushranger, Compressor or Gear Store sites.",
+   "es": "Área de servicio australiana rehecha otra vez en junio de 2026, en ranked desde octubre de 2026. Dos sitios arriba y dos abajo: la pelea es por 2F. Ignora planes antiguos con los sitios Nature, Bushranger, Compressor o Gear Store."
+  },
+  "attackOperators": [
+   "Thermite",
+   "Buck",
+   "Maverick",
+   "Nomad",
+   "Gridlock"
+  ],
+  "defenceOperators": [
+   "Mute",
+   "Kaid",
+   "Valkyrie",
+   "Pulse",
+   "Castle"
+  ],
+  "sites": [
+   {
+    "id": "party-office",
+    "name": "Party Room / Office",
+    "floor": "2F",
+    "summary": {
+     "en": "2F site near Garage Lounge and the Mechanical Bull.",
+     "es": "Sitio de 2F junto a Garage Lounge y el Mechanical Bull."
+    },
+    "attack": {
+     "en": "Burn the supply side, flash Garage Lounge with Ying, lurk Shark stairs with Nøkk; Buck opens from below.",
+     "es": "Abre por el lado de supply, flashea Garage Lounge con Ying y haz lurk por Shark stairs con Nøkk; Buck abre desde abajo."
+    },
+    "defence": {
+     "en": "Lock the Garage side with heavy reinforcement, soft peeks on the Bull area (Mute, Valkyrie, Kaid, Frost, Vigil).",
+     "es": "Bloquea el lado de Garage con muchos refuerzos y deja asomadas blandas hacia el Bull (Mute, Valkyrie, Kaid, Frost, Vigil)."
+    },
+    "mistake": {
+     "en": "Pushing Garage Lounge alone.",
+     "es": "Atacar Garage Lounge solo."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Thatcher",
+     "Ying",
+     "Nøkk",
+     "Buck"
+    ],
+    "defenceOperators": [
+     "Mute",
+     "Valkyrie",
+     "Kaid",
+     "Frost",
+     "Vigil"
+    ]
+   },
+   {
+    "id": "laundry-piano",
+    "name": "Laundry / Piano Room",
+    "floor": "2F",
+    "summary": {
+     "en": "Other 2F site, reached by the Yellow stairs from Laundry, mid-2F beside it.",
+     "es": "El otro sitio de 2F, por Yellow stairs desde Laundry, con el centro de 2F al lado."
+    },
+    "attack": {
+     "en": "Burn the Dorms side and cut the picnic-area rotation with Gridlock's Trax.",
+     "es": "Abre por Dorms y corta la rotación por el picnic con las Trax de Gridlock."
+    },
+    "defence": {
+     "en": "Trap the Yellow stairs, rotate through mid-2F (Tubarão, Thorn, Fenrir, Aruni), Vigil roams.",
+     "es": "Pon trampas en Yellow stairs y rota por el centro de 2F (Tubarão, Thorn, Fenrir, Aruni); Vigil hace roam."
+    },
+    "mistake": {
+     "en": "Walking up the Yellow stairs into the traps.",
+     "es": "Subir por Yellow stairs directo a las trampas."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Kali",
+     "Ash",
+     "Blitz",
+     "Gridlock"
+    ],
+    "defenceOperators": [
+     "Tubarão",
+     "Thorn",
+     "Fenrir",
+     "Aruni",
+     "Vigil"
+    ]
+   },
+   {
+    "id": "bedrooms",
+    "name": "Green Bedroom / Red Bedroom",
+    "floor": "1F",
+    "summary": {
+     "en": "1F motel-side site under the 2F Dorms.",
+     "es": "Sitio de 1F en el motel, bajo Dorms (2F)."
+    },
+    "attack": {
+     "en": "Win upstairs, go vertical onto the bedrooms, then burn the wall; Iana scouts, Nomad holds the flank.",
+     "es": "Gana arriba, juega vertical sobre los dormitorios y luego abre la pared; Iana explora y Nomad cubre el flanco."
+    },
+    "defence": {
+     "en": "Turtle above: Castle panels, Pulse through the floor, Bandit on walls, Smoke and Melusi.",
+     "es": "Defiende desde arriba: paneles de Castle, Pulse a través del suelo, Bandit en paredes, Smoke y Melusi."
+    },
+    "mistake": {
+     "en": "Burning the bedroom wall while defenders upstairs still have angles.",
+     "es": "Abrir la pared del dormitorio con defensores aún arriba."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Buck",
+     "Sledge",
+     "Iana",
+     "Nomad"
+    ],
+    "defenceOperators": [
+     "Castle",
+     "Pulse",
+     "Bandit",
+     "Smoke",
+     "Melusi"
+    ]
+   },
+   {
+    "id": "mechanic-kitchen",
+    "name": "Mechanic Shop / Kitchen",
+    "floor": "1F",
+    "summary": {
+     "en": "1F site from the High Calibre rework, with the Office above.",
+     "es": "Sitio de 1F del rework de High Calibre, con Office encima."
+    },
+    "attack": {
+     "en": "Take the Office above first, play vertical, then breach and plant where you see the defuser; Capitão denies the retake.",
+     "es": "Toma Office primero, juega vertical y luego abre y planta donde veas el desactivador; Capitão niega el retake."
+    },
+    "defence": {
+     "en": "Two hold the Office floor above, three anchor below; nitro cells from above stop the plant.",
+     "es": "Dos aguantan Office arriba y tres anclan abajo; las nitros desde arriba frenan la bomba."
+    },
+    "mistake": {
+     "en": "Planting below while the Office is still held.",
+     "es": "Plantar abajo con Office aún defendida."
+    },
+    "attackOperators": [
+     "Buck",
+     "Thermite",
+     "Capitão"
+    ],
+    "defenceOperators": [
+     "Pulse",
+     "Noor",
+     "Kaid",
+     "Jäger",
+     "Goyo"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "MobaAura — Outback map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "url": "https://mobaaura.com/r6s/maps/outback/",
+    "kind": "guide"
+   },
+   {
+    "name": "RainbowReplays — Outback tactics",
+    "url": "https://rainbowreplays.com/maps/outback/tactics/",
+    "kind": "guide"
+   },
+   {
+    "name": "Ubisoft — Outback map page",
+    "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/outback",
+    "kind": "official"
+   }
+  ],
+  "verifiedAt": "2026-12-18",
+  "season": "Y11S4 Operation Vital Signal"
+ },
+ {
+  "slug": "calypso-casino",
+  "name": "Calypso Casino",
+  "pool": "seasonal",
+  "floors": [
+   "B",
+   "1F",
+   "2F",
+   "Roof"
+  ],
+  "overview": {
+   "en": "Las Vegas casino added in June 2026 straight into ranked. A rooftop crane, drone vents and a basement Vault reward vertical attacks and information. Setups are still changing.",
+   "es": "Casino de Las Vegas añadido en junio de 2026 directamente a ranked. La grúa del tejado, los conductos para drones y la Vault del sótano premian el ataque vertical y la información. Los setups aún cambian."
+  },
+  "attackOperators": [
+   "Thermite",
+   "Ram",
+   "Rauora",
+   "Capitão",
+   "Gridlock"
+  ],
+  "defenceOperators": [
+   "Kaid",
+   "Smoke",
+   "Azami",
+   "Castle",
+   "Mute"
+  ],
+  "sites": [
+   {
+    "id": "cigar-pool",
+    "name": "Cigar Room / Pool",
+    "floor": "2F",
+    "summary": {
+     "en": "2F site near the Barista and the Aquarium, with the Cigar desk inside.",
+     "es": "Sitio de 2F junto a Barista y Aquarium, con el mostrador de Cigar dentro."
+    },
+    "attack": {
+     "en": "Clear Barista, push Pool and plant there; Rauora closes a rotation door, Capitão denies the defuser.",
+     "es": "Limpia Barista, entra en Pool y planta ahí; Rauora cierra una puerta de rotación y Capitão niega el desactivador."
+    },
+    "defence": {
+     "en": "Stall at Barista and Aquarium, then fold back to the Cigar desk (Kaid, Azami, Wamai, Smoke, Thorn).",
+     "es": "Gasta tiempo en Barista y Aquarium y repliega al mostrador de Cigar (Kaid, Azami, Wamai, Smoke, Thorn)."
+    },
+    "mistake": {
+     "en": "Clearing Aquarium and Barista one at a time.",
+     "es": "Limpiar Aquarium y Barista de uno en uno."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Thatcher",
+     "Rauora",
+     "Ace",
+     "Capitão"
+    ],
+    "defenceOperators": [
+     "Kaid",
+     "Azami",
+     "Wamai",
+     "Smoke",
+     "Thorn"
+    ]
+   },
+   {
+    "id": "blackjack-poker",
+    "name": "Blackjack / Poker",
+    "floor": "1F",
+    "summary": {
+     "en": "1F gaming site with the Humidor above and Roulette beside it.",
+     "es": "Sitio de juego en 1F con Humidor encima y Roulette al lado."
+    },
+    "attack": {
+     "en": "Take the Humidor, burn into Blackjack and plant on the breach; Ram strips the floor.",
+     "es": "Toma Humidor, abre hacia Blackjack y planta en la brecha; Ram abre el suelo."
+    },
+    "defence": {
+     "en": "Hold the Humidor for vertical, extend into Roulette early, fall back in time (Clash, Smoke, Kaid, Mute, Melusi).",
+     "es": "Aguanta Humidor para el vertical, sal pronto a Roulette y repliega a tiempo (Clash, Smoke, Kaid, Mute, Melusi)."
+    },
+    "mistake": {
+     "en": "Pushing Roulette without dealing with the defender extended there.",
+     "es": "Entrar en Roulette sin ocuparte del defensor que está ahí."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Thatcher",
+     "Ying",
+     "Ram",
+     "Nomad"
+    ],
+    "defenceOperators": [
+     "Clash",
+     "Smoke",
+     "Kaid",
+     "Mute",
+     "Melusi"
+    ]
+   },
+   {
+    "id": "bar-betting",
+    "name": "Bar / Betting",
+    "floor": "1F",
+    "summary": {
+     "en": "Other 1F site near Wine Stock, the Janitor stairs and the Kitchen above.",
+     "es": "El otro sitio de 1F, junto a Wine Stock, Janitor stairs y Kitchen encima."
+    },
+    "attack": {
+     "en": "Open the Janitor wall from below, go vertical through the Kitchen floor and cover the plant from outside.",
+     "es": "Abre la pared de Janitor desde abajo, juega vertical por el suelo de Kitchen y cubre la bomba desde fuera."
+    },
+    "defence": {
+     "en": "Hold Wine Stock and Janitor stairs, crossfire from Roulette (Kaid, Smoke, Azami, Castle, Valkyrie).",
+     "es": "Aguanta Wine Stock y Janitor stairs y cruza fuego desde Roulette (Kaid, Smoke, Azami, Castle, Valkyrie)."
+    },
+    "mistake": {
+     "en": "Planting at the bar where upstairs and Janitor stairs both see the defuser.",
+     "es": "Plantar en la barra, donde arriba y Janitor stairs ven el desactivador."
+    },
+    "attackOperators": [
+     "Hibana",
+     "Kali",
+     "Ram",
+     "Capitão",
+     "Gridlock"
+    ],
+    "defenceOperators": [
+     "Kaid",
+     "Smoke",
+     "Azami",
+     "Castle",
+     "Valkyrie"
+    ]
+   },
+   {
+    "id": "cctv-vault",
+    "name": "CCTV / Vault Checkpoint",
+    "floor": "B",
+    "summary": {
+     "en": "Basement site at the Vault, with Cash Counting and the Manager's Office nearby and a lockers stairwell down.",
+     "es": "Sitio del sótano en la Vault, con Cash Counting y Manager's Office cerca y una escalera de taquillas que baja."
+    },
+    "attack": {
+     "en": "Open the floor over Cash from the bar side, burn into the Manager's Office and plant off Cash.",
+     "es": "Abre el suelo sobre Cash desde el lado del bar, entra en Manager's Office y planta junto a Cash."
+    },
+    "defence": {
+     "en": "Bunker: Kaid on the Vault wall, lockers stairs locked, Smoke, Castle and Echo on site, Vigil roaming above.",
+     "es": "Atrinchérate: Kaid en la pared de Vault, escalera de taquillas cerrada, Smoke, Castle y Echo en el sitio y Vigil arriba."
+    },
+    "mistake": {
+     "en": "Taking the stairs down one at a time into pre-aimed angles.",
+     "es": "Bajar las escaleras de uno en uno hacia ángulos ya apuntados."
+    },
+    "attackOperators": [
+     "Thermite",
+     "Rauora",
+     "Sledge",
+     "Flores",
+     "Nomad"
+    ],
+    "defenceOperators": [
+     "Kaid",
+     "Smoke",
+     "Castle",
+     "Echo",
+     "Vigil"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "MobaAura — Calypso Casino map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "url": "https://mobaaura.com/r6s/maps/calypso-casino/",
+    "kind": "guide"
+   },
+   {
+    "name": "RainbowReplays — Calypso Casino tactics",
+    "url": "https://rainbowreplays.com/maps/calypso-casino/tactics/",
+    "kind": "guide"
+   },
+   {
+    "name": "Ubisoft — Operation System Override / Calypso Casino",
+    "url": "https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/maps/calypso-casino",
+    "kind": "official"
+   }
+  ],
+  "verifiedAt": "2026-12-18",
+  "season": "Y11S4 Operation Vital Signal"
  }
 ];
 export const guideFor=(name:string)=>mapGuides.find(guide=>guide.name===name);

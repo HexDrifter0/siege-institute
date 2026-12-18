@@ -7,8 +7,8 @@ import { slugify } from './slug';
 import { renderPage, sitemap, pathFor } from '../scripts/prerender.mjs';
 
 describe('map guides', () => {
-  it('covers 10 ranked maps with 4 complete bilingual sites each', () => {
-    expect(mapGuides).toHaveLength(10);
+  it('covers 15 ranked maps with 4 complete bilingual sites each', () => {
+    expect(mapGuides).toHaveLength(15);
     for (const g of mapGuides) {
       expect(g.sites).toHaveLength(4);
       expect(g.sources.length).toBeGreaterThanOrEqual(2);
