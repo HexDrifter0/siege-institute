@@ -69,7 +69,7 @@ function readRoute(){
   if(lesson)return {page:'lesson-detail' as Section,mapName:'Bank',lessonId:lesson.id,lang:langPrefix};
  }
  const entry=Object.entries(sectionSlugs).find(([,slug])=>slug===segments.join('/'));
- if(segments[0]==='coming-soon')return {page:'coming-soon' as Section,mapName:'Bank',lessonId:lessons[0].id};
+ if(segments[0]==='coming-soon')return {page:'coming-soon' as Section,mapName:'Bank',lessonId:lessons[0].id,lang:langPrefix};
  const page=(entry?.[0]??'overview') as Section;
  return {page:sectionEnabled(page)?page:('coming-soon' as Section),mapName:'Bank',lessonId:lessons[0].id,lang:langPrefix};
 }
