@@ -23,7 +23,7 @@ Siege Institute maintains its own structured knowledge base for map dossiers, pl
 
 The current content library includes:
 
-- **19 Academy lessons** across foundations, mechanics, map intelligence, utility, teamplay, strategy, analysis and performance.
+- **20 Academy lessons** across foundations, mechanics, map intelligence, utility, teamplay, strategy, analysis and performance.
 - **27 map dossiers** with map classification, tactical objectives, attack and defence guidance, operator references, round plans and common mistakes.
 - **52 player profiles** from the professional-player directory: the historical Top 50 and featured profiles.
 - **12 research records** covering mechanics, information, map control, communication, utility, trading, tempo, VOD review, operator roles, setup repeatability and platform comparison.
