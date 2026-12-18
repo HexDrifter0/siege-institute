@@ -55,9 +55,9 @@ export function renderPage(template, guide, lang) {
   const body = `<main class="prerender"><article><h1>${esc(guide.name)}</h1><p>${esc(guide.overview[lang])}</p>${sites}<h2>${c.src}</h2><ul>${sources}</ul><p>${c.checked}: ${guide.verifiedAt} · ${esc(guide.season)}</p></article></main>`;
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
-    .replace(/<title>[\\s\\S]*?<\\/title>/, '')
+    .replace(/<title>[\s\\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
-    .replace(/<meta property="og:[^>]*>\\s*/g, '')
+    .replace(/<meta property="og:[^>]*>\s*/g, '')
     .replace(/<meta name="twitter:card"[^>]*>/, '')
     .replace('</head>', `    ${head}\\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
@@ -85,7 +85,7 @@ export function renderRoutePage(template, route, lang) {
   ].join('\\n    ');
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
-    .replace(/<title>[\\s\\S]*?<\\/title>/, '')
+    .replace(/<title>[\s\\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '')
     .replace(/<link rel="canonical"[^>]*>/, '')
     .replace(/<meta property="og:url"[^>]*>/, '')
@@ -100,10 +100,10 @@ export function sitemap() {
   for (const lesson of lessons) for (const lang of ['en', 'es']) urls.add(ORIGIN + routePath(`academy/lessons/${lesson.id.toLowerCase()}`, lang));
   for (const guide of mapGuides) for (const lang of ['en', 'es']) urls.add(ORIGIN + pathFor(guide.slug, lang));
   const entries = [...urls].map(url => {
-    const alternates = ['en', 'es'].map(lang => {
-      const target = url.includes('/es/') ? url.replace('/es/', '/') : url.replace(BASE, BASE + 'es/');
-      return `<xhtml:link rel="alternate" hreflang="${lang}" href="${target}" />`;
-    }).join('');
+    const path = url.slice(ORIGIN.length);
+    const englishPath = path.startsWith(BASE + 'es/') ? path.replace(BASE + 'es/', BASE) : path;
+    const spanishPath = path.startsWith(BASE + 'es/') ? path : path.replace(BASE, BASE + 'es/');
+    const alternates = `<xhtml:link rel="alternate" hreflang="en" href="${ORIGIN + englishPath}" /><xhtml:link rel="alternate" hreflang="es" href="${ORIGIN + spanishPath}" />`;
     return `<url><loc>${url}</loc>${alternates}</url>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\\n${entries.join('\\n')}\\n</urlset>\\n`;
