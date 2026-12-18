@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { getMapProvenance } from './mapProvenance';
 type MapRecord = {
   name: string; group: string; status: string; detail: string; attack: string; defence: string;
   attackPicks?: string[]; defencePicks?: string[]; plan?: string; commonError?: string;
@@ -72,6 +73,7 @@ export default function MapDossier({ map, lang, onBack }: Props) {
   const guides = useMemo(() => picks.map(name => ({ name, ...genericGuide(name, side, lang) })), [picks, side, lang]);
   const activeSite = bankSites.find(site => site.id === siteId) || bankSites[0];
   const title = lang === 'es' ? 'DOSSIER DE MAPA' : 'MAP DOSSIER';
+  const provenance = getMapProvenance(map);
   const mapSlugs: Record<string, string> = { Bank:'bank', Border:'border', Chalet:'chalet', Clubhouse:'club-house', Villa:'villa', Fortress:'fortress', 'Kafe Dostoyevsky':'kafe-dostoyevsky', Lair:'lair', 'Nighthaven Labs':'nighthaven-labs', Oregon:'oregon', Coastline:'coastline', Consulate:'consulate', Kanal:'kanal', Outback:'outback', 'Calypso Casino':'calypso-casino', 'Emerald Plains':'emerald-plains', Favela:'favela', 'Hereford Base':'hereford', House:'house', 'Presidential Plane':'plane', Skyscraper:'skyscraper', 'Stadium Alpha':'stadium-alpha', 'Stadium Bravo':'stadium-bravo', 'Theme Park':'theme-park', Tower:'tower', Yacht:'yacht', 'Close Quarter':'close-quarter' };
   const mapSlug = mapSlugs[map.name] || map.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const floorToken = floor === 'B' ? 'b' : floor === 'Roof' ? 'r' : floor === '2F' ? '2' : '1';
@@ -86,6 +88,18 @@ export default function MapDossier({ map, lang, onBack }: Props) {
       <div><small>SI / MAP INTELLIGENCE · {map.status.toUpperCase()}</small><h1>{map.name}</h1><p>{map.detail}</p></div>
       <div className="map-dossier-stamp"><b>SI</b><span>TACTICAL<br/>REFERENCE</span><small>{map.group}</small></div>
     </header>
+    <section className="map-dossier-section" role="status" aria-live="polite">
+      <div className="map-section-heading"><div><small>EDITORIAL PROVENANCE</small><h2>{lang === 'es' ? 'Fuente y verificación' : 'Source & verification'}</h2></div><b>{provenance.isVerified ? (lang === 'es' ? 'VERIFICADO' : 'VERIFIED') : (lang === 'es' ? 'PENDIENTE DE REVISIÓN' : 'REVIEW PENDING')}</b></div>
+      <p>{provenance.isVerified
+        ? (lang === 'es' ? 'La ficha tiene una fuente identificable y una fecha de revisión registrada.' : 'This dossier has an identifiable source and a recorded review date.')
+        : provenance.reason === 'missing-source'
+          ? (lang === 'es' ? 'No se considera verificado: falta una fuente pública válida y su nombre identificable.' : 'This dossier is not treated as verified: a valid public source and identifiable source name are missing.')
+          : provenance.reason === 'missing-date'
+            ? (lang === 'es' ? 'No se considera verificado: falta una fecha de revisión válida.' : 'This dossier is not treated as verified: a valid review date is missing.')
+            : (lang === 'es' ? 'Este contenido está pendiente de revisión. No interpretes sus recomendaciones como meta vigente.' : 'This content is awaiting review. Do not treat its recommendations as current meta.')}</p>
+      {map.sourceUrl && <p><a href={map.sourceUrl} target="_blank" rel="noreferrer">{map.sourceName || map.sourceUrl}</a></p>}
+      {map.verifiedAt && <small>{lang === 'es' ? 'Fecha registrada: ' : 'Recorded review date: '}{map.verifiedAt}</small>}
+    </section>
     <div className="map-dossier-metrics"><div><b>{isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'PLANTAS' : 'FLOORS'}</small></div><div><b>{isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'SITIOS DE BOMBA' : 'BOMB SITES'}</small></div><div><b>{map.verifiedAt || (lang === 'es' ? 'Sin verificar' : 'Unverified')}</b><small>{lang === 'es' ? 'FECHA DE VERIFICACIÓN' : 'VERIFIED AT'}</small></div></div>
 
     <section className="map-dossier-section">
@@ -124,7 +138,6 @@ export default function MapDossier({ map, lang, onBack }: Props) {
       <div className="dossier-operator-grid">{guides.map((guide, index) => <article key={guide.name} className="dossier-operator-card"><div><small>{String(index + 1).padStart(2, '0')} / {side.toUpperCase()}</small><h3>{guide.name}</h3></div><b>{guide.title}</b><p>{guide.body}</p></article>)}</div>
     </section>
 
-    <section className="map-dossier-section"><div className="map-section-heading"><div><small>EDITORIAL PROVENANCE</small><h2>{lang === 'es' ? 'Fuente y verificación' : 'Source & verification'}</h2></div></div><p>{map.sourceUrl ? <a href={map.sourceUrl} target="_blank" rel="noreferrer">{map.sourceName || map.sourceUrl}</a> : (lang === 'es' ? 'Sin fuente verificable registrada' : 'No verifiable source recorded')} · {map.verifiedAt || (lang === 'es' ? 'Sin fecha' : 'No date')}</p>{map.statusReview !== 'verified' && <small>{lang === 'es' ? 'Pendiente de revisar' : 'Needs review'}</small>}</section>
     <section className="map-dossier-section map-dossier-last">
       <div className="map-section-heading"><div><small>04 / FIELD NOTES</small><h2>{lang === 'es' ? 'Plan y errores que evitar' : 'Plan & common mistakes'}</h2></div></div>
       <div className="cards two"><article><small>PLAN FOCUS</small><p>{map.plan || map.detail}</p></article><article><small>COMMON RISK</small><p>{map.commonError || (lang === 'es' ? 'No fijes una composición sin confirmar el objetivo, los vetos y el estilo rival.' : 'Do not lock a lineup before confirming the site, bans and opponent style.')}</p></article></div>
