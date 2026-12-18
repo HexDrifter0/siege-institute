@@ -49,7 +49,7 @@ export function renderPage(template, guide, lang) {
     `<meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:image" content="${image}" />`,
-  ].join('\\n    ');
+  ].join('\n    ');
   const sites = guide.sites.map(s => `<section><h2>${esc(s.name)} (${esc(s.floor)})</h2><p>${esc(s.summary[lang])}</p><h3>${c.atk}</h3><p>${esc(s.attack[lang])}</p><p>${c.ops}: ${esc(s.attackOperators.join(', '))}</p><h3>${c.def}</h3><p>${esc(s.defence[lang])}</p><p>${c.ops}: ${esc(s.defenceOperators.join(', '))}</p><h3>${c.err}</h3><p>${esc(s.mistake[lang])}</p></section>`).join('');
   const sources = guide.sources.map(s => `<li><a href="${esc(s.url)}" rel="noreferrer">${esc(s.name)}</a></li>`).join('');
   const body = `<main class="prerender"><article><h1>${esc(guide.name)}</h1><p>${esc(guide.overview[lang])}</p>${sites}<h2>${c.src}</h2><ul>${sources}</ul><p>${c.checked}: ${guide.verifiedAt} · ${esc(guide.season)}</p></article></main>`;
@@ -59,7 +59,7 @@ export function renderPage(template, guide, lang) {
     .replace(/<meta name="description"[^>]*>/, '')
     .replace(/<meta property="og:[^>]*>\s*/g, '')
     .replace(/<meta name="twitter:card"[^>]*>/, '')
-    .replace('</head>', `    ${head}\\n  </head>`)
+    .replace('</head>', `    ${head}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
 }
 
@@ -82,7 +82,7 @@ export function renderRoutePage(template, route, lang) {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description.slice(0, 155))}" />`,
-  ].join('\\n    ');
+  ].join('\n    ');
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
     .replace(/<title>[\s\S]*?<\/title>/, '')
@@ -91,7 +91,7 @@ export function renderRoutePage(template, route, lang) {
     .replace(/<meta property="og:url"[^>]*>/, '')
     .replace(/<meta property="og:title"[^>]*>/, '')
     .replace(/<meta property="og:description"[^>]*>/, '')
-    .replace('</head>', `    ${head}\\n  </head>`);
+    .replace('</head>', `    ${head}\n  </head>`);
 }
 
 export function sitemap() {
@@ -106,7 +106,7 @@ export function sitemap() {
     const alternates = `<xhtml:link rel="alternate" hreflang="en" href="${ORIGIN + englishPath}" /><xhtml:link rel="alternate" hreflang="es" href="${ORIGIN + spanishPath}" />`;
     return `<url><loc>${url}</loc>${alternates}</url>`;
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\\n${entries.join('\\n')}\\n</urlset>\\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
