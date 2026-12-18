@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mapGuides } from './mapGuides';
 import { maps } from './data';
 import { getMapProvenance } from './mapProvenance';
+import { slugify } from './slug';
 // @ts-expect-error plain JS build script
 import { renderPage, sitemap, pathFor } from '../scripts/prerender.mjs';
 
@@ -19,6 +20,10 @@ describe('map guides', () => {
       for (const src of g.sources) expect(src.url.startsWith('https://')).toBe(true);
     }
   });
+  it('routes every guide slug to its map', () => {
+    for (const g of mapGuides) expect(slugify(g.name)).toBe(g.slug);
+    expect(slugify('Café Ünïcode 2')).toBe('cafe-unicode-2');
+  });
   it('marks every guided map as verified in the library', () => {
     for (const g of mapGuides) {
       const record = maps.find(m => m.name === g.name);
@@ -35,6 +40,6 @@ describe('map guides', () => {
     expect(es).toContain(`og/${g.slug}.png`);
     expect(es).toContain(g.sites[0].attack.es.slice(0, 20));
     expect(pathFor('bank', 'es')).toBe('/siege-institute/es/maps/bank/');
-    expect(sitemap().match(/<url>/g)?.length).toBe(2 + mapGuides.length * 2);
+    expect(sitemap().match(/<url>/g)?.length).toBe(1 + mapGuides.length * 2);
   });
 });

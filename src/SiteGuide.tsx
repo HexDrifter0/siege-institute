@@ -25,7 +25,7 @@ export default function SiteGuidePanel({ guide, lang }: Props) {
       <h3>{side === 'attack' ? (es ? 'Cómo atacar' : 'How to attack') : (es ? 'Cómo defender' : 'How to defend')}</h3>
       <p>{site[side][lang]}</p>
       <div className="floor-room-grid">{ops.map(op => <span key={op}>{op}</span>)}</div>
-      <h3>{es ? 'Error común' : 'Common mistake'}</h3>
+      <h3>{side === 'attack' ? (es ? 'Error común' : 'Common mistake') : (es ? 'Error del ataque que puedes castigar' : 'Attacker mistake to punish')}</h3>
       <p>{site.mistake[lang]}</p>
     </article>
     <div className="site-guide-sources"><small>{es ? 'FUENTES · COMPROBADO ' : 'SOURCES · CHECKED '}{guide.verifiedAt}</small><ul>{guide.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.name}</a></li>)}</ul><p className="map-source-note">{es ? 'Resumen propio de las fuentes citadas. Los mapas cambian con cada temporada: compruébalo en una partida personalizada.' : 'Our own summary of the cited sources. Maps change every season: check it in a custom game.'}</p></div>

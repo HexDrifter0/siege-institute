@@ -92,7 +92,7 @@ export default function MapDossier({ map, lang, onBack }: Props) {
       <div className="map-dossier-stamp"><b>SI</b><span>TACTICAL<br/>REFERENCE</span><small>{map.group}</small></div>
     </header>
     <section className="map-dossier-section" role="status" aria-live="polite">
-      <div className="map-section-heading"><div><small>EDITORIAL PROVENANCE</small><h2>{lang === 'es' ? 'Fuente y verificación' : 'Source & verification'}</h2></div><b>{provenance.isVerified ? (lang === 'es' ? 'VERIFICADO' : 'VERIFIED') : (lang === 'es' ? 'PENDIENTE DE REVISIÓN' : 'REVIEW PENDING')}</b></div>
+      <div className="map-section-heading"><div><small>{lang === 'es' ? 'PROCEDENCIA EDITORIAL' : 'EDITORIAL PROVENANCE'}</small><h2>{lang === 'es' ? 'Fuente y verificación' : 'Source & verification'}</h2></div><b>{provenance.isVerified ? (lang === 'es' ? 'VERIFICADO' : 'VERIFIED') : (lang === 'es' ? 'PENDIENTE DE REVISIÓN' : 'REVIEW PENDING')}</b></div>
       <p>{provenance.isVerified
         ? (lang === 'es' ? 'La ficha tiene una fuente identificable y una fecha de revisión registrada.' : 'This dossier has an identifiable source and a recorded review date.')
         : provenance.reason === 'missing-source'
@@ -101,9 +101,9 @@ export default function MapDossier({ map, lang, onBack }: Props) {
             ? (lang === 'es' ? 'No se considera verificado: falta una fecha de revisión válida.' : 'This dossier is not treated as verified: a valid review date is missing.')
             : (lang === 'es' ? 'Este contenido está pendiente de revisión. No interpretes sus recomendaciones como meta vigente.' : 'This content is awaiting review. Do not treat its recommendations as current meta.')}</p>
       {map.sourceUrl && <p><a href={map.sourceUrl} target="_blank" rel="noreferrer">{map.sourceName || map.sourceUrl}</a></p>}
-      {map.verifiedAt && <small>{lang === 'es' ? 'Fecha registrada: ' : 'Recorded review date: '}{map.verifiedAt}</small>}
+      {map.verifiedAt && <small>{lang === 'es' ? 'Fecha registrada: ' : 'Recorded review date: '}{map.verifiedAt.slice(0, 10)}</small>}
     </section>
-    <div className="map-dossier-metrics"><div><b>{guide ? String(guide.floors.length) : isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'PLANTAS' : 'FLOORS'}</small></div><div><b>{guide ? String(guide.sites.length) : isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'SITIOS DE BOMBA' : 'BOMB SITES'}</small></div><div><b>{map.verifiedAt || (lang === 'es' ? 'Sin verificar' : 'Unverified')}</b><small>{lang === 'es' ? 'FECHA DE VERIFICACIÓN' : 'VERIFIED AT'}</small></div></div>
+    <div className="map-dossier-metrics"><div><b>{guide ? String(guide.floors.length) : isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'PLANTAS' : 'FLOORS'}</small></div><div><b>{guide ? String(guide.sites.length) : isBank ? '4' : (lang === 'es' ? 'En preparación' : 'In preparation')}</b><small>{lang === 'es' ? 'SITIOS DE BOMBA' : 'BOMB SITES'}</small></div><div><b>{map.verifiedAt?.slice(0, 10) || (lang === 'es' ? 'Sin verificar' : 'Unverified')}</b><small>{lang === 'es' ? 'FECHA DE VERIFICACIÓN' : 'VERIFIED AT'}</small></div></div>
     {guide && <SiteGuidePanel guide={guide} lang={lang} />}
 
     <section className="map-dossier-section">

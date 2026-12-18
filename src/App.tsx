@@ -4,6 +4,8 @@ import InstituteSuite from './InstituteSuite';
 import DivisionPage from './DivisionPage';
 import LegalPage from './LegalPage';
 import MapDossier from './MapDossier';
+import { guideFor } from './mapGuides';
+import { slugify } from './slug';
 import LearningDossier from './LearningDossier';
 import AcademyPlatform from './AcademyPlatform';
 import PlayerOnboarding from './PlayerOnboarding';
@@ -39,7 +41,7 @@ const sectionSlugs:Partial<Record<Section,string>>={
  operations:'operations','intelligence-hub':'intelligence-hub','legal':'legal-notice',privacy:'privacy-policy',cookies:'cookie-policy',
  terms:'terms-of-use',contact:'contact'
 };
-const slugify=(value:string)=>value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
 function routeFor(section:Section,mapName='Bank',lessonId=lessons[0].id,lang:Language='en'){
  if(section==='map-detail')return SITE_BASE+(lang==='es'?'es/':'')+'maps/'+slugify(mapName)+'/';
  if(section==='lesson-detail')return SITE_BASE+'academy/lessons/'+encodeURIComponent(lessonId.toLowerCase());
@@ -101,7 +103,7 @@ function AppContent(){
  const t=labels[lang];
  const searchable=(values:unknown[])=>{const collect=(value:unknown):string[]=>Array.isArray(value)?value.flatMap(collect):typeof value==='string'?[value,translateText(value,lang)]:[String(value??'')];return values.flatMap(collect).join(' ').toLowerCase()};
  useEffect(()=>{try{localStorage.setItem('si_language',lang)}catch{/* Language preference is optional. */}},[lang]);
- useEffect(()=>{const label=labels[lang][page]??(lang==='es'?'Instituto':'Institute');document.title=page==='overview'?(lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.'):`${label} | Siege Institute`;document.documentElement.lang=lang;},[lang,page]);
+ useEffect(()=>{const label=labels[lang][page]??(lang==='es'?'Instituto':'Institute');document.title=page==='map-detail'&&guideFor(selectedMap)?(lang==='es'?`Guía de ${selectedMap}: todos los sitios, ataque y defensa (Y11S4) | Siege Institute`:`${selectedMap} guide: every bomb site, attack and defence (Y11S4) | Siege Institute`):page==='overview'?(lang==='es'?'Siege Institute — Comprende el juego. Controla el resultado.':'Siege Institute — Understand the game. Control the outcome.'):`${label} | Siege Institute`;document.documentElement.lang=lang;},[lang,page,selectedMap]);
  useEffect(()=>{const syncRoute=()=>{const route=readRoute();setPage(route.page);setSelectedMap(route.mapName);setSelectedLesson(route.lessonId);setOpenNavGroup(navGroups.find(group=>group.subgroups.some(sub=>sub.items.includes(route.page)))?.id??'institute');setMenu(false);};window.addEventListener('popstate',syncRoute);return()=>window.removeEventListener('popstate',syncRoute);},[]);
  useEffect(()=>{if(!menu)return;const panel=document.getElementById('site-navigation');const getFocusable=()=>Array.from(panel?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]).filter(element=>element.offsetParent!==null);getFocusable()[0]?.focus();const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();setMenu(false);return;}if(event.key==='Tab'){const elements=getFocusable();if(elements.length===0){event.preventDefault();return;}const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}};window.addEventListener('keydown',onKeyDown);const isMobile=window.matchMedia('(max-width: 700px)').matches;const previousOverflow=document.body.style.overflow;if(isMobile)document.body.style.overflow='hidden';return()=>{window.removeEventListener('keydown',onKeyDown);if(isMobile)document.body.style.overflow=previousOverflow;menuButtonRef.current?.focus();};},[menu]);
  const savePracticeSession=()=>{if(!authSession){setSaveNotice(lang==='es'?'Inicia sesión para guardar la sesión.':'Sign in to save this session.');return;}if(session.length===0)return;if(practiceHistory.length>=WORKSPACE_HISTORY_LIMIT){setSaveNotice(lang==='es'?'Has alcanzado el límite de 500 sesiones. Exporta el historial antes de eliminar o archivar registros. No se ha descartado ningún dato.':'You reached the 500-session limit. Export your history before deleting or archiving records. No data has been discarded.');return;}const entry={id:String(Date.now()),date:new Date().toISOString().slice(0,10),focus:sessionFocus,duration:sessionDuration,notes:sessionNotes.trim(),blocks:[...session]};setPracticeHistory(old=>[entry,...old]);setSessionNotes('');setSaveNotice('');};

@@ -933,3 +933,5 @@ body{background:#10171b!important;color:#edf2eb}
 @keyframes siteGuideIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:700px){.site-guide .site-tabs{display:grid;grid-template-columns:1fr}.site-guide .side-tabs button{flex:1}}
 @media(prefers-reduced-motion:reduce){.site-guide-card{animation:none}}
+.site-guide-sources ul{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.site-guide-sources li{border-left:2px solid var(--line);padding-left:10px}.site-guide-sources a{text-decoration:underline;text-underline-offset:3px}
+.map-dossier-metrics b{overflow-wrap:anywhere}
