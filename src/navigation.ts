@@ -44,6 +44,10 @@ export function getVisibleNavigation(flags: FeatureFlagSet = featureFlags): Sect
   return filterEnabledSections(navGroups.flatMap((group) => group.subgroups.flatMap((subgroup) => subgroup.items)), flags).filter((section) => !hiddenSections.includes(section));
 }
 
+export function isPlainLeftClick(event: Pick<MouseEvent, 'button' | 'ctrlKey' | 'metaKey' | 'shiftKey'>): boolean {
+  return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+}
+
 export function getVisibleOverviewSections(flags: FeatureFlagSet = featureFlags): Section[] {
   return filterEnabledSections(overviewSections, flags);
 }

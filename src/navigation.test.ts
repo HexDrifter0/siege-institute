@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Section } from './data';
-import { filterEnabledSections, getVisibleNavigation, getVisibleOverviewSections, sectionEnabled, type FeatureFlagSet } from './navigation';
+import { filterEnabledSections, getVisibleNavigation, getVisibleOverviewSections, isPlainLeftClick, sectionEnabled, type FeatureFlagSet } from './navigation';
 
 const allFlagsOff: FeatureFlagSet = {
   scouting: false,
@@ -45,5 +45,18 @@ describe('public navigation with launch flags disabled', () => {
     expect(sectionEnabled('vod-studio', { ...allFlagsOff, teamTools: true })).toBe(false);
     expect(sectionEnabled('vod-studio', { ...allFlagsOff, rankFeatures: true })).toBe(false);
     expect(sectionEnabled('vod-studio', { ...allFlagsOff, teamTools: true, rankFeatures: true })).toBe(true);
+  });
+});
+
+
+describe('native navigation click behaviour', () => {
+  const click = (overrides: Partial<MouseEvent> = {}) => ({ button: 0, ctrlKey: false, metaKey: false, shiftKey: false, ...overrides }) as MouseEvent;
+
+  it('handles only an unmodified left click in the SPA', () => {
+    expect(isPlainLeftClick(click())).toBe(true);
+    expect(isPlainLeftClick(click({ button: 1 }))).toBe(false);
+    expect(isPlainLeftClick(click({ ctrlKey: true }))).toBe(false);
+    expect(isPlainLeftClick(click({ metaKey: true }))).toBe(false);
+    expect(isPlainLeftClick(click({ shiftKey: true }))).toBe(false);
   });
 });

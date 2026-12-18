@@ -32,3 +32,5 @@
 .si-submission{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.7rem 0;border-top:1px solid var(--line,#343b43);font-size:.82rem}
 .si-submission small{width:100%;color:var(--muted,#9ba5ae)}
 @media(max-width:760px){.si-onboarding-grid{grid-template-columns:1fr}.si-feature-grid{grid-template-columns:1fr}.si-feature{align-items:flex-start;flex-direction:column}}
+
+.lesson-level-list{display:grid;gap:24px}.lesson-level{border-top:1px solid var(--line);padding-top:18px}.lesson-level .academy-section-head{margin-bottom:12px}.lesson-list{display:grid;gap:0}.lesson-level .path-lesson{align-items:center}
