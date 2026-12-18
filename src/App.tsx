@@ -40,8 +40,8 @@ const sectionSlugs:Partial<Record<Section,string>>={
  terms:'terms-of-use',contact:'contact'
 };
 const slugify=(value:string)=>value.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function routeFor(section:Section,mapName='Bank',lessonId=lessons[0].id){
- if(section==='map-detail')return SITE_BASE+'maps/'+slugify(mapName);
+function routeFor(section:Section,mapName='Bank',lessonId=lessons[0].id,lang:Language='en'){
+ if(section==='map-detail')return SITE_BASE+(lang==='es'?'es/':'')+'maps/'+slugify(mapName)+'/';
  if(section==='lesson-detail')return SITE_BASE+'academy/lessons/'+encodeURIComponent(lessonId.toLowerCase());
  return SITE_BASE+(sectionSlugs[section]??'');
 }
@@ -54,9 +54,11 @@ function readRoute(){
  const path=window.location.pathname;
  const relative=path.startsWith(SITE_BASE)?path.slice(SITE_BASE.length):path.replace(/^\//,'');
  const segments=relative.split('/').filter(Boolean);
+ const langPrefix:Language|undefined=segments[0]==='es'&&segments[1]==='maps'?'es':undefined;
+ if(langPrefix)segments.shift();
  if(segments[0]==='maps'&&segments[1]){
   const map=maps.find(item=>slugify(item.name)===segments[1]);
-  if(map)return {page:'map-detail' as Section,mapName:map.name,lessonId:lessons[0].id};
+  if(map)return {page:'map-detail' as Section,mapName:map.name,lessonId:lessons[0].id,lang:langPrefix??('en' as Language)};
  }
  if(segments[0]==='academy'&&segments[1]==='lessons'&&segments[2]){
   const lesson=lessons.find(item=>item.id.toLowerCase()===decodeURIComponent(segments[2]));
@@ -73,7 +75,7 @@ function AppContent(){
  const [featureEntitlements,setFeatureEntitlements]=useState<{feature_key:string;expires_at:string|null}[]>([]);
  useEffect(()=>{let active=true;if(!authSession?.user||!supabase){setFeatureEntitlements([]);return;}void supabase.from('player_feature_entitlements').select('feature_key,expires_at').then(({data,error})=>{if(active&&!error)setFeatureEntitlements((data??[]) as {feature_key:string;expires_at:string|null}[]);});return()=>{active=false;};},[authSession?.user.id]);
  const hasFeature=(key:string)=>featureEntitlements.some(item=>item.feature_key===key&&(!item.expires_at||new Date(item.expires_at)>new Date()));
- const [lang,setLang]=useState<Language>(()=>{try{return localStorage.getItem('si_language')==='es'?'es':'en'}catch{return 'en'}});
+ const [lang,setLang]=useState<Language>(()=>{const routeLang=(readRoute() as {lang?:Language}).lang;if(routeLang)return routeLang;try{return localStorage.getItem('si_language')==='es'?'es':'en'}catch{return 'en'}});
  const [page,setPage]=useState<Section>(()=>readRoute().page);
  const [operationsTab,setOperationsTab]=useState<'player'|'team'|'tactics'|'vod'|'events'|'intel'>('team');
  const [q,setQ]=useState('');
@@ -104,7 +106,8 @@ function AppContent(){
  useEffect(()=>{if(!menu)return;const panel=document.getElementById('site-navigation');const getFocusable=()=>Array.from(panel?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')||[]).filter(element=>element.offsetParent!==null);getFocusable()[0]?.focus();const onKeyDown=(event:KeyboardEvent)=>{if(event.key==='Escape'){event.preventDefault();setMenu(false);return;}if(event.key==='Tab'){const elements=getFocusable();if(elements.length===0){event.preventDefault();return;}const first=elements[0],last=elements[elements.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}};window.addEventListener('keydown',onKeyDown);const isMobile=window.matchMedia('(max-width: 700px)').matches;const previousOverflow=document.body.style.overflow;if(isMobile)document.body.style.overflow='hidden';return()=>{window.removeEventListener('keydown',onKeyDown);if(isMobile)document.body.style.overflow=previousOverflow;menuButtonRef.current?.focus();};},[menu]);
  const savePracticeSession=()=>{if(!authSession){setSaveNotice(lang==='es'?'Inicia sesión para guardar la sesión.':'Sign in to save this session.');return;}if(session.length===0)return;if(practiceHistory.length>=WORKSPACE_HISTORY_LIMIT){setSaveNotice(lang==='es'?'Has alcanzado el límite de 500 sesiones. Exporta el historial antes de eliminar o archivar registros. No se ha descartado ningún dato.':'You reached the 500-session limit. Export your history before deleting or archiving records. No data has been discarded.');return;}const entry={id:String(Date.now()),date:new Date().toISOString().slice(0,10),focus:sessionFocus,duration:sessionDuration,notes:sessionNotes.trim(),blocks:[...session]};setPracticeHistory(old=>[entry,...old]);setSessionNotes('');setSaveNotice('');};
  const go=(p:Section)=>{const destination=sectionEnabled(p)?p:('coming-soon' as Section);setPage(destination);window.history.pushState(null,'',destination==='coming-soon'?SITE_BASE+'coming-soon':routeFor(destination,selectedMap,selectedLesson));setOpenNavGroup(navGroups.find(group=>group.subgroups.some(sub=>sub.items.includes(destination)))?.id??'foundation');setQ('');setFilter('All');setMenu(false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
- const openMapDossier=(name:string)=>{setSelectedMap(name);setPage('map-detail');window.history.pushState(null,'',routeFor('map-detail',name,selectedLesson));setMenu(false);window.scrollTo({top:0,behavior:'auto'});};
+ useEffect(()=>{if(page!=='map-detail')return;const target=routeFor('map-detail',selectedMap,selectedLesson,lang);if(window.location.pathname!==target)window.history.replaceState(null,'',target);},[lang,page,selectedMap]);
+ const openMapDossier=(name:string)=>{setSelectedMap(name);setPage('map-detail');window.history.pushState(null,'',routeFor('map-detail',name,selectedLesson,lang));setMenu(false);window.scrollTo({top:0,behavior:'auto'});};
  const openLessonDossier=(id:string)=>{setSelectedLesson(id);setPage('lesson-detail');window.history.pushState(null,'',routeFor('lesson-detail',selectedMap,id));setMenu(false);window.scrollTo({top:0,behavior:'auto'});};
  const openWorkspace=(tab:'player'|'team'|'tactics'|'vod'|'events'|'intel')=>{if(!sectionEnabled('operations')){go('operations');return;}setOperationsTab(tab);go('operations');};
  const filteredResearch=useMemo(()=>research.filter(r=>(filter==='All'||r[3]===filter)&&searchable(r).includes(q.toLowerCase())),[filter,q,lang]);
