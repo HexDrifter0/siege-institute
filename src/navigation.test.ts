@@ -16,8 +16,9 @@ describe('public navigation with launch flags disabled', () => {
 
     expect(visible).toEqual(expect.arrayContaining([
       'overview', 'academy', 'academy-lessons', 'academy-manuals',
-      'maps', 'players', 'research', 'archive', 'tools',
+      'maps', 'tools',
     ]));
+    for (const hidden of ['institute', 'players', 'research', 'archive'] as Section[]) expect(visible).not.toContain(hidden);
     const gated: Section[] = [
       'operations', 'team-hub', 'tactical-lab', 'utility-lab',
       'match-prep', 'vod-studio', 'scouting', 'competitive',
