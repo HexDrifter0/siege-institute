@@ -329,11 +329,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Planifica la apertura antes de entrar y controla las plantas adyacentes al objetivo.",
     "commonError": "No gastar la utilidad de apertura antes de eliminar la denegación defensiva.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Oregon map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/oregon/",
+    "sourceName": "MobaAura \u2014 Oregon map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Coastline",
@@ -387,11 +387,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Coordina la brecha con la limpieza de utilidades y mantén un jugador vigilando la retaguardia.",
     "commonError": "No intentar abrir paredes electrificadas sin eliminar o evitar la denegación.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Consulate map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/consulate/",
+    "sourceName": "MobaAura \u2014 Consulate map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Kanal",
@@ -416,11 +416,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Ten presente la separación entre edificios y los cambios de ruta; asegura el spawn y el trayecto antes de comprometerte.",
     "commonError": "No rotar entre edificios sin cubrir el desplazamiento.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Kanal map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/kanal/",
+    "sourceName": "MobaAura \u2014 Kanal map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Outback",
@@ -445,11 +445,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Controla las salas conectadas al objetivo y evita que el equipo se fragmente.",
     "commonError": "No entrar sin drones ni ignorar las rotaciones interiores.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Outback map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/outback/",
+    "sourceName": "MobaAura \u2014 Outback map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Calypso Casino",
@@ -474,11 +474,11 @@ export const maps:MapRecord[] = [
     ],
     "plan": "Explora las rutas verticales y la red de drones; la actualización del mapa incluye nuevas conexiones y opciones de acceso.",
     "commonError": "No tratarlo como un mapa plano: comprueba siempre las rutas verticales.",
-    "source": "",
-    "sourceUrl": "",
-    "sourceName": "",
-    "verifiedAt": "",
-    "statusReview": "needs_review"
+    "source": "MobaAura \u2014 Calypso Casino map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "sourceUrl": "https://mobaaura.com/r6s/maps/calypso-casino/",
+    "sourceName": "MobaAura \u2014 Calypso Casino map guide (checked for Y11S4, reviewed 1 Dec 2026)",
+    "verifiedAt": "2026-12-18T20:00:00+01:00",
+    "statusReview": "verified"
   },
   {
     "name": "Emerald Plains",
