@@ -11,7 +11,7 @@ export default function SiteGuidePanel({ guide, lang }: Props) {
   const es = lang === 'es';
   const ops = side === 'attack' ? site.attackOperators : site.defenceOperators;
   return <section className="map-dossier-section site-guide" aria-labelledby={`guide-${guide.slug}`}>
-    <div className="map-section-heading"><div><small>{es ? 'GUÍA POR SITIO · ' : 'SITE GUIDE · '}{guide.season.toUpperCase()}</small><h2 id={`guide-${guide.slug}`}>{es ? 'Plan por sitio de bomba' : 'Bomb site playbook'}</h2><p>{guide.overview[lang]}</p></div></div>
+    <div className="map-section-heading"><div><small>{es ? '01 / GUÍA POR SITIO · ' : '01 / SITE GUIDE · '}{guide.season.toUpperCase()}</small><h2 id={`guide-${guide.slug}`}>{es ? 'Plan por sitio de bomba' : 'Bomb site playbook'}</h2><p>{es ? 'Elige un sitio y luego un lado: ataque o defensa.' : 'Pick a site, then a side: attack or defence.'}</p></div></div>
     {guide.seasonNote && <p className="site-guide-season"><b>{es ? 'Esta temporada: ' : 'This season: '}</b>{guide.seasonNote[lang]}</p>}
     <ol className="site-guide-steps" aria-label={es ? 'Pasos' : 'Steps'}>
       <li><small>1 · {es ? 'ELIGE SITIO' : 'PICK A SITE'}</small>
