@@ -18,6 +18,13 @@ const copy = {
   es: { title: n => `Guía de ${n}: todos los sitios, ataque y defensa (Y11S4) | Siege Institute`, atk: 'Ataque', def: 'Defensa', err: 'Error común del ataque', src: 'Fuentes', checked: 'Comprobado', ops: 'Operadores' },
 };
 
+const flags = {
+  scouting: process.env.VITE_FLAG_SCOUTING === 'true',
+  rankFeatures: process.env.VITE_FLAG_RANK_FEATURES === 'true',
+  teamTools: process.env.VITE_FLAG_TEAM_TOOLS === 'true',
+  competitive: process.env.VITE_FLAG_COMPETITIVE === 'true',
+};
+
 const menuRoutes = [
   { slug: '', title: { en: 'Overview', es: 'Inicio' } },
   { slug: 'academy', title: { en: 'Academy', es: 'Academia' } },
@@ -27,7 +34,17 @@ const menuRoutes = [
   { slug: 'player-lab', title: { en: 'Player Lab', es: 'Laboratorio de jugador' } },
   { slug: 'performance-lab', title: { en: 'Performance Lab', es: 'Rendimiento' } },
   { slug: 'tools', title: { en: 'Tools', es: 'Herramientas' } },
-];
+  { slug: 'operations', title: { en: 'Operations desk', es: 'Centro de operaciones' }, enabled: flags.teamTools },
+  { slug: 'team-hub', title: { en: 'Team Hub', es: 'Centro de equipo' }, enabled: flags.teamTools },
+  { slug: 'tactical-lab', title: { en: 'Tactical Lab', es: 'Laboratorio táctico' }, enabled: flags.teamTools },
+  { slug: 'utility-lab', title: { en: 'Utility Lab', es: 'Laboratorio de utilidad' }, enabled: flags.teamTools },
+  { slug: 'match-preparation', title: { en: 'Match Preparation', es: 'Preparación de partido' }, enabled: flags.teamTools },
+  { slug: 'vod-studio', title: { en: 'VOD Studio', es: 'Estudio VOD' }, enabled: flags.teamTools && flags.rankFeatures },
+  { slug: 'competitive', title: { en: 'Competitive', es: 'Competición' }, enabled: flags.competitive },
+  { slug: 'intelligence-hub', title: { en: 'Intelligence hub', es: 'Centro de inteligencia' }, enabled: flags.competitive },
+  { slug: 'player-scouting', title: { en: 'Player Scouting', es: 'Scouting de jugadores' }, enabled: flags.scouting },
+  { slug: 'competition-centre', title: { en: 'Competition Centre', es: 'Centro competitivo' }, enabled: flags.competitive },
+].filter(route => route.enabled !== false);
 
 export function renderPage(template, guide, lang) {
   const c = copy[lang];
