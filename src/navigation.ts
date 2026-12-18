@@ -12,15 +12,17 @@ export type FeatureFlagSet = {
 type NavSubgroup = { id: string; title: { en: string; es: string }; items: Section[] };
 type NavGroup = { id: string; title: { en: string; es: string }; subgroups: NavSubgroup[] };
 
+// Sections hidden from menus during the v3 facelift. Pages still exist and stay reachable by URL.
+export const hiddenSections: readonly Section[] = ['institute', 'players', 'research', 'archive'];
+
 export const navGroups: NavGroup[] = [
-  { id: 'institute', title: { en: 'THE INSTITUTE', es: 'EL INSTITUTO' }, subgroups: [{ id: 'overview', title: { en: 'Institution', es: 'Institución' }, items: ['overview', 'institute'] }] },
-  { id: 'academy', title: { en: 'ACADEMY & KNOWLEDGE', es: 'ACADEMIA Y CONOCIMIENTO' }, subgroups: [{ id: 'learning', title: { en: 'Learning system', es: 'Sistema formativo' }, items: ['academy', 'academy-lessons', 'academy-manuals'] }, { id: 'knowledge', title: { en: 'Knowledge resources', es: 'Recursos de conocimiento' }, items: ['maps', 'research', 'archive'] }] },
-  { id: 'player', title: { en: 'INDIVIDUAL DEVELOPMENT', es: 'DESARROLLO INDIVIDUAL' }, subgroups: [{ id: 'player-tools', title: { en: 'Player development', es: 'Desarrollo del jugador' }, items: ['player-lab', 'players', 'performance-lab'] }] },
-  { id: 'operations', title: { en: 'OPERATIONS DESK', es: 'CENTRO DE OPERACIONES' }, subgroups: [{ id: 'team-ops', title: { en: 'Team systems', es: 'Sistemas de equipo' }, items: ['operations', 'team-hub', 'tactical-lab', 'utility-lab'] }, { id: 'match-ops', title: { en: 'Match operations', es: 'Operaciones de partido' }, items: ['match-prep', 'vod-studio'] }] },
-  { id: 'competitive', title: { en: 'COMPETITIVE & INTELLIGENCE', es: 'COMPETICIÓN E INTELIGENCIA' }, subgroups: [{ id: 'competitive-tools', title: { en: 'Competitive ecosystem', es: 'Ecosistema competitivo' }, items: ['competitive', 'intelligence-hub', 'scouting', 'competition-centre', 'tools'] }] }
+  { id: 'learn', title: { en: 'Learn', es: 'Aprende' }, subgroups: [{ id: 'learning', title: { en: 'Learn', es: 'Aprende' }, items: ['overview', 'academy', 'academy-lessons', 'academy-manuals', 'maps'] }] },
+  { id: 'train', title: { en: 'Train', es: 'Entrena' }, subgroups: [{ id: 'player-tools', title: { en: 'Train', es: 'Entrena' }, items: ['player-lab', 'performance-lab', 'tools'] }] },
+  { id: 'team', title: { en: 'Team', es: 'Equipo' }, subgroups: [{ id: 'team-ops', title: { en: 'Team', es: 'Equipo' }, items: ['operations', 'team-hub', 'tactical-lab', 'utility-lab', 'match-prep', 'vod-studio'] }] },
+  { id: 'competitive', title: { en: 'Compete', es: 'Compite' }, subgroups: [{ id: 'competitive-tools', title: { en: 'Compete', es: 'Compite' }, items: ['competitive', 'intelligence-hub', 'scouting', 'competition-centre'] }] }
 ];
 
-export const overviewSections: Section[] = ['academy', 'maps', 'players', 'research', 'archive', 'competitive'];
+export const overviewSections: Section[] = ['academy', 'maps', 'player-lab', 'competitive'];
 
 export function sectionEnabled(section: Section, flags: FeatureFlagSet = featureFlags): boolean {
   if (section === 'scouting') return flags.scouting;
@@ -34,8 +36,12 @@ export function filterEnabledSections(sections: readonly Section[], flags: Featu
   return sections.filter((section) => sectionEnabled(section, flags));
 }
 
+export function isInMenu(section: Section, flags: FeatureFlagSet = featureFlags): boolean {
+  return !hiddenSections.includes(section) && sectionEnabled(section, flags);
+}
+
 export function getVisibleNavigation(flags: FeatureFlagSet = featureFlags): Section[] {
-  return filterEnabledSections(navGroups.flatMap((group) => group.subgroups.flatMap((subgroup) => subgroup.items)), flags);
+  return filterEnabledSections(navGroups.flatMap((group) => group.subgroups.flatMap((subgroup) => subgroup.items)), flags).filter((section) => !hiddenSections.includes(section));
 }
 
 export function getVisibleOverviewSections(flags: FeatureFlagSet = featureFlags): Section[] {

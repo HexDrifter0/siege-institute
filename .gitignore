@@ -1,1 +1,10 @@
-node_modules\ndist\n.DS_Store\n.env\n.env.*\n!.env.example\n*.local\n.vscode\n.idea\n
+node_modules
+dist
+
+.DS_Store
+.env
+.env.*
+!.env.example
+*.local
+.vscode
+.idea
