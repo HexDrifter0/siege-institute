@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(18);
+select plan(21);
 
 -- RLS is on for every public table
 select ok((select bool_and(relrowsecurity) from pg_class c join pg_namespace n on n.oid=c.relnamespace
@@ -18,11 +18,16 @@ insert into public.profiles (id, username) values
 insert into public.player_rank_submissions (id, user_id, platform, ubisoft_name, claimed_rank, season, screenshot_path)
   values ('33333333-3333-3333-3333-333333333333','22222222-2222-2222-2222-222222222222','PC','Bravo','Gold','Y11S4','x/y.png');
 
+-- anon has no table privileges on player_* tables
+select ok(not has_table_privilege('anon','public.player_rank_submissions','select,insert,update,delete,truncate'), 'anon: no privileges on player_rank_submissions');
+select ok(not has_table_privilege('anon','public.player_feature_entitlements','select,insert,update,delete,truncate'), 'anon: no privileges on player_feature_entitlements');
+select ok(not has_table_privilege('anon','public.player_diagnostics','select,insert,update,delete,truncate'), 'anon: no privileges on player_diagnostics');
+
 -- anon sees nothing
 set local role anon;
 select throws_ok($$select count(*) from public.user_workspace$$, '42501', null, 'anon has no access to workspaces');
 select throws_ok($$select count(*) from public.profiles$$, '42501', null, 'anon has no access to profiles');
-select is((select count(*) from public.player_rank_submissions)::int, 0, 'anon cannot read rank submissions');
+select throws_ok($$select count(*) from public.player_rank_submissions$$, '42501', null, 'anon has no access to rank submissions');
 select throws_ok($$insert into public.player_diagnostics(user_id,answers,score,recommended) values ('11111111-1111-1111-1111-111111111111','[]',1,'[]')$$, '42501', null, 'anon cannot write diagnostics');
 reset role;
 
