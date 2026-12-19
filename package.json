@@ -13,7 +13,9 @@
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "@supabase/supabase-js": "2.117.3"
+    "@supabase/supabase-js": "2.117.3",
+    "@sentry/react": "^11.28.0",
+    "posthog-js": "^1.467.2"
   },
   "devDependencies": {
     "@types/react": "^18.3.18",
