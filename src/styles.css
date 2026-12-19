@@ -954,3 +954,10 @@ body{background:#10171b!important;color:#edf2eb}
 .lesson-pagination button:disabled{opacity:.35;cursor:not-allowed}
 .lesson-pagination span{display:block;margin-top:6px;font-size:10px;color:#9ba69e}
 @media(max-width:700px){.lesson-pagination{display:grid;grid-template-columns:1fr}.lesson-pagination button{max-width:none}.lesson-pagination button:last-child{text-align:left}}
+
+/* Active filter chips */
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.filter-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px 4px 12px;border-radius:999px;border:1px solid rgba(214,196,160,.35);background:rgba(214,196,160,.08);color:inherit;font:inherit;font-size:.85em;cursor:pointer}
+.filter-chip:hover,.filter-chip:focus-visible{border-color:rgba(214,196,160,.75)}
+.filter-chip-x{opacity:.7;font-size:1.1em;line-height:1}
+.filter-chip-clear{background:transparent;border-style:dashed}
