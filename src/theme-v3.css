@@ -198,3 +198,24 @@ html{background:var(--bg)!important}
 .match-top b{color:#cdbfa3!important}
 .primary{box-shadow:0 0 0 1px rgba(255,190,110,.45),0 12px 36px -6px rgba(255,120,40,.55)!important}
 .primary:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+
+/* Nested corners (2026-12-19): inner radius = outer radius − padding (never below --r-floor). */
+:root{--r-floor:3px}
+.side-language-toggle.lang-switch{--r:12px;--pad:3px;border-radius:var(--r)!important;padding:var(--pad)!important}
+.lang-switch>span,.lang-switch.gp-on::before{border-radius:max(var(--r-floor),calc(var(--r) - var(--pad)))!important}
+.home-search-results{--r:10px;--pad:6px;border-radius:var(--r);padding:var(--pad)}
+.home-search-results li{border-radius:max(var(--r-floor),calc(var(--r) - var(--pad)))}
+
+/* Squircle corners where supported (Chromium); Safari/Firefox keep normal border-radius. */
+@supports (corner-shape: squircle){
+  .primary,.sidebar nav button,.eyebrow,.top>div>small,.top-context small,.match-card,.stats>div,.filters button,.side-language-toggle,.side-utilities button,.evidence,.notice,.home-search input,.home-search-results,.home-search-results li,.callout-figure,.lang-switch>span,.lang-switch.gp-on::before,.page :where(article,[class*="card"],[class*="panel"]){corner-shape:squircle}
+  .primary{border-radius:20px!important}
+  .sidebar nav button:not(.nav-group-toggle),.home-search input{border-radius:16px!important}
+  .side-utilities button{border-radius:18px!important}
+  .side-language-toggle.lang-switch{--r:18px}
+  .match-card,.stats>div{border-radius:26px!important}
+  .evidence{border-radius:32px!important}
+  .notice,.callout-figure{border-radius:22px!important}
+  .page :where(article,[class*="card"],[class*="panel"]):not(.match-card){border-radius:26px}
+  .home-search-results{--r:16px}
+}
