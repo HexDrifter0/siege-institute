@@ -22,7 +22,7 @@
 .home-search:focus-within .home-search-field svg{transform:translateY(-50%) translateX(-4px) rotate(-12deg) scale(.9);opacity:1}
 .home-search:focus-within .home-search-field input{padding-left:38px;border-color:#f5b43c;box-shadow:0 0 0 4px rgba(245,180,60,.12)}
 .home-search-results{transform-origin:top center;animation:searchDrop .22s cubic-bezier(.2,.8,.2,1) both}
-@keyframes searchDrop{from{opacity:0;transform:translateY(-6px) scaleY(.96)}to{opacity:1;transform:none}}
+@keyframes searchDrop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 
 /* 3. Skeleton handoff: the shimmer itself reveals the dossier (content is in the DOM from the start) */
 .reveal-shimmer{position:relative;animation:pageEnter .62s cubic-bezier(.2,.8,.2,1) both,shimmerReveal .8s cubic-bezier(.4,0,.2,1) both}
@@ -44,3 +44,11 @@
   .reveal-shimmer::after{display:none}
   .sidebar,.sidebar.open{transition:none!important}
 }
+
+/* 5. Press feedback, error shake, smooth accordions (Dec 2026) */
+button:not(:disabled):active,a.primary:active,.quiet-button:active,[role="button"]:active{transform:scale(.97);transition:transform .08s ease}
+@keyframes siShake{0%,100%{transform:translateX(0)}17%{transform:translateX(-10px)}33%{transform:translateX(10px)}50%{transform:translateX(-6px)}67%{transform:translateX(6px)}83%{transform:translateX(-3px)}}
+.si-shake{animation:siShake .4s ease-in-out}
+:root{interpolate-size:allow-keywords}
+@supports (interpolate-size:allow-keywords){details::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}details[open]::details-content{height:auto}}
+@media(prefers-reduced-motion:reduce){button:not(:disabled):active,a.primary:active,.quiet-button:active,[role="button"]:active{transform:none}.si-shake{animation:none}details::details-content{transition:none}}

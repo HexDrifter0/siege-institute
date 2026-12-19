@@ -2,6 +2,7 @@ import { createPortal } from 'react-dom';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react';
 import { createClient, type Session } from '@supabase/supabase-js';
 import { migrateLegacyWorkspace } from './legacyMigration';
+import { shakeField } from './shake';
 import { applyWorkspaceUpdate, clearGuestWorkspace, createDebouncedSave, mergeGuestIntoCloud, readGuestWorkspace, writeGuestWorkspace } from './workspaceSync';
 
 const safeStorage = () => { try { return typeof window !== 'undefined' ? window.localStorage : undefined; } catch { return undefined; } };
@@ -322,6 +323,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
     if (error) { setMessage(error.message); setBusy(false); }
   };
   const sendMagicLink = async () => {
+    if (!email.trim()) shakeField('si-login-email');
     if (!supabase || !email.trim()) return;
     setBusy(true); setMessage('');
     const { error } = await supabase.auth.signInWithOtp({
@@ -329,7 +331,8 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
       options: { emailRedirectTo: redirectTo, shouldCreateUser: true }
     });
     setBusy(false);
-    setMessage(error ? error.message : (es ? 'Revisa tu correo: hemos enviado un enlace de acceso.' : 'Check your inbox: a sign-in link has been sent.'));
+    if (error) shakeField('si-login-email');
+    setMessage(error ? error.message : (es ? `Revisa ${email.trim()}: hemos enviado un enlace de acceso.` : `Check ${email.trim()}: a sign-in link has been sent.`));
   };
   const saveProfile = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -337,6 +340,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
     const username = profile.username.trim();
     if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
       setMessage(es ? 'El usuario debe tener entre 3 y 20 caracteres: letras, números o _.': 'Username must be 3–20 characters using letters, numbers or _.');
+      shakeField('si-profile-username');
       return;
     }
     setProfileBusy(true); setMessage('');
@@ -389,7 +393,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
           <p className="account-copy">{es ? 'Tu identidad de jugador se guarda en tu cuenta y se reconoce automáticamente cada vez que vuelvas a entrar.' : 'Your player identity is saved to your account and recognised automatically whenever you sign in again.'}</p>
           <p className="account-email">{user.email}</p>
           {!profileReady ? <p className="account-sync">{es ? 'Cargando perfil…' : 'Loading profile…'}</p> : <form className="account-profile-form" onSubmit={saveProfile}>
-            <label className="account-email-label">{es ? 'Usuario de Siege Institute' : 'Siege Institute username'}<input required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoComplete="nickname" value={profile.username} onChange={event => setProfile(current => ({ ...current, username: event.target.value }))} placeholder="YourPlayerName" /></label>
+            <label className="account-email-label">{es ? 'Usuario de Siege Institute' : 'Siege Institute username'}<input id="si-profile-username" onInvalid={event=>shakeField(event.currentTarget)} required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoComplete="nickname" value={profile.username} onChange={event => setProfile(current => ({ ...current, username: event.target.value }))} placeholder="YourPlayerName" /></label>
             <small className="account-footnote">{es ? 'Único · 3–20 caracteres · letras, números y guion bajo.' : 'Unique · 3–20 characters · letters, numbers and underscores.'}</small>
             <label className="account-email-label">{es ? 'Ubisoft ID / nombre en Siege (opcional)' : 'Ubisoft ID / Siege name (optional)'}<input maxLength={64} autoComplete="off" value={profile.gamerTag} onChange={event => setProfile(current => ({ ...current, gamerTag: event.target.value }))} placeholder="Ubisoft username" /></label>
             <small className="account-footnote">{es ? 'Se asocia a tu perfil, pero no verifica la titularidad ni inicia sesión en Ubisoft.' : 'This links the name to your profile; it does not verify ownership or sign in to Ubisoft.'}</small>
@@ -405,7 +409,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
             <button className="account-action account-google" type="button" onClick={signInGoogle} disabled={!supabase || busy}><span className="provider-g" aria-hidden="true">G</span>{es ? 'Continuar con Google' : 'Continue with Google'}</button>
           </div>
           <div className="account-divider"><span>{es ? 'O CON TU CORREO' : 'OR CONTINUE WITH EMAIL'}</span></div>
-          <label className="account-email-label">{es ? 'Dirección de correo' : 'Email address'}<input type="email" autoComplete="email" autoFocus value={email} onChange={event => setEmail(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && email.includes('@') && !busy) void sendMagicLink(); }} placeholder="you@example.com" /></label>
+          <label className="account-email-label">{es ? 'Dirección de correo' : 'Email address'}<input id="si-login-email" type="email" autoComplete="email" autoFocus value={email} onChange={event => setEmail(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && email.includes('@') && !busy) void sendMagicLink(); }} placeholder="you@example.com" /></label>
           <button className="account-action account-email-submit" type="button" onClick={sendMagicLink} disabled={!supabase || busy || !email.includes('@')}>{busy ? (es ? 'Enviando…' : 'Sending…') : (es ? 'Enviar enlace de acceso' : 'Send sign-in link')}</button>
           <small className="account-footnote">{es ? 'Sin contraseñas. Recibirás un enlace de un solo uso en tu correo.' : 'No passwords. We will send a one-time sign-in link to your inbox.'}</small>
         </>}
