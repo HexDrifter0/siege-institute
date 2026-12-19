@@ -6,9 +6,9 @@
 |---|---|---|
 | Navigation, language, search/filter | Client-side | Temporary UI state |
 | Academy/map/player/research content | Public static content | No account data |
-| Public analytics/advertising | Not enabled | None |
+| Production analytics | PostHog EU; pageviews/route changes and `email_signup_submitted`; memory persistence, DNT respected, autocapture and session recording disabled | Navigation metadata and one form-submit event; form values are not sent. Provider-side IP/connection metadata may still be processed. |\n| Production error diagnostics | Sentry EU; error events and 10% performance trace sampling; user-info, cookies, HTTP headers/bodies and URL query collection disabled | Technical error context may remain; client-side redaction targets email addresses and tokens. |
 
-## Authenticated personal workspace (target)
+## Authenticated personal workspace (source implementation; remote operation not independently verified)
 
 | Data | Purpose | Access | Retention approach |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Do not collect age, exact location, Ubisoft ID, Discord ID, raw video, voice rec
 - No paid model/API or background inference is enabled under the free-only decision.
 - Prefer user-initiated local/browser processing where it is reliable and supported.
 
-## User rights and operational requirements
+## Open verification items\n\n- Confirm actual PostHog and Sentry project settings, provider terms, processing agreements, retention and deletion controls.\n- Confirm controller identity, lawful basis, notices and any consent requirement for the actual deployment and audience.\n- Verify all routes, form events and error paths avoid sending account/workspace content or sensitive fields.\n- Keep this map aligned with the live SDK configuration and public privacy/cookie notice.\n\n## User rights and operational requirements
 
 Before enabling public sign-up, implement account deletion, data export, correction, clear retention rules, privacy notice and support contact. RLS must enforce ownership at database level. Backups and support logs must not be represented as user-controlled deletion if they are outside the app's direct control.
 
