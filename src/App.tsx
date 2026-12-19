@@ -21,6 +21,7 @@ import { AccountControl, AuthWorkspaceProvider, supabase, useCloudAuth, useWorks
 import { getVisibleNavigation, getVisibleOverviewSections, isInMenu, isPlainLeftClick, navGroups, sectionEnabled } from './navigation';
 import { exportHistoryJson, WORKSPACE_HISTORY_LIMIT } from './historyExport';
 import { calculateNormalizedEdpi, formatNumericInput } from './sensitivity';
+import { trackEmailSignupSubmitted } from './analytics';
 
 const crestSrc = '/siege-institute/siege-institute-crest.svg';
 
@@ -37,6 +38,12 @@ function NewsletterSignup({lang,onNavigate}:{lang:Language;onNavigate:(section:S
   const host=document.getElementById('kit-signup-embed');
   if(!host)return;
   setFailed(false);
+  const handleSignupSubmit=(event:Event)=>{
+   if(event.target instanceof HTMLFormElement && host.contains(event.target)){
+    trackEmailSignupSubmitted();
+   }
+  };
+  host.addEventListener('submit',handleSignupSubmit,true);
   const script=document.createElement('script');
   script.async=true;
   script.dataset.uid='a269a160e3';
@@ -44,7 +51,7 @@ function NewsletterSignup({lang,onNavigate}:{lang:Language;onNavigate:(section:S
   script.onload=()=>{setFailed(false);host.querySelector('.newsletter-loading')?.remove();};
   script.onerror=()=>setFailed(true);
   host.replaceChildren(script);
-  return()=>{script.onload=null;script.onerror=null;script.remove();};
+  return()=>{host.removeEventListener('submit',handleSignupSubmit,true);script.onload=null;script.onerror=null;script.remove();};
  },[attempt]);
  return <section className="newsletter block" aria-labelledby="newsletter-title">
   <div className="newsletter-copy">
