@@ -13,7 +13,7 @@ const redactText = (value: string) =>
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]')
     .replace(/(\bBearer\s+)[A-Za-z0-9._~+/-]+=*/gi, '$1[redacted-token]')
     .replace(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}(?:\.[A-Za-z0-9_-]*)?\b/g, '[redacted-token]')
-    .replace(/((?:access_token|refresh_token)\s*[=:]\s*["']?)[^&\s"'\x60]+/gi, '$1[redacted-token]');
+    .replace(/((?:access_token|refresh_token)["']?\s*[=:]\s*["']?)[^&\s"'\x60]+/gi, '$1[redacted-token]');
 
 const redactEvent = (value: unknown): unknown => {
   if (typeof value === 'string') return redactText(value);
