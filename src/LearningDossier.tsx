@@ -26,7 +26,7 @@ export default function LearningDossier({lessonId,lang,onBack,onNavigateLesson}:
  }),[lesson,lang]);
  const score=useMemo(()=>quizQuestions.reduce((n,q,i)=>n+(answers[i]===q.a?1:0),0),[answers,quizQuestions]);
  const answer=(i:number,v:number)=>{setAnswers(old=>({...old,[i]:v}));setSubmitted(false)};
- return <div className="page learning-dossier">
+ return <div className="page learning-dossier reveal-shimmer">
   <div className="dossier-back"><button className="quiet-button" onClick={onBack}>← {es?'Volver a la Academia':'Back to Academy'}</button><span>{lesson.id} / {lesson.track.toUpperCase()}</span></div>
   <header className="pagehead"><small>{es?'ACADEMIA / EXPEDIENTE DIDÁCTICO':'ACADEMY / LEARNING DOSSIER'} · {lesson.level.toUpperCase()}</small><h1>{translateText(lesson.title,lang)}</h1><p>{translateText(lesson.objective,lang)}</p><div className="rule"><span>{lesson.id}</span><span>{es?'DOSSIER PÚBLICO · SIN REGISTRO':'PUBLIC DOSSIER · NO ACCOUNT REQUIRED'}</span></div></header>
   <section className="learning-meta"><div><b>{lesson.minutes}′</b><small>{es?'TIEMPO ORIENTATIVO':'GUIDE TIME'}</small></div><div><b>{lesson.concepts.length}</b><small>{es?'CONCEPTOS CLAVE':'CORE CONCEPTS'}</small></div><div><b>10</b><small>{es?'PREGUNTAS':'QUESTIONS'}</small></div><div><b>{es?'ABIERTO':'OPEN'}</b><small>{es?'ACCESO PÚBLICO':'PUBLIC ACCESS'}</small></div></section>
