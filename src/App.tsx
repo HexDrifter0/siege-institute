@@ -30,6 +30,41 @@ const labels: Record<'en'|'es',Record<string,string>> = {
   en:{overview:'Overview',academy:'Academy','academy-lessons':'Lessons','academy-manuals':'Study manuals',maps:'Map library',players:'Pro settings',research:'Research',archive:'Archive',competitive:'Competitive',operations:'Operations desk','intelligence-hub':'Intelligence hub',tools:'Tools',institute:'The Institute','player-lab':'Player Lab','team-hub':'Team Hub','tactical-lab':'Tactical Lab','utility-lab':'Utility Lab','match-prep':'Match Preparation','vod-studio':'VOD Studio','performance-lab':'Performance Lab',scouting:'Player Scouting','competition-centre':'Competition Centre',legal:'Legal notice',privacy:'Privacy policy',cookies:'Cookie policy',terms:'Terms of use',contact:'Contact',mission:'Our mission','coming-soon':'Coming soon','map-detail':'Map dossier','lesson-detail':'Learning dossier',search:'Search records…',all:'All',open:'Open record',sources:'Sources and further reading',disclaimer:'Siege Institute is an independent educational and research project. It is not affiliated with, endorsed by or sponsored by Ubisoft. Rainbow Six Siege and related marks belong to their respective owners.'},
   es:{overview:'Inicio',academy:'Academia','academy-lessons':'Lecciones','academy-manuals':'Apuntes teóricos',maps:'Mapas',players:'Sensibilidad pro',research:'Investigación',archive:'Archivo',competitive:'Competición',operations:'Centro de operaciones','intelligence-hub':'Centro de inteligencia',tools:'Herramientas',institute:'El Instituto','player-lab':'Laboratorio de jugador','team-hub':'Centro de equipo','tactical-lab':'Laboratorio táctico','utility-lab':'Laboratorio de utilidad','match-prep':'Preparación de partido','vod-studio':'Estudio VOD','performance-lab':'Rendimiento',scouting:'Scouting de jugadores','competition-centre':'Centro competitivo',legal:'Aviso legal',privacy:'Privacidad',cookies:'Cookies',terms:'Condiciones de uso',contact:'Contacto',mission:'Nuestra misión','coming-soon':'Próximamente','map-detail':'Dossier del mapa','lesson-detail':'Lección / dossier formativo',search:'Buscar registros…',all:'Todos',open:'Abrir registro',sources:'Fuentes y lecturas',disclaimer:'Siege Institute es un proyecto educativo y de investigación independiente. No está afiliado, respaldado ni patrocinado por Ubisoft. Rainbow Six Siege y sus marcas pertenecen a sus respectivos titulares.'}
 };
+function NewsletterSignup({lang,onNavigate}:{lang:Language;onNavigate:(section:Section)=>void}){
+ const [attempt,setAttempt]=useState(0);
+ const [failed,setFailed]=useState(false);
+ useEffect(()=>{
+  const host=document.getElementById('kit-signup-embed');
+  if(!host)return;
+  setFailed(false);
+  const script=document.createElement('script');
+  script.async=true;
+  script.dataset.uid='a269a160e3';
+  script.src='https://siege-institute.kit.com/a269a160e3/index.js';
+  script.onload=()=>{setFailed(false);host.querySelector('.newsletter-loading')?.remove();};
+  script.onerror=()=>setFailed(true);
+  host.replaceChildren(script);
+  return()=>{script.onload=null;script.onerror=null;script.remove();};
+ },[attempt]);
+ return <section className="newsletter block" aria-labelledby="newsletter-title">
+  <div className="newsletter-copy">
+   <small>{lang==='es'?'ACTUALIZACIONES DEL INSTITUTO':'INSTITUTE UPDATES'}</small>
+   <h2 id="newsletter-title">{lang==='es'?'Mejora tu juego, también fuera de partida.':'Keep improving between matches.'}</h2>
+   <p>{lang==='es'?'Recibe novedades de Siege Institute, consejos prácticos y recursos para seguir progresando.':'Get Siege Institute news, practical tips and learning resources to keep progressing.'}</p>
+  </div>
+  <div className="newsletter-form">
+   <div id="kit-signup-embed" className="kit-embed" aria-label={lang==='es'?'Formulario de suscripción por email':'Email subscription form'}>
+    <p className="newsletter-loading" role="status">{lang==='es'?'Cargando formulario seguro…':'Loading secure signup form…'}</p>
+   </div>
+   {failed&&<div className="newsletter-fallback" role="status">
+    <p>{lang==='es'?'No se ha podido cargar el formulario de Kit. Comprueba tu conexión e inténtalo de nuevo.':'The Kit form could not be loaded. Check your connection and try again.'}</p>
+    <button type="button" className="newsletter-retry" onClick={()=>setAttempt(value=>value+1)}>{lang==='es'?'Volver a intentar':'Try again'}</button>
+   </div>}
+   <p className="newsletter-privacy">{lang==='es'?'Al suscribirte, aceptas recibir comunicaciones por email. Puedes darte de baja cuando quieras.':'By subscribing, you agree to receive email updates. You can unsubscribe at any time.'} <button type="button" className="newsletter-privacy-link" onClick={()=>onNavigate('privacy')}>{lang==='es'?'Lee nuestra política de privacidad.':'Read our privacy policy.'}</button></p>
+   <p className="newsletter-provider">{lang==='es'?'La gestión de los datos y el envío de emails los realiza Kit (ConvertKit).':'Email signup and subscriber data are managed by Kit (ConvertKit).'}</p>
+  </div>
+ </section>;
+}
 function Footer({t,lang,onNavigate}:{t:Record<string,string>;lang:Language;onNavigate:(section:Section)=>void}){return <>{localizeTree(<footer className="footer"><div className="footer-identity"><img className="crest" src={crestSrc} alt="" aria-hidden="true"/><b>SIEGE INSTITUTE</b></div><p>{t.disclaimer}</p><nav className="footer-legal" aria-label={lang==='es'?'Información legal':'Legal information'}><small>{lang==='es'?'INFORMACIÓN':'INFORMATION'}</small><button onClick={()=>onNavigate('legal')}>{lang==='es'?'Aviso legal':'Legal notice'}</button><button onClick={()=>onNavigate('privacy')}>{lang==='es'?'Política de privacidad':'Privacy policy'}</button><button onClick={()=>onNavigate('cookies')}>{lang==='es'?'Política de cookies':'Cookie policy'}</button><button onClick={()=>onNavigate('terms')}>{lang==='es'?'Condiciones de uso':'Terms of use'}</button><button onClick={()=>onNavigate('contact')}>{lang==='es'?'Contacto':'Contact'}</button></nav><small className="footer-copyright">© {new Date().getFullYear()} · {lang==='es'?'PROYECTO INDEPENDIENTE · PLATAFORMA INDEPENDIENTE DE CONOCIMIENTO COMPETITIVO':'INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM'}</small></footer>,lang)}</>}
 function PageHead({code,section,title,sub}:{code:string;section:string;title:string;sub:string}){return <header className="pagehead"><small>{section.split(' / ')[0]}</small><h1>{title}</h1><p>{sub}</p><div className="rule"><span>SI / {code}</span><span>SIEGE INSTITUTE · DEC 2026 · 0.3</span></div></header>}
 function Notice({children}:{children:ReactNode}){return <aside className="notice"><b>i</b><span>{children}</span></aside>}
@@ -161,7 +196,7 @@ function AppContent(){
     <section className="block"><small>PLAYER DEVELOPMENT</small><h2>A progression built around mastery.</h2><p className="muted">Internal learning stages, not official Ubisoft ranks or certifications.</p><div className="levels">{levels.map((l,i)=><div className="level-step" key={l[0]}><small>0{i+1}</small><b>{l[0]}</b><span>{l[1]}</span></div>)}</div></section>
     <section className="evidence"><div><small>RESEARCH INTEGRITY</small><h2>Confidence is visible.</h2><p>We distinguish verified documentation, direct observation and hypotheses. Every claim should carry context.</p></div><div><p>● <b>Verified</b><small>REPEATABLE / SOURCED</small></p><p>● <b>Observed</b><small>MATCH / FIELD NOTES</small></p><p>● <b>Experimental</b><small>HYPOTHESIS / TEST</small></p></div></section>
     <section className="block"><small>Quick access</small><h2>Jump straight in.</h2><div className="cards">{[['MAPS',`${maps.length} catalogue entries`,'Map library with tactical dossiers, site planning and operator references.','maps'],['TOOLS','Sensitivity calculator','Compare normalized hip-fire sensitivity without treating it as a recommendation.','tools'],['LEARNING',`${lessons.length} structured lessons`,'Objectives, concepts, exercises and knowledge checks with personal completion tracking.','academy']].map(x=><article key={x[0]}><small>{x[0]}</small><h3>{x[1]}</h3><p>{x[2]}</p><button className="textlink" onClick={()=>go(x[3] as Section)}>OPEN →</button></article>)}</div></section>
-    <Footer t={t} lang={lang} onNavigate={go}/>
+    <NewsletterSignup lang={lang} onNavigate={go}/><Footer t={t} lang={lang} onNavigate={go}/>
    </div>}
 
    {['academy','academy-lessons','academy-manuals'].includes(page)&&<div className="page"><PageHead code="01" section={lang==='es'?'ACADEMIA / PLAN DE ESTUDIOS':'ACADEMY / LEARNING SYSTEM'} title={page==='academy-manuals'?(lang==='es'?'Apuntes teóricos':'Study manuals'):page==='academy-lessons'?(lang==='es'?'Lecciones y cursos':'Lessons and courses'):(lang==='es'?'Aprende. Practica. Demuestra.':'Learn. Practise. Demonstrate.')} sub={lang==='es'?'Itinerarios, lecciones, documentos de estudio, ejercicios y evaluaciones.':'Learning paths, lessons, study documents, drills and assessments.'}/><PlayerOnboarding lang={lang}/><AcademyPlatform lang={lang} onOpenLesson={openLessonDossier} initialTab={page==='academy-manuals'?'manuals':page==='academy-lessons'?'lessons':'paths'}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
