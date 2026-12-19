@@ -38,7 +38,17 @@ if (import.meta.env.PROD) {
       'https://8d7f2900c1cd085e1528e0143cd01c4a@o4512630790356992.ingest.de.sentry.io/4512630793699408',
     environment: import.meta.env.MODE,
     tracesSampleRate: 0.1,
-    sendDefaultPii: false,
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: { request: false, response: false },
+      httpBodies: [],
+      urlQueryParams: false,
+      genAI: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      queues: false,
+      graphQL: { document: false, variables: false },
+    },
     beforeSend: (event) => redactEvent(event) as typeof event,
   });
 
