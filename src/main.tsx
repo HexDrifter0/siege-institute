@@ -54,7 +54,9 @@ if (import.meta.env.PROD) {
 }
 
 const errorFallback = () => {
-  const isSpanish = document.documentElement.lang === 'es';
+  const isSpanish =
+    document.documentElement.lang === 'es' ||
+    window.location.pathname.startsWith('/siege-institute/es/');
   return (
     <main
       role="alert"
