@@ -41,7 +41,7 @@ function NewsletterSignup({lang}:{lang:Language}){
   script.async=true;
   script.dataset.uid='a269a160e3';
   script.src='https://siege-institute.kit.com/a269a160e3/index.js';
-  script.onload=()=>setFailed(false);
+  script.onload=()=>{setFailed(false);host.querySelector('.newsletter-loading')?.remove();};
   script.onerror=()=>setFailed(true);
   host.replaceChildren(script);
   return()=>{script.onload=null;script.onerror=null;script.remove();};
@@ -197,7 +197,7 @@ function AppContent(){
     <section className="block"><small>PLAYER DEVELOPMENT</small><h2>A progression built around mastery.</h2><p className="muted">Internal learning stages, not official Ubisoft ranks or certifications.</p><div className="levels">{levels.map((l,i)=><div className="level-step" key={l[0]}><small>0{i+1}</small><b>{l[0]}</b><span>{l[1]}</span></div>)}</div></section>
     <section className="evidence"><div><small>RESEARCH INTEGRITY</small><h2>Confidence is visible.</h2><p>We distinguish verified documentation, direct observation and hypotheses. Every claim should carry context.</p></div><div><p>● <b>Verified</b><small>REPEATABLE / SOURCED</small></p><p>● <b>Observed</b><small>MATCH / FIELD NOTES</small></p><p>● <b>Experimental</b><small>HYPOTHESIS / TEST</small></p></div></section>
     <section className="block"><small>Quick access</small><h2>Jump straight in.</h2><div className="cards">{[['MAPS',`${maps.length} catalogue entries`,'Map library with tactical dossiers, site planning and operator references.','maps'],['TOOLS','Sensitivity calculator','Compare normalized hip-fire sensitivity without treating it as a recommendation.','tools'],['LEARNING',`${lessons.length} structured lessons`,'Objectives, concepts, exercises and knowledge checks with personal completion tracking.','academy']].map(x=><article key={x[0]}><small>{x[0]}</small><h3>{x[1]}</h3><p>{x[2]}</p><button className="textlink" onClick={()=>go(x[3] as Section)}>OPEN →</button></article>)}</div></section>
-    <Footer t={t} lang={lang} onNavigate={go}/>
+    <NewsletterSignup lang={lang}/><Footer t={t} lang={lang} onNavigate={go}/>
    </div>}
 
    {['academy','academy-lessons','academy-manuals'].includes(page)&&<div className="page"><PageHead code="01" section={lang==='es'?'ACADEMIA / PLAN DE ESTUDIOS':'ACADEMY / LEARNING SYSTEM'} title={page==='academy-manuals'?(lang==='es'?'Apuntes teóricos':'Study manuals'):page==='academy-lessons'?(lang==='es'?'Lecciones y cursos':'Lessons and courses'):(lang==='es'?'Aprende. Practica. Demuestra.':'Learn. Practise. Demonstrate.')} sub={lang==='es'?'Itinerarios, lecciones, documentos de estudio, ejercicios y evaluaciones.':'Learning paths, lessons, study documents, drills and assessments.'}/><PlayerOnboarding lang={lang}/><AcademyPlatform lang={lang} onOpenLesson={openLessonDossier} initialTab={page==='academy-manuals'?'manuals':page==='academy-lessons'?'lessons':'paths'}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
@@ -249,7 +249,7 @@ function AppContent(){
     <section className="block mission"><small>GOVERNANCE PRINCIPLES</small><div><h2>One standard across every division.</h2><p>Our credibility depends on being precise about what we know, transparent about what we do not, and accountable for how we operate.</p></div></section>
     <div className="cards institute-principles">{[['Editorial integrity','Source claims, identify uncertainty, version findings and correct errors openly.'],['Competitive integrity','Reject cheating, match manipulation, harassment, doxxing and fabricated credentials.'],['Privacy by design','Collect the minimum data needed. Do not introduce accounts, tracking or payments without a documented need and review.'],['Accessibility','Design for keyboard use, readable contrast, responsive layouts and assistive technologies.'],['Intellectual property','Use original or properly licensed content. Attribute sources and respect third-party rights.'],['Independence','Remain clear that this is an independent educational project, not an official Ubisoft programme.']] .map((g,i)=><button className="institute-principle" key={g[0]} onClick={()=>go(i===0?'research':i===1?'competitive':i===2?'privacy':i===3?'contact':i===4?'archive':'overview')}><small>0{i+1} / GOVERNANCE ↗</small><h3>{g[0]}</h3><p>{g[1]}</p><b>{lang==='es'?'CONSULTAR ESTÁNDAR':'READ STANDARD'} →</b></button>)}</div>
     <section className="block"><small>DIVISION MAP</small><div className="division">{divisions.map((d,i)=><button key={d[0]} onClick={()=>go((['academy','research','maps','players','competitive','institute'][i]||'overview') as Section)}><small>{d[0]}</small><b>{d[1]}</b><span>{d[2]}</span><em>↗</em></button>)}</div></section>
-    <Notice>Legal checklists are planning documents, not legal advice or proof of compliance. Professional review is required before collecting personal data, serving minors, taking payments or operating in additional jurisdictions.</Notice><NewsletterSignup lang={lang}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
+    <Notice>Legal checklists are planning documents, not legal advice or proof of compliance. Professional review is required before collecting personal data, serving minors, taking payments or operating in additional jurisdictions.</Notice><Footer t={t} lang={lang} onNavigate={go}/></div>}
   </main>
  </div>,lang)}</>;
 }
