@@ -1,0 +1,46 @@
+/* Microinteractions (Dec 2026): tab pill glide, search expand, skeleton handoff, origin-aware menu. */
+
+/* 1. Tab pill glide */
+.floor-tabs,.site-tabs,.side-tabs,.lang-switch,.nav-group-items{position:relative;isolation:isolate}
+.gp-on::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:var(--gp-t);left:var(--gp-l);right:var(--gp-r);bottom:var(--gp-b);border:1px solid var(--signal);border-radius:5px;background:rgba(185,154,97,.15);box-shadow:0 0 18px rgba(185,154,97,.14)}
+.gp-on[data-gp-dir="fwd"]::before{transition:right .24s cubic-bezier(.3,.9,.3,1),bottom .24s cubic-bezier(.3,.9,.3,1),left .42s cubic-bezier(.5,0,.2,1) .04s,top .42s cubic-bezier(.5,0,.2,1) .04s}
+.gp-on[data-gp-dir="back"]::before{transition:left .24s cubic-bezier(.3,.9,.3,1),top .24s cubic-bezier(.3,.9,.3,1),right .42s cubic-bezier(.5,0,.2,1) .04s,bottom .42s cubic-bezier(.5,0,.2,1) .04s}
+.gp-on>button.active,.gp-on>button[aria-selected="true"]{background:transparent!important;border-color:transparent!important}
+.nav-group-items.gp-on::before{border:0;border-radius:6px;background:linear-gradient(90deg,rgba(185,154,97,.2),rgba(124,142,112,.04));box-shadow:inset 2px 0 var(--signal)}
+.nav-group-items.gp-on a[aria-current="page"]{background:transparent!important;box-shadow:none!important}
+/* language switch: one button, two segments */
+.side-language-toggle.lang-switch{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:3px;text-align:center}
+.lang-switch>span{padding:8px 6px;border-radius:4px;color:#9aa39b;transition:color .25s ease}
+.lang-switch>span.active{color:#f2e4bf}
+.lang-switch.gp-on::before{border-radius:4px}
+
+/* 2. Search expand: icon slides aside, field widens on focus */
+.home-search-field{position:relative;max-width:360px;transition:max-width .45s cubic-bezier(.2,.8,.2,1)}
+.home-search:focus-within .home-search-field{max-width:460px}
+.home-search-field svg{position:absolute;left:13px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:#f5b43c;opacity:.85;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+.home-search .home-search-field input{padding-left:42px;transition:padding .45s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .3s ease}
+.home-search:focus-within .home-search-field svg{transform:translateY(-50%) translateX(-4px) rotate(-12deg) scale(.9);opacity:1}
+.home-search:focus-within .home-search-field input{padding-left:38px;border-color:#f5b43c;box-shadow:0 0 0 4px rgba(245,180,60,.12)}
+.home-search-results{transform-origin:top center;animation:searchDrop .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes searchDrop{from{opacity:0;transform:translateY(-6px) scaleY(.96)}to{opacity:1;transform:none}}
+
+/* 3. Skeleton handoff: the shimmer itself reveals the dossier (content is in the DOM from the start) */
+.reveal-shimmer{position:relative;animation:pageEnter .62s cubic-bezier(.2,.8,.2,1) both,shimmerReveal .8s cubic-bezier(.4,0,.2,1) both}
+.reveal-shimmer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(245,225,170,.14) 50%,transparent 65%);background-size:250% 100%;animation:shimmerBand .8s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes shimmerReveal{0%{-webkit-mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.18) 50%,transparent 60%);mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.18) 50%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}99%{-webkit-mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.18) 50%,transparent 60%);mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.18) 50%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-position:0 0;mask-position:0 0}100%{-webkit-mask-image:none;mask-image:none}}
+@keyframes shimmerBand{from{background-position:100% 0;opacity:1}to{background-position:0 0;opacity:0}}
+
+/* 4. Origin-aware mobile menu: grows from the button you tapped */
+@media(max-width:700px){
+  .sidebar{transform:none!important;clip-path:circle(0px at var(--menu-ox,92%) var(--menu-oy,30px));transition:clip-path .3s cubic-bezier(.4,0,.2,1),visibility 0s linear .3s!important}
+  .sidebar.open{clip-path:circle(150vmax at var(--menu-ox,92%) var(--menu-oy,30px));transition:clip-path .45s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .gp-on::before,.gp-on[data-gp-dir]::before{transition:none!important}
+  .home-search-field,.home-search-field svg,.home-search .home-search-field input{transition:none!important}
+  .home-search-results{animation:none}
+  .reveal-shimmer{animation:none}
+  .reveal-shimmer::after{display:none}
+  .sidebar,.sidebar.open{transition:none!important}
+}

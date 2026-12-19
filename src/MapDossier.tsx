@@ -117,7 +117,7 @@ export default function MapDossier({ map, lang, onBack }: Props) {
   const floorToken = floor === 'B' ? 'b' : floor === 'Roof' ? 'r' : floor === '2F' ? '2' : '1';
   const externalMapUrl = 'https://r6maps.org/#' + mapSlug + '/' + floorToken + '/bomb';
 
-  return <div className="page map-dossier-page">
+  return <div className="page map-dossier-page reveal-shimmer">
     <div className="map-dossier-top">
       <button className="quiet-button" onClick={onBack}>← {lang === 'es' ? 'VOLVER A MAPAS' : 'BACK TO MAP LIBRARY'}</button>
       <span>{title} / {mapLabel(map.group, lang).toUpperCase()}</span>

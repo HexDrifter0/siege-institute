@@ -17,9 +17,9 @@ export default function HomeSearch({ lang, onOpenMap }: { lang: 'en' | 'es'; onO
   const side = (s: 'Attack' | 'Defence') => es ? (s === 'Attack' ? 'ataque' : 'defensa') : (s === 'Attack' ? 'attack' : 'defence');
   return <div className="home-search" role="search">
     <label htmlFor="home-search-input">{es ? 'Busca un mapa u operador' : 'Search a map or operator'}</label>
-    <input id="home-search-input" type="search" autoComplete="off" value={q} placeholder={es ? 'Ej. Clubhouse, Thermite…' : 'e.g. Clubhouse, Thermite…'}
+    <div className="home-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="home-search-input" type="search" autoComplete="off" value={q} placeholder={es ? 'Ej. Clubhouse, Thermite…' : 'e.g. Clubhouse, Thermite…'}
       role="combobox" aria-expanded={hits.length > 0} aria-controls="home-search-results" aria-activedescendant={hits.length ? `home-hit-${active}` : undefined}
-      onChange={e => { setQ(e.target.value); setActive(0); }} onKeyDown={onKey} />
+      onChange={e => { setQ(e.target.value); setActive(0); }} onKeyDown={onKey} /></div>
     {q.trim().length >= 2 && <ul id="home-search-results" role="listbox" className="home-search-results">
       {hits.length ? hits.map((h, i) => <li key={h.kind + h.name + h.map + i} id={`home-hit-${i}`} role="option" aria-selected={i === active}
         className={i === active ? 'active' : ''} onMouseEnter={() => setActive(i)} onMouseDown={e => { e.preventDefault(); open(i); }}>
