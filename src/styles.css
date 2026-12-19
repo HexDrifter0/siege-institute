@@ -961,3 +961,6 @@ body{background:#10171b!important;color:#edf2eb}
 .filter-chip:hover,.filter-chip:focus-visible{border-color:rgba(214,196,160,.75)}
 .filter-chip-x{opacity:.7;font-size:1.1em;line-height:1}
 .filter-chip-clear{background:transparent;border-style:dashed}
+
+/* AI-look audit: decorative hero dots and core stay still; pulsing is reserved for real status. */
+.point-a,.point-b,.point-c,.radar-core{animation:none!important}
