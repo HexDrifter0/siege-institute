@@ -30,6 +30,42 @@ const labels: Record<'en'|'es',Record<string,string>> = {
   en:{overview:'Overview',academy:'Academy','academy-lessons':'Lessons','academy-manuals':'Study manuals',maps:'Map library',players:'Pro settings',research:'Research',archive:'Archive',competitive:'Competitive',operations:'Operations desk','intelligence-hub':'Intelligence hub',tools:'Tools',institute:'The Institute','player-lab':'Player Lab','team-hub':'Team Hub','tactical-lab':'Tactical Lab','utility-lab':'Utility Lab','match-prep':'Match Preparation','vod-studio':'VOD Studio','performance-lab':'Performance Lab',scouting:'Player Scouting','competition-centre':'Competition Centre',legal:'Legal notice',privacy:'Privacy policy',cookies:'Cookie policy',terms:'Terms of use',contact:'Contact',mission:'Our mission','coming-soon':'Coming soon','map-detail':'Map dossier','lesson-detail':'Learning dossier',search:'Search records…',all:'All',open:'Open record',sources:'Sources and further reading',disclaimer:'Siege Institute is an independent educational and research project. It is not affiliated with, endorsed by or sponsored by Ubisoft. Rainbow Six Siege and related marks belong to their respective owners.'},
   es:{overview:'Inicio',academy:'Academia','academy-lessons':'Lecciones','academy-manuals':'Apuntes teóricos',maps:'Mapas',players:'Sensibilidad pro',research:'Investigación',archive:'Archivo',competitive:'Competición',operations:'Centro de operaciones','intelligence-hub':'Centro de inteligencia',tools:'Herramientas',institute:'El Instituto','player-lab':'Laboratorio de jugador','team-hub':'Centro de equipo','tactical-lab':'Laboratorio táctico','utility-lab':'Laboratorio de utilidad','match-prep':'Preparación de partido','vod-studio':'Estudio VOD','performance-lab':'Rendimiento',scouting:'Scouting de jugadores','competition-centre':'Centro competitivo',legal:'Aviso legal',privacy:'Privacidad',cookies:'Cookies',terms:'Condiciones de uso',contact:'Contacto',mission:'Nuestra misión','coming-soon':'Próximamente','map-detail':'Dossier del mapa','lesson-detail':'Lección / dossier formativo',search:'Buscar registros…',all:'Todos',open:'Abrir registro',sources:'Fuentes y lecturas',disclaimer:'Siege Institute es un proyecto educativo y de investigación independiente. No está afiliado, respaldado ni patrocinado por Ubisoft. Rainbow Six Siege y sus marcas pertenecen a sus respectivos titulares.'}
 };
+function NewsletterSignup({lang}:{lang:Language}){
+ const [attempt,setAttempt]=useState(0);
+ const [failed,setFailed]=useState(false);
+ useEffect(()=>{
+  const host=document.getElementById('kit-signup-embed');
+  if(!host)return;
+  setFailed(false);
+  const script=document.createElement('script');
+  script.async=true;
+  script.dataset.uid='a269a160e3';
+  script.src='https://siege-institute.kit.com/a269a160e3/index.js';
+  script.onload=()=>setFailed(false);
+  script.onerror=()=>setFailed(true);
+  host.replaceChildren(script);
+  return()=>{script.onload=null;script.onerror=null;script.remove();};
+ },[attempt]);
+ const privacyUrl=lang==='es'?'/siege-institute/es/privacy-policy/':'/siege-institute/privacy-policy/';
+ return <section className="newsletter block" aria-labelledby="newsletter-title">
+  <div className="newsletter-copy">
+   <small>{lang==='es'?'ACTUALIZACIONES DEL INSTITUTO':'INSTITUTE UPDATES'}</small>
+   <h2 id="newsletter-title">{lang==='es'?'Mejora tu juego, también fuera de partida.':'Keep improving between matches.'}</h2>
+   <p>{lang==='es'?'Recibe novedades de Siege Institute, consejos prácticos y recursos para seguir progresando.':'Get Siege Institute news, practical tips and learning resources to keep progressing.'}</p>
+  </div>
+  <div className="newsletter-form">
+   <div id="kit-signup-embed" className="kit-embed" aria-label={lang==='es'?'Formulario de suscripción por email':'Email subscription form'}>
+    <p className="newsletter-loading" role="status">{lang==='es'?'Cargando formulario seguro…':'Loading secure signup form…'}</p>
+   </div>
+   {failed&&<div className="newsletter-fallback" role="status">
+    <p>{lang==='es'?'No se ha podido cargar el formulario de Kit. Comprueba tu conexión e inténtalo de nuevo.':'The Kit form could not be loaded. Check your connection and try again.'}</p>
+    <button type="button" className="newsletter-retry" onClick={()=>setAttempt(value=>value+1)}>{lang==='es'?'Volver a intentar':'Try again'}</button>
+   </div>}
+   <p className="newsletter-privacy">{lang==='es'?'Al suscribirte, aceptas recibir comunicaciones por email. Puedes darte de baja cuando quieras.':'By subscribing, you agree to receive email updates. You can unsubscribe at any time.'} <a href={privacyUrl}>{lang==='es'?'Lee nuestra política de privacidad.':'Read our privacy policy.'}</a></p>
+   <p className="newsletter-provider">{lang==='es'?'La gestión de los datos y el envío de emails los realiza Kit (ConvertKit).':'Email signup and subscriber data are managed by Kit (ConvertKit).'}</p>
+  </div>
+ </section>;
+}
 function Footer({t,lang,onNavigate}:{t:Record<string,string>;lang:Language;onNavigate:(section:Section)=>void}){return <>{localizeTree(<footer className="footer"><div className="footer-identity"><img className="crest" src={crestSrc} alt="" aria-hidden="true"/><b>SIEGE INSTITUTE</b></div><p>{t.disclaimer}</p><nav className="footer-legal" aria-label={lang==='es'?'Información legal':'Legal information'}><small>{lang==='es'?'INFORMACIÓN':'INFORMATION'}</small><button onClick={()=>onNavigate('legal')}>{lang==='es'?'Aviso legal':'Legal notice'}</button><button onClick={()=>onNavigate('privacy')}>{lang==='es'?'Política de privacidad':'Privacy policy'}</button><button onClick={()=>onNavigate('cookies')}>{lang==='es'?'Política de cookies':'Cookie policy'}</button><button onClick={()=>onNavigate('terms')}>{lang==='es'?'Condiciones de uso':'Terms of use'}</button><button onClick={()=>onNavigate('contact')}>{lang==='es'?'Contacto':'Contact'}</button></nav><small className="footer-copyright">© {new Date().getFullYear()} · {lang==='es'?'PROYECTO INDEPENDIENTE · PLATAFORMA INDEPENDIENTE DE CONOCIMIENTO COMPETITIVO':'INDEPENDENT PROJECT · INDEPENDENT COMPETITIVE KNOWLEDGE PLATFORM'}</small></footer>,lang)}</>}
 function PageHead({code,section,title,sub}:{code:string;section:string;title:string;sub:string}){return <header className="pagehead"><small>{section.split(' / ')[0]}</small><h1>{title}</h1><p>{sub}</p><div className="rule"><span>SI / {code}</span><span>SIEGE INSTITUTE · DEC 2026 · 0.3</span></div></header>}
 function Notice({children}:{children:ReactNode}){return <aside className="notice"><b>i</b><span>{children}</span></aside>}
@@ -213,7 +249,7 @@ function AppContent(){
     <section className="block mission"><small>GOVERNANCE PRINCIPLES</small><div><h2>One standard across every division.</h2><p>Our credibility depends on being precise about what we know, transparent about what we do not, and accountable for how we operate.</p></div></section>
     <div className="cards institute-principles">{[['Editorial integrity','Source claims, identify uncertainty, version findings and correct errors openly.'],['Competitive integrity','Reject cheating, match manipulation, harassment, doxxing and fabricated credentials.'],['Privacy by design','Collect the minimum data needed. Do not introduce accounts, tracking or payments without a documented need and review.'],['Accessibility','Design for keyboard use, readable contrast, responsive layouts and assistive technologies.'],['Intellectual property','Use original or properly licensed content. Attribute sources and respect third-party rights.'],['Independence','Remain clear that this is an independent educational project, not an official Ubisoft programme.']] .map((g,i)=><button className="institute-principle" key={g[0]} onClick={()=>go(i===0?'research':i===1?'competitive':i===2?'privacy':i===3?'contact':i===4?'archive':'overview')}><small>0{i+1} / GOVERNANCE ↗</small><h3>{g[0]}</h3><p>{g[1]}</p><b>{lang==='es'?'CONSULTAR ESTÁNDAR':'READ STANDARD'} →</b></button>)}</div>
     <section className="block"><small>DIVISION MAP</small><div className="division">{divisions.map((d,i)=><button key={d[0]} onClick={()=>go((['academy','research','maps','players','competitive','institute'][i]||'overview') as Section)}><small>{d[0]}</small><b>{d[1]}</b><span>{d[2]}</span><em>↗</em></button>)}</div></section>
-    <Notice>Legal checklists are planning documents, not legal advice or proof of compliance. Professional review is required before collecting personal data, serving minors, taking payments or operating in additional jurisdictions.</Notice><Footer t={t} lang={lang} onNavigate={go}/></div>}
+    <Notice>Legal checklists are planning documents, not legal advice or proof of compliance. Professional review is required before collecting personal data, serving minors, taking payments or operating in additional jurisdictions.</Notice><NewsletterSignup lang={lang}/><Footer t={t} lang={lang} onNavigate={go}/></div>}
   </main>
  </div>,lang)}</>;
 }
