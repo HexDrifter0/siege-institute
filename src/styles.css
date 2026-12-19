@@ -980,6 +980,7 @@ body{background:#10171b!important;color:#edf2eb}
 .newsletter-retry{border:1px solid var(--signal);background:transparent;color:var(--signal);padding:9px 12px;font-size:11px}
 .newsletter-privacy{margin:18px 0 7px}
 .newsletter-privacy a{color:var(--signal);text-underline-offset:3px}
+.newsletter-privacy-link{border:0;background:none;padding:0;color:var(--signal);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .newsletter-provider{margin:0;color:#82918a}
 @media(max-width:700px){.newsletter{grid-template-columns:1fr;gap:22px;padding:48px 0}.newsletter-form{padding:17px}.kit-embed{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.newsletter *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
