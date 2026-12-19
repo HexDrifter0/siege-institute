@@ -219,3 +219,10 @@ html{background:var(--bg)!important}
   .page :where(article,[class*="card"],[class*="panel"]):not(.match-card){border-radius:26px}
   .home-search-results{--r:16px}
 }
+
+/* Alignment: sidebar content sits on two vertical lines. Line 1 (the sidebar's inner edge):
+   crest, "Menu", group headers, the subgroup rail, language, sign-in and footer.
+   Line 2: every nav item's text. */
+.sidebar>.brand{padding-left:0!important;padding-right:0!important;margin-left:0!important}
+.nav-group-toggle{padding-left:0!important;padding-right:0!important}
+.nav-subgroup{margin-left:0!important}
