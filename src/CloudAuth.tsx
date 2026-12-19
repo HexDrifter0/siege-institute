@@ -2,7 +2,9 @@ import { createPortal } from 'react-dom';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type FormEvent, type ReactNode, type SetStateAction } from 'react';
 import { createClient, type Session } from '@supabase/supabase-js';
 import { migrateLegacyWorkspace } from './legacyMigration';
-import { applyWorkspaceUpdate, createDebouncedSave } from './workspaceSync';
+import { applyWorkspaceUpdate, clearGuestWorkspace, createDebouncedSave, mergeGuestIntoCloud, readGuestWorkspace, writeGuestWorkspace } from './workspaceSync';
+
+const safeStorage = () => { try { return typeof window !== 'undefined' ? window.localStorage : undefined; } catch { return undefined; } };
 
 type WorkspaceSave = { userId: string; accessToken: string; workspace: Record<string, unknown> };
 
@@ -18,7 +20,7 @@ type CloudContextValue = {
   workspaceReady: boolean;
   workspace: Record<string, unknown>;
   syncError: string;
-  updateWorkspaceValue: (key: string, value: SetStateAction<unknown>) => void;
+  updateWorkspaceValue: (key: string, value: SetStateAction<unknown>, fallback?: unknown) => void;
   flushPendingSave: () => Promise<void>;
 };
 
@@ -111,8 +113,10 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const user = session?.user;
     if (!supabase || !user) {
-      workspaceRef.current = {};
-      setWorkspace({});
+      // Guest mode: progress lives in this browser until the player signs in.
+      const guest = readGuestWorkspace(safeStorage());
+      workspaceRef.current = guest;
+      setWorkspace(guest);
       setWorkspaceReady(true);
       return;
     }
@@ -155,7 +159,28 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
           if (error) throw error;
         }
       });
+      let finalWorkspace = result.workspace;
+      let guestError = '';
+      const guest = readGuestWorkspace(safeStorage());
+      if (Object.keys(guest).length) {
+        const { merged, changed } = mergeGuestIntoCloud(result.workspace, guest);
+        try {
+          if (changed) {
+            const { error } = await supabase.from('user_workspace').upsert({
+              user_id: user.id, workspace: merged, updated_at: new Date().toISOString()
+            }, { onConflict: 'user_id' });
+            if (error) throw error;
+          }
+          finalWorkspace = merged;
+          clearGuestWorkspace(safeStorage());
+        } catch (error) {
+          // Keep the guest copy so nothing is lost; retry on next sign-in.
+          guestError = error instanceof Error ? error.message : 'Guest progress could not be synced.';
+        }
+      }
       if (active) {
+        result.workspace = finalWorkspace;
+        if (guestError) result.syncError = [result.syncError, guestError].filter(Boolean).join(' / ');
         workspaceRef.current = result.workspace;
         setWorkspace(result.workspace);
         setSyncError(result.syncError);
@@ -170,16 +195,19 @@ export function AuthWorkspaceProvider({ children }: { children: ReactNode }) {
     return () => { active = false; };
   }, [session?.user.id]);
 
-  const updateWorkspaceValue = useCallback((key: string, value: SetStateAction<unknown>) => {
+  const updateWorkspaceValue = useCallback((key: string, value: SetStateAction<unknown>, fallback?: unknown) => {
     if (!session?.user) {
-      setSyncError('Sign in to save changes to your cloud workspace.');
+      const next = applyWorkspaceUpdate(workspaceRef.current, key, value, fallback);
+      workspaceRef.current = next;
+      setWorkspace(next);
+      if (!writeGuestWorkspace(safeStorage(), next)) setSyncError('This browser blocked local storage; progress will be lost when you close the tab. / Este navegador bloquea el almacenamiento local.');
       return;
     }
     if (!workspaceReady) {
       setSyncError('Your workspace is still loading. Please try saving again.');
       return;
     }
-    const next = applyWorkspaceUpdate(workspaceRef.current, key, value);
+    const next = applyWorkspaceUpdate(workspaceRef.current, key, value, fallback);
     workspaceRef.current = next;
     setWorkspace(next);
     saveDebouncer.current.schedule({ userId: session.user.id, accessToken: session.access_token, workspace: next });
@@ -211,14 +239,14 @@ function useCloudContext() {
 }
 
 export function useWorkspaceState<T>(key: string, fallback: T | (() => T)): [T, Dispatch<SetStateAction<T>>] {
-  const { session, workspace, workspaceReady, updateWorkspaceValue } = useCloudContext();
+  const { workspace, workspaceReady, updateWorkspaceValue } = useCloudContext();
   const defaultValue = typeof fallback === 'function' ? (fallback as () => T)() : fallback;
-  const value = session && workspaceReady && Object.prototype.hasOwnProperty.call(workspace, key)
+  const value = workspaceReady && Object.prototype.hasOwnProperty.call(workspace, key)
     ? workspace[key] as T
     : defaultValue;
 
   const setValue: Dispatch<SetStateAction<T>> = (nextValue) => {
-    updateWorkspaceValue(key, nextValue);
+    updateWorkspaceValue(key, nextValue as SetStateAction<unknown>, defaultValue);
   };
   return [value, setValue];
 }
@@ -372,7 +400,7 @@ export function AccountControl({ lang }: { lang: 'en' | 'es' }) {
           {syncError && <p className="account-error">{syncError}</p>}
           <button className="account-action" type="button" onClick={signOut} disabled={busy}>{busy ? '…' : (es ? 'Cerrar sesión' : 'Sign out')}</button>
         </> : <>
-          <p className="account-copy">{es ? 'El contenido público sigue abierto. Inicia sesión para guardar tu progreso y tus espacios personales en la nube.' : 'Public content stays open. Sign in to save your progress and personal workspaces to the cloud.'}</p>
+          <p className="account-copy">{es ? 'Todo funciona sin cuenta: tu progreso se guarda en este navegador. Inicia sesión para pasarlo a la nube y usarlo en otros dispositivos.' : 'Everything works without an account: your progress is saved in this browser. Sign in to move it to the cloud and use it on other devices.'}</p>
           <div className="account-provider-grid">
             <button className="account-action account-google" type="button" onClick={signInGoogle} disabled={!supabase || busy}><span className="provider-g" aria-hidden="true">G</span>{es ? 'Continuar con Google' : 'Continue with Google'}</button>
           </div>

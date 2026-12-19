@@ -161,3 +161,31 @@ html{background:var(--bg)!important}
 .page :where(input,select,textarea){background:var(--surface)!important;border:1px solid var(--edge)!important;border-radius:10px!important;color:var(--text)!important}
 .page :where(input,select,textarea):focus{outline:2px solid var(--gold)!important;outline-offset:1px}
 .side-utilities button{text-transform:none!important}
+
+/* Homepage map/operator search */
+.home-search{position:relative;margin-top:22px;max-width:460px}
+.home-search label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.home-search input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(245,180,60,.35);background:rgba(0,0,0,.45);color:inherit;font-size:16px}
+.home-search input:focus{outline:2px solid #f5b43c;outline-offset:2px}
+.home-search-results{position:absolute;z-index:20;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;border-radius:10px;background:#0d0b09;border:1px solid rgba(245,180,60,.3);box-shadow:0 12px 30px #000a}
+.home-search-results li{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:7px;cursor:pointer}
+.home-search-results li.active{background:linear-gradient(90deg,rgba(245,180,60,.18),rgba(234,88,12,.12))}
+.home-search-results li small{opacity:.7}
+.home-search-results li.empty{cursor:default;opacity:.7}
+
+/* Callout schematic (Clubhouse, Oregon) */
+.callout-plan{margin-top:12px}
+.callout-plan-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.callout-figure{margin:12px 0 0;border:1px solid rgba(245,180,60,.22);border-radius:12px;background:radial-gradient(ellipse at 50% 40%,rgba(234,88,12,.08),transparent 70%),#080706;overflow:hidden}
+.callout-figure svg{display:block;width:100%;height:auto;max-height:70vh;font-family:inherit}
+.callout-figure figcaption{padding:12px 14px;border-top:1px solid rgba(245,180,60,.15);display:grid;gap:8px;font-size:13px}
+.callout-figure figcaption small{opacity:.7;line-height:1.5}
+.callout-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;opacity:.85}
+.callout-legend span::before{content:"";display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:3px;vertical-align:-1px}
+.callout-legend .lg-site::before{background:rgba(245,180,60,.25);border:1.5px solid #f5b43c}
+.callout-legend .lg-room::before{background:#0a0806;border:1px solid rgba(245,180,60,.4)}
+.callout-legend .lg-out::before{border:1px dashed rgba(255,255,255,.3)}
+.callout-legend span:last-child::before{display:none}
+.callout-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.callout-hint{display:none;margin:6px 14px 0;font-size:12px;opacity:.65}
+@media (max-width:640px){.callout-figure svg{max-height:none;min-width:860px}.callout-hint{display:block}}

@@ -3,6 +3,8 @@ import { getMapProvenance } from './mapProvenance';
 import { guideFor } from './mapGuides';
 import SiteGuidePanel from './SiteGuide';
 import { mapLabel } from './mapLabels';
+import CalloutPlan from './CalloutPlan';
+import { calloutMaps } from './mapCallouts';
 type MapRecord = {
   name: string; group: string; status: string; detail: string; attack: string; defence: string;
   attackPicks?: string[]; defencePicks?: string[]; plan?: string; commonError?: string;
@@ -151,7 +153,11 @@ export default function MapDossier({ map, lang, onBack }: Props) {
           <a className="map-external-link" href="https://r6coach.com/maps/bank/" target="_blank" rel="noreferrer">{lang === 'es' ? 'EXPLORAR MODELO 3D DE BANK ↗' : 'EXPLORE BANK 3D MODEL ↗'}</a>
         </div>}
         <p className="map-source-note">{lang === 'es' ? 'El visor integrado es R6 Maps, un proyecto comunitario basado en el proyecto abierto R6Maps (MIT); los planos y recursos del juego derivan de Ubisoft. Los diseños pueden cambiar con las actualizaciones de temporada.' : 'Embedded viewer: R6 Maps, a community project based on the open-source R6Maps project (MIT); floor plans and game assets derive from Ubisoft. Layouts may change with seasonal updates.'}</p>
-      </> : <div className="floor-blueprint floor-blueprint-generic">
+      </> : calloutMaps[map.name] ? <div className="floor-blueprint">
+        <div className="floor-blueprint-head"><div><small>{lang === 'es' ? `CALLOUTS / ${map.name.toUpperCase()}` : `CALLOUTS / ${map.name.toUpperCase()}`}</small><h3>{lang === 'es' ? 'Plano de callouts por planta' : 'Callouts by floor'}</h3></div></div>
+        <CalloutPlan mapName={map.name} lang={lang} />
+        <a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR PLANO INTERACTIVO ↗' : 'OPEN INTERACTIVE FLOOR PLAN ↗'}</a>
+      </div> : <div className="floor-blueprint floor-blueprint-generic">
         <h3>{lang === 'es' ? 'Plano en preparación' : 'Floor plan in preparation'}</h3>
         <p>{lang === 'es' ? 'La ficha reúne la doctrina y los operadores del mapa. La disponibilidad del plano interactivo depende de la cobertura publicada por R6 Maps; algunos mapas recientes ofrecen vistas de referencia.' : 'This dossier keeps the map’s tactical references and operator picks together. Interactive floor-plan coverage depends on R6 Maps; some newer maps provide reference previews only.'}</p>
         <a className="map-external-link" href={externalMapUrl} target="_blank" rel="noreferrer">{lang === 'es' ? 'ABRIR PLANO INTERACTIVO ↗' : 'OPEN INTERACTIVE FLOOR PLAN ↗'}</a>
