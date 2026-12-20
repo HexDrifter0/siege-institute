@@ -98,3 +98,43 @@ Source:
 ## 8. Review trigger
 
 Revisit this brief after any Y11S4 patch, hotfix, ranked rules update, official map-pool change or new esports rulebook. Replace this snapshot only with a new dated revision; do not silently overwrite the historical record.
+
+
+## 9. Update — 21 December 2026
+
+**Review status:** Official patch-note check and competitive-platform desk research. No in-game validation was performed.
+
+### Latest verified patch notes in this review: Y11S4.1
+
+Ubisoft's Y11S4.1 notes, published 15 December 2026, document:
+- **Osa:** Talon-8 Shield count increased from two to three.
+- **Flores:** RCE-Ratero reaches maximum speed in 2.2 seconds (previously 11); maximum environment-destruction range increased from 3 m to 4 m; maximum damage range increased from 1.5 m to 2 m.
+- **Thorn:** Barbed Wire replaced by Observation Blocker.
+- **Performance:** PC game boot time reduced by up to 35%.
+
+Source: [Ubisoft Y11S4.1 Patch Notes](https://www.ubisoft.com/en-gb/game/rainbow-six/siege/news-updates/1nbdKLg2LMwkBmEtiWcQMr/y11s41-patch-notes), 15 December 2026.
+
+These are documented patch-note values, not independent measurements. Operator dossiers should state the patch version and avoid inferring win-rate or meta impact without match evidence.
+
+### Competitive platform observations
+
+| Reference | Verified pattern | Siege Institute application | Priority |
+|---|---|---|---|
+| [Siegelabs drills](https://siegelabs.io/drills) | Eight browser drills cover game sense, reaction, quick peek, flicking, tracking, crosshair placement and angle knowledge. Its Game Sense drill pauses real-round footage, locks a decision and explains the relative quality of every option. | Prototype original, source-attributed decision scenarios inside Academy; each scenario needs a timestamped clip licence/permission, decision rationale, accessibility controls and a clear practice-vs-ranked distinction. Do not copy clips or scoring content. | P1 |
+| [Siegelabs accessibility](https://siegelabs.io/accessibility) | Documents keyboard/touch controls, skip link, reduced-motion behaviour and known pointer-precision limitations. | Use the same explicit control documentation and touch/keyboard QA checklist for every interactive training tool. | P1 |
+| [SiegeGG Pro](https://siege.gg/news/introducing-siegegg-pro-pages-trial-available-now) | Pro analytics connects operator lineups to map/site, opponent, tournament, date and individual round pages; its published rating methodology also recognises role-specific contributions beyond K/D. | Design future scouting around contextual filters and round evidence; avoid a single K/D-led player score. No live SiegeGG data integration is assumed. | P1 |
+
+**Competitive gap:** Siege Institute currently documents 27 map records and has 15 bilingual per-site map guides in `src/mapGuides.ts` (the test suite asserts 15). Siegelabs' public Know Your Angles guide currently describes Oregon spawnpeek content only. This creates an opportunity for Siege Institute to offer broader sourced map/site reference, while interactive angle drills should be added only with accurate geometry, attribution and usability testing.
+
+### Content inventory correction
+
+The README previously said ten ranked maps had per-site guides. The current source and regression test establish 15 guided maps. The README has been corrected to match the code; the full catalogue remains 27 map records and must not be described as 27 fully guided maps.
+
+### Research links checked 21 December 2026
+
+- [Ubisoft Y11S4.1 Patch Notes](https://www.ubisoft.com/en-gb/game/rainbow-six/siege/news-updates/1nbdKLg2LMwkBmEtiWcQMr/y11s41-patch-notes)
+- [Siegelabs — all drills](https://siegelabs.io/drills)
+- [Siegelabs — Game Sense](https://siegelabs.io/drills/game-sense)
+- [Siegelabs — accessibility](https://siegelabs.io/accessibility)
+- [SiegeGG — SiegeGG Pro feature overview](https://siege.gg/news/introducing-siegegg-pro-pages-trial-available-now)
+
