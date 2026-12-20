@@ -37,6 +37,8 @@ if (import.meta.env.PROD) {
       import.meta.env.VITE_SENTRY_DSN ||
       'https://8d7f2900c1cd085e1528e0143cd01c4a@o4512630790356992.ingest.de.sentry.io/4512630793699408',
     environment: import.meta.env.MODE,
+    release: import.meta.env.VITE_SENTRY_RELEASE || undefined,
+    integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: 0.1,
     dataCollection: {
       userInfo: false,
