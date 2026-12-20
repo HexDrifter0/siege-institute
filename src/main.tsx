@@ -10,10 +10,10 @@ import { installGlidePills } from './glidePills';
 
 const redactText = (value: string) =>
   value
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]')
-    .replace(/(\bBearer\s+)[A-Za-z0-9._~+/-]+=*/gi, '$1[redacted-token]')
-    .replace(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}(?:\.[A-Za-z0-9_-]*)?\b/g, '[redacted-token]')
-    .replace(/((?:access_token|refresh_token)["']?\s*[=:]\s*["']?)[^&\s"'\x60]+/gi, '$1[redacted-token]');
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi, '[redacted-email]')
+    .replace(/(\\bBearer\\s+)[A-Za-z0-9._~+/-]+=*/gi, '$1[redacted-token]')
+    .replace(/\\beyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}(?:\\.[A-Za-z0-9_-]*)?\\b/g, '[redacted-token]')
+    .replace(/((?:access_token|refresh_token)["']?\\s*[=:]\\s*["']?)[^&\\s"'\\x60]+/gi, '$1[redacted-token]');
 
 const redactEvent = (value: unknown): unknown => {
   if (typeof value === 'string') return redactText(value);
@@ -37,6 +37,8 @@ if (import.meta.env.PROD) {
       import.meta.env.VITE_SENTRY_DSN ||
       'https://8d7f2900c1cd085e1528e0143cd01c4a@o4512630790356992.ingest.de.sentry.io/4512630793699408',
     environment: import.meta.env.MODE,
+    release: import.meta.env.VITE_SENTRY_RELEASE || undefined,
+    integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: 0.1,
     dataCollection: {
       userInfo: false,
