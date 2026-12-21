@@ -1,6 +1,6 @@
 # Architecture (repo map)
 
-One-page map so a new contributor (human or AI) understands Siege Institute at first read. The longer design notes are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DATABASE-ARCHITECTURE.md`](docs/DATABASE-ARCHITECTURE.md). Some of their "current state" lines are older than this map (see open PR #66).
+One-page map so a new contributor (human or AI) understands Siege Institute at first read. The longer design notes are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/DATABASE-ARCHITECTURE.md`](docs/DATABASE-ARCHITECTURE.md); the detailed runtime and verification boundaries are maintained in `docs/ARCHITECTURE.md`.
 
 ## What it is
 A bilingual (ES/EN) Rainbow Six Siege learning platform: Academy, maps and callouts, operators, competitive and scouting resources, plus a personal workspace (progress, VOD notes). Public content needs no account; personal data syncs to Supabase when signed in.
