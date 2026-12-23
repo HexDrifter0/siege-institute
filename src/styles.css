@@ -984,3 +984,14 @@ body{background:#10171b!important;color:#edf2eb}
 .newsletter-provider{margin:0;color:#82918a}
 @media(max-width:700px){.newsletter{grid-template-columns:1fr;gap:22px;padding:48px 0}.newsletter-form{padding:17px}.kit-embed{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.newsletter *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* The low-end-device flag set by public/perf-lite.js must have a real effect. */
+html.lite .sidebar,
+html.lite .top,
+html.lite .match-card,
+html.lite .menu-backdrop,
+html.lite .account-overlay {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
