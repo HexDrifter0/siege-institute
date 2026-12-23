@@ -50,7 +50,7 @@ Optional accounts use Supabase Auth (Google sign-in or an email magic link). A s
 
 Not part of the current runtime: a CMS, live game-data synchronisation, payment processing and community moderation.
 
-Map guides: ten ranked maps (Y11S4) have per-site attack/defence guides with cited sources (`src/mapGuides.ts`). `npm run build` also prerenders one static page per map and language (`/maps/<map>/` and `/es/maps/<map>/`) with hreflang, Open Graph images, `sitemap.xml` and `robots.txt` (`scripts/prerender.mjs`).
+Map guides: 15 ranked maps (Y11S4) have per-site attack/defence guides with cited sources (`src/mapGuides.ts`). `npm run build` also prerenders one static page per map and language (`/maps/<map>/` and `/es/maps/<map>/`) with hreflang, Open Graph images, `sitemap.xml` and `robots.txt` (`scripts/prerender.mjs`).
 
 ### Run locally
 
