@@ -98,3 +98,61 @@ Source:
 ## 8. Review trigger
 
 Revisit this brief after any Y11S4 patch, hotfix, ranked rules update, official map-pool change or new esports rulebook. Replace this snapshot only with a new dated revision; do not silently overwrite the historical record.
+
+
+---
+
+## 9. Update — 24 December 2026
+
+This dated addendum preserves the 10 December snapshot above and records later public information. It is not a replacement for in-client or controlled in-game verification.
+
+### 9.1 Official live-service updates
+
+Ubisoft's news index, checked 24 December 2026, lists:
+- **18 December:** Year 11 retrospective covering Solid Snake collaboration, Ranked 3.0, Noor and other Year 11 developments.
+- **22 December:** Tachanka DOOM-themed Elite bundle announcement.
+- **15 December:** Y11S4.1 patch notes and the return of Freeze for All, scheduled through 5 January 2027.
+
+Sources:
+- [Ubisoft Rainbow Six Siege news index](https://www.ubisoft.com/en-us/game/rainbow-six/siege/news-updates) — checked 24 December 2026.
+- [Y11S4.1 patch notes](https://www.ubisoft.com/en-gb/game/rainbow-six/siege/news-updates/1nbdKLg2LMwkBmEtiWcQMr/y11s41-patch-notes) — 15 December 2026.
+
+No newer balance patch than Y11S4.1 was identified in the official news index during this review. Do not infer that the game has no platform-specific hotfixes; check official patch notes before editing operator values.
+
+### 9.2 Six Invitational 2027 qualification reference
+
+Ubisoft's Last Chance Qualifiers announcement provides region-specific dates and formats. For Europe/MENA, the published playoff phase is **8–10 January 2027**, with an eight-team double-elimination bracket, BO3 matches, and one qualification place for the Six Invitational. The article also lists Open Qualifiers on 12–13 and 19–20 December 2026.
+
+Source:
+- [Six Invitational 2027 Last Chance Qualifiers — format, schedule and registration](https://www.ubisoft.com/en-us/esports/rainbow-six/siege/news-updates/Iq1IJ2CycJ8qhsgPg1uOi/r6se-six-invitational-2027-last-chance-qualifiers-format-schedule-registration) — checked 24 December 2026.
+
+Do not generalise the Europe/MENA format to other regions; the same article specifies different regional schedules and qualification paths. Any calendar UI must show region, timezone and source date.
+
+### 9.3 2027 Major format
+
+Ubisoft's 17 December announcement states that 2027 Majors will use Swiss Stage followed by Playoffs, with 16 teams. SAL, EML, NAL, APL and CNL each receive three qualification spots; one additional performance slot is allocated based on regional results at Six Invitational 2027 and may move for the November Major. The same announcement publishes the 2027 prize-pool structure.
+
+Source:
+- [What’s next for R6 Esports in 2027](https://www.ubisoft.com/en-us/esports/rainbow-six/siege/news-updates/3SbeGDAsZ51dKXVOsta2qI) — 17 December 2026.
+
+Product implication: a competition reference should model stages and region-specific qualification paths, not just a flat tournament list. Keep announced 2027 format separate from event-specific rules still to be published.
+
+### 9.4 Competitive benchmark refresh
+
+| Reference | Checked | Observed pattern | Value | Siege Institute adaptation | Priority |
+|---|---|---|---|---|---|
+| [Siegelabs changelog](https://siegelabs.io/changelog) | 24 Dec 2026 | Guest drills, saved dashboard runs, per-run settings, high-score distance, weekly placement and sensitivity comparisons | Reproducible practice and feedback loops | Keep a free, non-ranked practice route; add baseline/retest records to original drills, with hardware/input caveats and no unsupported skill claims | P1 |
+| [Siegelabs FAQ](https://siegelabs.io/faq) | 24 Dec 2026 | Drill duration, guest-vs-account progress and limitations are explained | Clear expectations and low-friction onboarding | State expected duration, input requirements, what is saved and what a score does not prove | P1 |
+| [SiegeGG Pro overview](https://siege.gg/news/introducing-siegegg-pro-pages-trial-available-now) | 24 Dec 2026; article 30 Jun 2024 | Operator lineups by site/opponent, success context and links to specific rounds | Contextual analysis rather than isolated aggregate stats | Tie any future team/VOD metric to map, site, opponent and review evidence; label third-party/pro data | P1 |
+| [SiegeGG magazine](https://siege.gg/magazine) | 24 Dec 2026 | Match analysis, tactical breakdowns, player interviews, tournament previews and roster coverage | Curated editorial layer around data | Publish dated, sourced tactical explainers and competition briefs; avoid copying articles or proprietary stats | P2 |
+| [Ubisoft R6 Esports](https://www.ubisoft.com/en-us/esports/rainbow-six/siege/home/6) | 24 Dec 2026 | Official news and event calendar | Primary source for event facts | Link to official event pages and keep schedule facts dated | P0 |
+
+Siegelabs' own disclaimer notes that browser scores can be affected by hardware, connection, browser timing and input method, and that practice does not guarantee game results. Siege Institute should adopt the same evidence discipline without copying its product or content. Source: [Siegelabs disclaimer](https://siegelabs.io/disclaimer), checked 24 December 2026.
+
+### 9.5 Research and publication gates
+
+1. Recheck the Ubisoft news index and Y11S4.1 notes before changing balance-sensitive operator content.
+2. Validate Bank map geometry in a current custom game; the repository's 18 December source-review date is not an in-game validation record.
+3. For any new aim/decision drill, record device, input method, browser, test conditions and repeatability; never equate a browser score with ranked performance.
+4. For esports content, record region, event, stage, timezone, publication date and official source.
+5. Keep third-party analysis distinct from official Ubisoft facts and Siege Institute recommendations.
