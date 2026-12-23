@@ -1,52 +1,63 @@
 # Engineering Backlog — Siege Institute
 
-**Reviewed:** 11 December 2026  
-**Target architecture:** Supabase Free · hybrid public/private access · hybrid VOD  
-**Status:** Work queue; only verified delivery is marked complete.
+**Reviewed:** 24 December 2026  
+**Repository baseline:** `main` at `948d44ec4b79e1926dce4ac7b295f5dde0bcbae7`  
+**Status rule:** checked means supported by current repository code/configuration; remote service operation and real-device behaviour require separate evidence.
 
-## P0 — Release reliability
-- [x] Mobile navigation touch target and backdrop (merged PR #6).
-- [x] Mobile navigation focus management (merged PR #7).
-- [x] Manual VOD timeline and local JSON backup implementation (PR #8; awaiting final release checks).
-- [ ] Re-run CI against the latest PR #8 head.
-- [ ] Manual keyboard, screen-reader, mobile, import/export and storage-quota QA.
+## P0 — Reliability, security and truthful product state
+
+- [x] React/TypeScript/Vite application and Vitest runner are configured.
+- [x] Supabase client, Auth lifecycle and workspace persistence are implemented in `src/CloudAuth.tsx`.
+- [x] Six migration files and pgTAP RLS test suite are present in the repository (verify exact current inventory before changing schema).
+- [ ] Verify the configured Supabase project, Auth providers, production RLS policies and cross-user isolation without modifying remote data.
+- [ ] Test workspace transitions: guest → sign-in, user A → user B, sign-out, token refresh, offline save, failed save and retry.
+- [ ] Review debounced-save lifecycle and pagehide/visibility flush behaviour for duplicate, stale or lost writes.
+- [ ] Complete privacy-provider retention, lawful-basis, processor and controller/contact verification; do not describe telemetry as anonymous without evidence.
+- [ ] Run keyboard, screen-reader, mobile and storage-quota QA on current production build.
+- [ ] Add regression tests for auth/workspace transitions and VOD import/export.
+
+## P1 — Game-data accuracy and learning quality
+
+- [ ] Audit all 27 map records for current playlist, site names, floors, source quality and verification date.
+- [ ] Audit the 15 per-site map guides; distinguish source-backed claims from in-game observations and recommendations.
+- [ ] Re-verify Bank after the Y11S4 map update in a controlled custom game; current guide was checked 18 Dec and is not proof of geometry validation.
+- [ ] Review Osa, Flores and Thorn dossiers against Y11S4.1 notes dated 15 Dec 2026.
+- [ ] Add build/season, platform, source URL and verification status to volatile game-data records.
+- [ ] Turn lessons into teach → practise → assess units with explicit learning outcomes and feedback.
+- [ ] Connect an existing Academy objective to a Practice activity and a manually tagged VOD review; avoid creating a parallel progress system.
+- [ ] Review operator recommendations for role, site, utility purpose, dependencies and contingency rather than unsupported “best operator” rankings.
+
+## P1 — Performance, accessibility and UX
+
+- [ ] Validate PR #86 CSS fallback on actual low-end devices; no FPS or Core Web Vitals improvement is yet measured.
+- [ ] Audit dynamic content and whether the low-end/reduced-motion behaviours cover elements inserted after initial page load.
+- [ ] Measure bundle composition, route-level loading and Core Web Vitals before splitting chunks or adding dependencies.
+- [ ] Verify mobile filters, tables, VOD timeline, map selectors and account controls at narrow widths.
 - [ ] Add automated tests for navigation, search, map selection, language and VOD workflows.
-- [ ] Verify public external links and volatile game-data sources.
+- [ ] Establish an explicit lint script only after selecting a compatible tool/configuration; do not weaken TypeScript or test checks.
 
-## P1 — Supabase foundation
-- [x] Confirm target architecture: dedicated Supabase, public/private hybrid, manual + assisted VOD direction, Free-only budget.
-- [x] Inspect Supabase organization plan, available projects and project cost quote.
-- [x] Define first-release data model and RLS security requirements.
-- [ ] Resolve Free project capacity without touching unrelated projects.
-- [ ] Create dedicated EU project only after explicit user approval and available Free slot.
-- [ ] Add pinned @supabase/supabase-js dependency and committed lockfile.
-- [ ] Add CLI-generated migrations for profiles, player profiles, lesson progress, practice sessions, VOD reviews and VOD events.
-- [ ] Enable RLS and explicitly grant Data API privileges only to required roles.
-- [ ] Add Auth and secure session lifecycle.
-- [ ] Add private cloud persistence and non-destructive local-to-cloud migration.
-- [ ] Add export and account/data deletion flows.
-- [ ] Generate database TypeScript types and integration tests.
-- [ ] Run Supabase security/performance/health checks and cross-user RLS tests.
+## P2 — Competitive intelligence and team preparation
 
-## P2 — Product depth
-- [ ] Audit all 27 maps for playlist/site/source/build freshness.
-- [ ] Expand operator references with site-specific roles, utility, synergy, counters and contingencies.
-- [ ] Turn lessons into teach-practise-assess units.
-- [ ] Add player-settings provenance and review metadata.
-- [ ] Build team preparation brief and printable map/site plan.
+- [ ] Maintain a dated benchmark of Ubisoft R6 Esports, SiegeGG, Liquipedia, R6 Tracker, Aimlabs, Leetify (UX patterns only) and Siege-specific training/coaching tools.
+- [ ] Build a dated 2027 esports format/calendar reference from official Ubisoft rules and announcements.
+- [ ] Evaluate original decision-making drills using licensed/owned material only.
+- [ ] Explore team preparation briefs and printable map/site plans after individual learning workflows are reliable.
 
-## P3 — Future team and assisted VOD
-- [ ] Team spaces, invitations, roles and shared playbooks (blocked on RLS and threat-model tests).
-- [ ] Structured VOD tags and transcript import.
-- [ ] Evaluate browser/on-device assistance within the free-only budget.
-- [ ] External AI/transcription, video uploads, licensed data feeds and paid services remain blocked pending explicit approval.
+## P3 — Gated future work
 
-## Known technical constraints
-- React 18 + TypeScript + Vite; GitHub Pages static deployment.
-- No Supabase project is connected.
-- Supabase organization is on Free plan; two active projects currently occupy the documented two-project Free allowance. Do not pause or repurpose unrelated projects.
-- No test runner is currently configured.
-- Performance/accessibility targets exist, but no Lighthouse/field metrics or assistive-technology test evidence is recorded.
+- [ ] Team spaces, invitations and shared playbooks only after RLS isolation and threat-model tests.
+- [ ] Assisted VOD, transcript import and on-device analysis only after a free-only feasibility review.
+- [ ] External AI/transcription, video hosting, licensed data feeds and paid services remain blocked pending explicit approval.
+
+## Current implementation facts
+
+- React 18, TypeScript, Vite and Vitest are declared in `package.json`; scripts include `typecheck`, `test` and `build`. There is no dedicated lint script.
+- `src/CloudAuth.tsx` contains Supabase client initialization, session handling, guest local storage, cloud workspace reads/writes and profile upsert logic.
+- The existence of client integration and migration files does **not** prove the remote Supabase project is reachable, configured correctly or secure in production.
+- `src/mapGuides.ts` includes a Bank guide with `verifiedAt: 2026-12-18`; this is a source-review timestamp, not a claim of in-game validation.
+- `public/perf-lite.js` sets the low-end class; PR #86 proposes CSS consumers for that class. Treat #86 as unmerged until its CI and review status are checked.
+- GitHub Pages is the declared hosting target. Do not change hosting, workflows, secrets or project settings without approval.
 
 ## Execution discipline
-Work in feature branches. Review complete diffs and CI before merge. Never claim a cloud feature, deployment, test or device check that has not been executed.
+
+Work on feature/fix branches, never commit directly to `main`. Inspect complete diffs and current CI before merge. Never claim remote service, deployment, device, accessibility or game-build verification that has not actually been performed. Preserve historical snapshots by adding dated revisions rather than silently rewriting their evidence.
