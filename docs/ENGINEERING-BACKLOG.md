@@ -55,7 +55,7 @@
 - `src/CloudAuth.tsx` contains Supabase client initialization, session handling, guest local storage, cloud workspace reads/writes and profile upsert logic.
 - The existence of client integration and migration files does **not** prove the remote Supabase project is reachable, configured correctly or secure in production.
 - `src/mapGuides.ts` includes a Bank guide with `verifiedAt: 2026-12-18`; this is a source-review timestamp, not a claim of in-game validation.
-- `public/perf-lite.js` sets the low-end class; PR #86 proposes CSS consumers for that class. Treat #86 as unmerged until its CI and review status are checked.
+- `public/perf-lite.js` sets the low-end class. PR #86 adds CSS consumers for that class; its CI run #342 completed successfully on 23 December, but Codex review could not complete because of usage limits. No real-device performance result is claimed.
 - GitHub Pages is the declared hosting target. Do not change hosting, workflows, secrets or project settings without approval.
 
 ## Execution discipline
