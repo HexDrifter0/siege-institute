@@ -98,3 +98,74 @@ Source:
 ## 8. Review trigger
 
 Revisit this brief after any Y11S4 patch, hotfix, ranked rules update, official map-pool change or new esports rulebook. Replace this snapshot only with a new dated revision; do not silently overwrite the historical record.
+
+
+---
+
+## 9. Update — 23 December 2026
+
+**Status:** Desk research against current official and competitor pages. No new in-game tactical tests were performed.
+
+### 9.1 Official Y11S4.1 changes
+
+Ubisoft's Y11S4.1 patch notes, published 15 December 2026, specify:
+
+- Osa: Talon-8 Shield count increased from two to three.
+- Flores: RCE-Ratero reaches maximum speed in 2.2 seconds (from 11 seconds); maximum environmental destruction range increased from 3 m to 4 m; maximum damage range increased from 1.5 m to 2 m.
+- Thorn: Barbed Wire replaced by Observation Blocker.
+
+The 18 December Year 11 retrospective describes Flores' speed more approximately as two seconds. Use the exact 2.2-second value from the patch notes when a numeric claim is needed. The retrospective says another operator rebalance is planned for Y11S4.2, but no details are established here; do not update operator dossiers until official 4.2 notes are available.
+
+Sources:
+- [Y11S4.1 Patch Notes](https://www.ubisoft.com/en-gb/game/rainbow-six/siege/news-updates/1nbdKLg2LMwkBmEtiWcQMr/y11s41-patch-notes) — Ubisoft, 15 December 2026.
+- [Year 11 Retrospective](https://news.ubisoft.com/en-us/article/ZSUlQYQ11bImJI4BxHE3j/rainbow-six-siege-year-11-retrospective-solid-snake-collaboration-ranked-30-noor-and-more) — Ubisoft, 18 December 2026.
+
+### 9.2 Official 2027 esports format announcement
+
+Ubisoft's 17 December 2026 update announces a revised international Major structure for 2027:
+
+- Two stages: Swiss Stage and Playoffs; Play-Ins removed.
+- Sixteen teams per Major.
+- Three qualification spots for each of SAL, EML, NAL, APL and CNL.
+- One additional performance slot for the best-performing region at Six Invitational 2027, with the slot potentially moving for the November Major based on international results.
+
+The same announcement lists reduced 2027 prize pools: Six Invitational 2028 $2,000,000; each Major $450,000; each regional league stage $80,000 per league; Seasonal Kickoff $40,000 per league; Challenger Finals $7,500 per league.
+
+Product value: Siege Institute's competitive reference area should present event format, qualification paths and dates as season-specific records, not evergreen prose. Avoid importing unlicensed third-party match data.
+
+Source:
+- [What's next for R6 Esports in 2027](https://www.ubisoft.com/en-us/esports/rainbow-six/siege/news-updates/3SbeGDAsZ51dKXVOsta2qI) — Ubisoft Esports, 17 December 2026.
+
+### 9.3 Competitive benchmark — Siegelabs current state
+
+The current public drill directory lists **nine browser drills**, playable without signing in; account sign-in is required to save runs. The current list includes Game Sense, Reaction Check, Quick Peek, Flick Survival, Flick Check, Tracking Check, Placement Check, Know Your Angles and Eye Tracking.
+
+Its 11 December update documents horizontal/vertical Siege sensitivity, FOV and optional 1x ADS settings, raw mouse input, turn-distance readout when DPI is entered, and storing the settings used with each score. Its 22 December changelog adds a shared results screen with high-score comparison and weekly leaderboard position for aim drills. The changelog also describes XP, levels and daily/weekly challenges. Leaderboard verification changes are explicitly marked unreleased and must not be presented as live.
+
+Adaptation for Siege Institute:
+- P1: make any future aim calibration transparent about FOV, aspect ratio, input method and device; do not claim in-game equivalence without a validated model.
+- P1: connect a short drill to one Academy objective and one observable VOD habit.
+- P2: use personal progress history and repeatable comparisons before introducing leaderboards or XP; avoid gamification that rewards volume over learning quality.
+- Do not reproduce Siegelabs' drills, clips, scoring formulas, branding or paid features.
+
+Sources:
+- [Siegelabs drills](https://siegelabs.io/drills) — current public drill directory, consulted 23 December 2026.
+- [Siegelabs changelog](https://siegelabs.io/changelog) — entries dated 11, 19 and 22 December 2026.
+- [Siegelabs training and warm-up guide](https://siegelabs.io/guides/training) — updated 19 December 2026.
+
+### 9.4 Benchmark register and decisions
+
+| Reference / checked | Observed pattern | Value | Siege Institute adaptation | Priority |
+|---|---|---|---|---|
+| Ubisoft Y11S4.1 / 15 Dec | Exact operator gadget and range changes | Prevent stale operator advice | Versioned operator dossier change log with official patch citation | P0 |
+| Ubisoft R6 Esports / 17 Dec | 2027 Swiss + Playoffs, 16 teams, qualification slots | Competitive literacy and season planning | Dated event/qualification explainer, linked to official rulebook | P1 |
+| Siegelabs / 23 Dec | Nine drills, sensitivity-aware input, saved settings and results | Reproducible individual practice | Transparent calibration metadata and Academy-to-VOD loop | P1 |
+| SiegeGG Pro / prior verified review | Operator lineups and round-linked professional match context | Tactical examples need round context | Editorial case studies only when source/licence permits | P2 |
+| Aimlabs / prior verified review | Repeated aim tasks and performance feedback | Isolate mechanical weaknesses | Compare repeat runs under identical conditions; no unsupported R6-specific claims | P2 |
+
+### 9.5 Research limitations
+
+- No current build was launched in a custom match during this desk review.
+- No Y11S4.2 patch notes were found in the consulted official news index; treat the rebalance only as announced.
+- No official data API integration was tested or added.
+- No new third-party content or assets were copied into the repository.

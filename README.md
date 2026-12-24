@@ -46,11 +46,11 @@ React 18 · TypeScript · Vite · CSS · GitHub Pages
 
 The deployed experience is a static, client-side application on GitHub Pages. Search, filters, comparisons and practice tools run in the browser.
 
-Optional accounts use Supabase Auth (Google sign-in or an email magic link). A signed-in player's workspace (progress, notes, saved items) syncs to Supabase (`public.user_workspace`, protected by row-level security); without an account, everything stays in the browser's local storage. Feature entitlements and rank-verification tables also live in Supabase. See `supabase/` for migrations and RLS tests.
+Optional accounts use the Supabase Auth client integration (Google sign-in or an email magic link). A signed-in player's workspace is designed to sync to Supabase (`public.user_workspace`, protected by row-level security); without an account, progress stays in browser storage. The repository contains six migrations and RLS tests. The configured remote project's health, provider settings and live RLS behaviour have not been independently verified; see the architecture and privacy documents for the verification boundary.
 
 Not part of the current runtime: a CMS, live game-data synchronisation, payment processing and community moderation.
 
-Map guides: ten ranked maps (Y11S4) have per-site attack/defence guides with cited sources (`src/mapGuides.ts`). `npm run build` also prerenders one static page per map and language (`/maps/<map>/` and `/es/maps/<map>/`) with hreflang, Open Graph images, `sitemap.xml` and `robots.txt` (`scripts/prerender.mjs`).
+Map guides: 15 maps have per-site attack/defence guides with cited sources (`src/mapGuides.ts`); the wider catalogue contains 27 map records. Guide coverage and catalogue size are distinct. `npm run build` also prerenders one static page per map and language (`/maps/<map>/` and `/es/maps/<map>/`) with hreflang, Open Graph images, `sitemap.xml` and `robots.txt` (`scripts/prerender.mjs`).
 
 ### Run locally
 
