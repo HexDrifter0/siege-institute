@@ -156,3 +156,48 @@ Siegelabs' own disclaimer notes that browser scores can be affected by hardware,
 3. For any new aim/decision drill, record device, input method, browser, test conditions and repeatability; never equate a browser score with ranked performance.
 4. For esports content, record region, event, stage, timezone, publication date and official source.
 5. Keep third-party analysis distinct from official Ubisoft facts and Siege Institute recommendations.
+
+
+---
+
+## 10. Update — 25 December 2026
+
+Checked at 00:31 CET (23:31 UTC on 24 December). This addendum records changes published on 23 December and a regional qualification schedule that begins today. It does not imply in-game validation.
+
+### 10.1 Siegelabs — 3D drill release
+
+The official Siegelabs changelog records a 23 December release:
+- Flick Survival, Flick Check and Tracking Check now have 3D versions on desktop computers, using mouse turning and the player's Siege sensitivity.
+- Phones, tablets and browsers without 3D capability retain the 2D versions; both modes share levels and leaderboards.
+- Escape pauses a 3D run; paused runs count as practice.
+- Flick Survival adds autoclicker detection; 3D runs check whether shots align with the player's view. Flagged scores are held for staff review.
+- Placement Check received a slow-connection loading fix and a clearer connection-loss outcome.
+- The same dated release describes XP levels, daily/weekly challenges and level-based progression.
+
+Sources:
+- [Siegelabs changelog](https://siegelabs.io/changelog) — release notes dated 23 December 2026.
+- [Siegelabs FAQ](https://siegelabs.io/faq) — checked 25 December 2026.
+
+**Product implications for Siege Institute:**
+1. Do not treat 3D as automatically superior: retain a usable 2D/mobile path and explain input/device requirements.
+2. Any score comparison must separate desktop 3D and touch/2D conditions unless equivalence has been validated.
+3. Store test conditions with a result (device class, input method, browser, drill version and settings) before showing trends.
+4. Distinguish practice credit from ranked/verified results. Never imply anti-cheat quality without a tested verification design.
+5. XP and streaks can support retention, but should follow useful learning feedback rather than reward repetition alone.
+
+Priority: P1 research/design; no implementation claim.
+
+### 10.2 Six Invitational 2027 LCQ — schedule starts 25 December
+
+Ubisoft's LCQ article lists the China League phase on **25–27 December 2026**, continuing **8–10 January 2027**. It specifies eight CNL teams (excluding EDG and AG, already qualified), double-elimination seeding based on Six Invitational Global Standing points, BO3 matches and qualification for the winners. The article lists the starting seeds and points; these are a dated snapshot and must be refreshed before a live bracket is published.
+
+The same official article lists the Europe/MENA playoff phase for **8–10 January 2027** and describes an eight-team double-elimination BO3 format. Other regions have different qualification paths and dates; do not generalise one region's format.
+
+Source:
+- [Six Invitational 2027 Last Chance Qualifiers — official format, schedule and registration](https://www.ubisoft.com/en-us/news/ignt.65384/six-invitational-2027-last-chance-qualifiers) — checked 25 December 2026.
+
+**Product implication:** a future competition calendar needs region-specific event records, date/timezone, bracket format, source URL, last-checked timestamp and an explicit provisional/confirmed state. A flat global event list is insufficient.
+
+### 10.3 Evidence boundary
+
+This review verified public changelog and Ubisoft announcement content only. It did not test Siegelabs drills, inspect their anti-cheat implementation, validate LCQ match outcomes, or verify current in-game operator/map behaviour.
