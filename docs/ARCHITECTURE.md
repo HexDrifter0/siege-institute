@@ -1,52 +1,76 @@
 # Technical Architecture
 
-**Target:** Hybrid public/private application  
-**Frontend:** React 18 + TypeScript + Vite  
-**Hosting:** GitHub Pages  
-**Backend target:** Dedicated Supabase Free project, subject to project-capacity approval
+**Reviewed:** 22 December 2026 against `main` at `12a586b66f4dfe64cb9b6583ae9390abed8cf51e`.
+**Frontend:** React 18 + TypeScript + Vite.
+**Hosting:** GitHub Pages (static frontend).
+**Personal data service:** Supabase Auth + Postgres client integration is present in source. The remote project's current health, region, provider configuration and live RLS behaviour were not independently tested in this review.
 
-## Access model
+## Runtime architecture
 
-- **Public:** Overview, Academy, Maps, Player Reference, Research, Archive and public Competitive resources remain browseable without an account.
-- **Authenticated:** personal profile, lesson progress, practice history, bookmarks and private VOD reviews.
-- **Team:** private team spaces and shared playbooks are a later phase, gated by tested membership and role policies.
-- **Editorial:** public content remains repository-managed initially; no CMS is required for the first account release.
+- **Public content:** repository-managed TypeScript data and static pages; no CMS or live game-data synchronisation is present.
+- **Personal workspace:** `src/CloudAuth.tsx` creates a Supabase client, restores auth sessions, handles auth-state transitions and reads/writes the `user_workspace` table for signed-in users.
+- **Guest workspace:** browser-local storage; guest data is merged into the signed-in workspace through the legacy migration/sync helpers.
+- **VOD:** manual round timeline, observations, decisions and learning notes. No raw footage upload or automated video analysis is implemented.
+- **Analytics and diagnostics:** PostHog EU and Sentry are initialised in production in `src/main.tsx`; see `docs/DATA-AND-PRIVACY-MAP.md` for the documented configuration and remaining legal/provider verification.
+- **Newsletter:** Kit embed, as documented in the repository map.
+- **Feature flags:** `src/featureFlags.ts`; optional scouting/rank/team features remain gated by environment flags.
 
-## Components
+## Source map
 
-- Supabase Auth for identity.
-- Supabase Postgres for private personal data.
-- Supabase publishable key in the browser, protected by RLS.
-- Static repository content for public knowledge.
-- Local JSON export/import as an offline and recovery fallback.
-- Future team domain only after cross-tenant authorization tests.
+- `src/main.tsx`: production observability setup and React entry point.
+- `src/App.tsx`: application shell and page composition.
+- `src/navigation.ts`, `src/i18n.tsx`: navigation and ES/EN localisation.
+- `src/data.ts`, `src/lessonCatalog.ts`, `src/mapGuides.ts`, `src/mapCallouts.ts`, `src/mapLabels.ts`, `src/mapProvenance.ts`, `src/playerProfiles.ts`: static product and game reference data.
+- `src/CloudAuth.tsx`, `src/workspaceSync.ts`, `src/legacyMigration.ts`, `src/historyExport.ts`: auth, workspace persistence, legacy import and JSON backup.
+- `src/*.test.ts`: Vitest tests.
+- `supabase/migrations/`: six SQL migrations currently tracked.
+- `supabase/tests/rls.test.sql`: database RLS test suite.
 
-## Data ownership and privacy
+## Data flow and security boundaries
 
-Every private row has an immutable user_id linked to auth.users. RLS is the authorization boundary; filtering in React is not security. Public visitors receive no access to personal tables. No service-role or secret key is shipped to the browser. VOD footage is not uploaded in the first release; only notes and optional user-entered external references are stored.
+1. Public pages render repository content without requiring a session.
+2. Guest progress remains in browser storage.
+3. On sign-in, the client attempts to load the user's `user_workspace` row and migrate/merge guest data.
+4. Authenticated workspace writes use the user's access token; database row ownership must be enforced by RLS, not by client-side filtering.
+5. The browser contains a Supabase publishable/anon key fallback in `CloudAuth.tsx`. This is not a service-role key. Never add a service-role or other privileged secret to client code.
+6. The current source contains a default Supabase project URL and publishable key. Their presence proves configuration in the bundle, not that the remote project is healthy, correctly provisioned, in the intended region, or passing live authorization tests.
+7. CI starts a local Supabase instance and runs `supabase test db`; this verifies the checked-in migrations/tests against the CI local database, not the state of the production project.
 
-## VOD strategy
+## Database migrations currently tracked
 
-Hybrid means manual analysis remains fully usable, with optional assistance added later:
-1. Manual round timeline, observation, decision and learning.
-2. Structured review templates and user-controlled transcript/notes import.
-3. Evaluate on-device/browser-assisted analysis only if supported devices can run it reliably.
-4. Any hosted model, transcription API or video processing requires separate cost and privacy approval. It is not assumed to be free.
+- `20261211000000_baseline_core_tables.sql`
+- `20261211182344_add_unique_institute_usernames.sql`
+- `20261211183208_remove_legacy_profiles_platform_check.sql`
+- `20261212132109_player_rank_verification_and_feature_entitlements.sql`
+- `20261212132144_player_diagnostic_and_rank_unlock_rules.sql`
+- `20261218120000_revoke_anon_player_grants.sql`
 
-## Free-tier constraints
+RLS tests: `supabase/tests/rls.test.sql`. Review migration semantics and cross-user isolation before any change to auth, schema, grants or policies. No remote migration should be applied without explicit approval.
 
-Free is a controlled early-release target, not an availability guarantee. Projects can pause after low activity, and database, storage, egress and authentication quotas apply. The product must degrade gracefully to local backup/export if the backend is paused or unavailable. No paid add-ons, custom domains, paid SMTP or usage overages are to be enabled.
+## VOD and data handling
 
-## Release gates
+- Manual VOD notes are supported; raw video is not uploaded by the current documented flow.
+- JSON export/import is the local recovery path. Preserve validation, size limits and non-destructive behaviour.
+- Team collaboration, hosted transcription, AI video processing and paid data feeds are not assumed to exist. They require separate product, privacy, security and cost approval.
 
-1. A dedicated Siege Institute project is available in an approved organization and EU region.
-2. Project keys are added securely; only the publishable key is exposed to Vite.
-3. Migrations are generated through the Supabase CLI, reviewed and applied.
-4. RLS and explicit Data API grants are tested for anonymous and authenticated users.
-5. Auth, profile, progress and VOD flows pass integration tests.
-6. Existing local data migration is opt-in and non-destructive.
-7. No private data is embedded in the static bundle or public Git history.
+## Build, test and deployment
 
-## Current implementation state
+```sh
+npm install
+npm run typecheck
+npm test
+npm run build
+supabase db start
+supabase test db
+```
 
-The frontend is still static. PR #8 adds a local VOD workspace and JSON backup. Supabase has not been connected. A dedicated project has not been created because the account's Free project capacity is currently occupied by two active projects belonging to other work. Those projects will not be paused, repurposed or modified without explicit approval.
+The current `package.json` defines `typecheck`, `test` and `build`; it does not define a dedicated lint script. CI runs typecheck, Vitest, production build and local Supabase database tests. GitHub Actions deploys the static build to GitHub Pages.
+
+## Known gaps and verification boundaries
+
+- Remote Supabase health, region, Auth provider settings, live RLS and production data were not tested during this documentation review.
+- Do not describe the backend as absent: the client integration and migrations exist in the repository.
+- Do not describe the remote backend as operational solely because the client has a configured URL/key.
+- Manual mobile, keyboard, screen-reader and real-device QA still needs evidence recorded in the release checklist.
+- The production Sentry source-map upload is conditional on a repository secret; the presence of the workflow step does not prove that upload ran.
+- Main bundle size and field performance require measurement; do not lower warning thresholds to mask regressions.
