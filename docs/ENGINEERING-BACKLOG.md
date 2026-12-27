@@ -61,3 +61,11 @@
 ## Execution discipline
 
 Work on feature/fix branches, never commit directly to `main`. Inspect complete diffs and current CI before merge. Never claim remote service, deployment, device, accessibility or game-build verification that has not actually been performed. Preserve historical snapshots by adding dated revisions rather than silently rewriting their evidence.
+
+
+## Execution update — 28 December 2026
+
+- Found and corrected in branch `fix/dedupe-guest-workspace-merge-2026-12-28`: `mergeGuestIntoCloud` previously compared guest array items only against the original cloud set. Repeated guest-only entries with the same identity could therefore be appended more than once during a local-to-cloud merge.
+- Added regression coverage for repeated object entries (identity = id + date), repeated primitive entries, distinct dates for the same id, cloud-order preservation and input immutability.
+- CI is the validation gate for this change; no local test/build result is claimed from the connected GitHub editing environment.
+- This is a client merge correctness fix only. It does not establish remote Supabase availability, RLS correctness or production data safety.
