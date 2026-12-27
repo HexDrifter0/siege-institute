@@ -127,7 +127,13 @@ export function mergeGuestIntoCloud(cloud: Record<string, unknown>, guest: Recor
     const cloudValue = merged[key];
     if (Array.isArray(cloudValue) && Array.isArray(guestValue)) {
       const seen = new Set(cloudValue.map(itemKey));
-      const extra = guestValue.filter(item => !seen.has(itemKey(item)));
+      const extra: unknown[] = [];
+      for (const item of guestValue) {
+        const identity = itemKey(item);
+        if (seen.has(identity)) continue;
+        seen.add(identity);
+        extra.push(item);
+      }
       if (extra.length) {
         merged[key] = [...cloudValue, ...extra];
         changed = true;
