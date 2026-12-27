@@ -43,8 +43,15 @@ describe('mergeGuestIntoCloud', () => {
         ]
       }
     });
-    expect(cloud.sessions).toHaveLength(2);
-    expect(guest.sessions).toHaveLength(6);
+    expect(cloud).toEqual({ sessions: [{ id: 'cloud', date: '2026-12-27' }, { id: 'shared', date: '2026-12-27' }] });
+    expect(guest.sessions).toEqual([
+      { id: 'shared', date: '2026-12-27' },
+      { id: 'guest', date: '2026-12-28', score: 10 },
+      { id: 'guest', date: '2026-12-28', score: 10 },
+      { id: 'guest', date: '2026-12-29', score: 11 },
+      'warmup',
+      'warmup'
+    ]);
   });
 
   it('does not mark the workspace changed when all guest array entries already exist in cloud', () => {
