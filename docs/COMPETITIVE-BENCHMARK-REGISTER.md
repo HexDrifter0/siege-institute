@@ -16,6 +16,14 @@
 | Aimlabs | Not yet verified in this review | No feature claim recorded. | Potential reference for deliberate-practice design and training feedback. | Review current public product documentation before adapting any specific workflow. | Research |
 | Leetify | Not yet verified in this review | No feature claim recorded. | Potential cross-esport reference for turning match evidence into actionable feedback; not a Rainbow Six data source. | Verify current feature set and applicability before making a design decision. | Research |
 
+## Dated refresh — 28 December 2026
+
+| Reference | Consulted | Verified pattern | Value to Siege Institute | Adaptation | Priority |
+|---|---:|---|---|---|---|
+| [Siegelabs changelog](https://siegelabs.io/changelog) | 28 Dec 2026 (entries dated 26 Dec) | Quick Peek now supports optional left/right leaning with toggle/hold controls; controller support covers navigation and drills, with controller-specific sensitivity/progress and separate leaderboards except Game Sense. | Input method changes what a practice score means; controller and mouse runs should not be casually compared. | Store input method and relevant setup with every future practice result; ensure non-mouse navigation and mobile fallbacks before adding new drills. | P1 |
+| [Siegelabs disclaimer](https://siegelabs.io/disclaimer) | 28 Dec 2026 | Explicitly warns that browser scores can reflect hardware, connection, browser timing and input method, and do not guarantee in-game results. | Establishes a useful evidence boundary for training claims. | Label drill conditions and avoid converting practice scores into claims about ranked performance. | P1 |
+| [SiegeGG Pro feature overview](https://siege.gg/news/introducing-siegegg-pro-pages-trial-available-now) | 28 Dec 2026 (article dated 30 Jun 2024) | Team operator lineups can be examined by site and opponent, linked to relevant matches/rounds, and filtered by date, tournament and opponent. | Strong example of contextual, traceable analysis rather than isolated aggregate rates. | Keep future team/VOD observations linked to map, site, opponent, match and round evidence; do not reproduce proprietary datasets. | P1 |
+
 ## Decision rules
 
 1. Official Ubisoft sources establish published game facts and release context; they do not prove every practical interaction.
