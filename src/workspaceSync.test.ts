@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { applyWorkspaceUpdate, createDebouncedSave } from './workspaceSync';
+import { applyWorkspaceUpdate, createDebouncedSave, mergeGuestIntoCloud } from './workspaceSync';
 
 describe('applyWorkspaceUpdate', () => {
   it('resolves consecutive functional updates against the latest workspace value', () => {
@@ -12,6 +12,53 @@ describe('applyWorkspaceUpdate', () => {
   it('preserves unrelated workspace keys', () => {
     const next = applyWorkspaceUpdate({ count: 2, label: 'saved' }, 'count', (previous: number) => previous + 1);
     expect(next).toEqual({ count: 3, label: 'saved' });
+  });
+});
+
+describe('mergeGuestIntoCloud', () => {
+  it('appends each guest-only array item once while preserving cloud order and id/date identity', () => {
+    const cloud = { sessions: [{ id: 'cloud', date: '2026-12-27' }, { id: 'shared', date: '2026-12-27' }] };
+    const guest = {
+      sessions: [
+        { id: 'shared', date: '2026-12-27' },
+        { id: 'guest', date: '2026-12-28', score: 10 },
+        { id: 'guest', date: '2026-12-28', score: 10 },
+        { id: 'guest', date: '2026-12-29', score: 11 },
+        'warmup',
+        'warmup'
+      ]
+    };
+
+    const result = mergeGuestIntoCloud(cloud, guest);
+
+    expect(result).toEqual({
+      changed: true,
+      merged: {
+        sessions: [
+          { id: 'cloud', date: '2026-12-27' },
+          { id: 'shared', date: '2026-12-27' },
+          { id: 'guest', date: '2026-12-28', score: 10 },
+          { id: 'guest', date: '2026-12-29', score: 11 },
+          'warmup'
+        ]
+      }
+    });
+    expect(cloud).toEqual({ sessions: [{ id: 'cloud', date: '2026-12-27' }, { id: 'shared', date: '2026-12-27' }] });
+    expect(guest.sessions).toEqual([
+      { id: 'shared', date: '2026-12-27' },
+      { id: 'guest', date: '2026-12-28', score: 10 },
+      { id: 'guest', date: '2026-12-28', score: 10 },
+      { id: 'guest', date: '2026-12-29', score: 11 },
+      'warmup',
+      'warmup'
+    ]);
+  });
+
+  it('does not mark the workspace changed when all guest array entries already exist in cloud', () => {
+    const cloud = { sessions: [{ id: 'one', date: '2026-12-28' }, 'warmup'] };
+    const guest = { sessions: [{ id: 'one', date: '2026-12-28' }, 'warmup', 'warmup'] };
+
+    expect(mergeGuestIntoCloud(cloud, guest)).toEqual({ merged: cloud, changed: false });
   });
 });
 
