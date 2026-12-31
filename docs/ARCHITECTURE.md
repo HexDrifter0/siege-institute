@@ -47,12 +47,12 @@ Free is a controlled early-release target, not an availability guarantee. Projec
 6. Existing local data migration is opt-in and non-destructive.
 7. No private data is embedded in the static bundle or public Git history.
 
-## Current implementation state — checked 31 December 2026
+## Current implementation state — checked 1 January 2027
 
 This section records repository evidence separately from remote-service evidence.
 
 - The repository contains a Supabase client integration in `src/CloudAuth.tsx`: client initialization, Auth session lifecycle, guest local-storage handling, profile upsert, workspace reads/writes, debounced saves and guest-to-cloud reconciliation are implemented in frontend code.
-- The configured project reference is `gxqsyjqvzgugivwnwxgz` in `eu-west-1`. A direct project lookup on 31 December 2026 returned **INACTIVE**. Therefore the remote database is not currently available for live validation and authenticated cloud sync must not be described as operational.
+- The configured project reference is `gxqsyjqvzgugivwnwxgz` in `eu-west-1`. A direct project lookup on 1 January 2027 returned **INACTIVE**. Therefore the remote database is not currently available for live validation and authenticated cloud sync must not be described as operational.
 - The repository contains six SQL migration files under `supabase/migrations/`, plus database tests. Their presence does not prove that all migrations are applied to the remote project or that production RLS is correct.
 - The baseline migration defines `profiles`, `user_workspace` and `academy_progress`, enables RLS and scopes authenticated policies to the matching `auth.uid()`. A later migration revokes anonymous grants on player tables. These are repository declarations, not a live security attestation.
 - `package.json` declares React 18, TypeScript, Vite, Vitest and Supabase JS. The CI workflow runs typecheck, unit tests, build, local Supabase startup and database tests.
