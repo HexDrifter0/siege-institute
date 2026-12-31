@@ -1,6 +1,6 @@
 # Engineering Backlog — Siege Institute
 
-**Reviewed:** 31 December 2026  
+**Reviewed:** 1 January 2027  
 **Repository baseline:** `main` at `590e07b995d382fb18e60133c3ba42c477766a7f`  
 **Status rule:** checked means supported by current repository code/configuration; remote service operation and real-device behaviour require separate evidence.
 
@@ -53,13 +53,13 @@
 
 - React 18, TypeScript, Vite and Vitest are declared in `package.json`; scripts include `typecheck`, `test` and `build`. There is no dedicated lint script.
 - `src/CloudAuth.tsx` contains Supabase client initialization, session handling, guest local storage, cloud workspace reads/writes and profile upsert logic.
-- The configured Supabase project lookup on 31 December 2026 returned `INACTIVE`. Do not describe remote Auth or cloud persistence as operational.
+- The configured Supabase project lookup on 1 January 2027 returned `INACTIVE`. Do not describe remote Auth or cloud persistence as operational.
 - Six migration files are present under `supabase/migrations/`; database tests are run by CI against a local Supabase instance. This does not verify the remote project's applied migration history.
 - `src/mapGuides.ts` includes a Bank guide with `verifiedAt: 2026-12-18`; this is a source-review timestamp, not a claim of in-game validation.
 - `public/perf-lite.js` sets the low-end class. PR #86 adds CSS consumers for that class; no real-device performance result is claimed.
 - GitHub Pages is the declared hosting target. Do not change hosting, workflows, secrets or project settings without approval.
 
-## Execution update — 31 December 2026
+## Execution update — 1 January 2027
 
 - PR #88 was merged by squash after CI run #354 passed on the exact PR head `2d50e431b57ba9247d91afc8686d21dbba46abcc`. Both CI jobs passed: `build` (install, typecheck, Vitest, production build) and `db` (local Supabase startup and database tests).
 - Merge commit: `590e07b995d382fb18e60133c3ba42c477766a7f`. The remote `main` branch was re-read and matched this SHA.
