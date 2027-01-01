@@ -2,8 +2,8 @@
 
 **Target:** Hybrid public/private application  
 **Frontend:** React 18 + TypeScript + Vite  
-**Hosting:** GitHub Pages  
-**Backend target:** Dedicated Supabase Free project, subject to project-capacity approval
+**Hosting target:** GitHub Pages  
+**Backend target:** Supabase (project lifecycle and production readiness must be verified independently)
 
 ## Access model
 
@@ -16,14 +16,14 @@
 
 - Supabase Auth for identity.
 - Supabase Postgres for private personal data.
-- Supabase publishable key in the browser, protected by RLS.
+- Supabase publishable key in the browser, with RLS as the authorization boundary.
 - Static repository content for public knowledge.
 - Local JSON export/import as an offline and recovery fallback.
 - Future team domain only after cross-tenant authorization tests.
 
 ## Data ownership and privacy
 
-Every private row has an immutable user_id linked to auth.users. RLS is the authorization boundary; filtering in React is not security. Public visitors receive no access to personal tables. No service-role or secret key is shipped to the browser. VOD footage is not uploaded in the first release; only notes and optional user-entered external references are stored.
+Every private row must have an immutable `user_id` linked to `auth.users`. RLS is the authorization boundary; filtering in React is not security. Public visitors must receive no access to personal tables. No service-role or secret key may ship to the browser. VOD footage is not uploaded in the first release; only notes and optional user-entered external references are stored.
 
 ## VOD strategy
 
@@ -47,6 +47,22 @@ Free is a controlled early-release target, not an availability guarantee. Projec
 6. Existing local data migration is opt-in and non-destructive.
 7. No private data is embedded in the static bundle or public Git history.
 
-## Current implementation state
+## Current implementation state — checked 1 January 2027
 
-The frontend is still static. PR #8 adds a local VOD workspace and JSON backup. Supabase has not been connected. A dedicated project has not been created because the account's Free project capacity is currently occupied by two active projects belonging to other work. Those projects will not be paused, repurposed or modified without explicit approval.
+This section records repository evidence separately from remote-service evidence.
+
+- The repository contains a Supabase client integration in `src/CloudAuth.tsx`: client initialization, Auth session lifecycle, guest local-storage handling, profile upsert, workspace reads/writes, debounced saves and guest-to-cloud reconciliation are implemented in frontend code.
+- The configured project reference is `gxqsyjqvzgugivwnwxgz` in `eu-west-1`. A direct project lookup on 1 January 2027 returned **INACTIVE**. Therefore the remote database is not currently available for live validation and authenticated cloud sync must not be described as operational.
+- The repository contains six SQL migration files under `supabase/migrations/`, plus database tests. Their presence does not prove that all migrations are applied to the remote project or that production RLS is correct.
+- The baseline migration defines `profiles`, `user_workspace` and `academy_progress`, enables RLS and scopes authenticated policies to the matching `auth.uid()`. A later migration revokes anonymous grants on player tables. These are repository declarations, not a live security attestation.
+- `package.json` declares React 18, TypeScript, Vite, Vitest and Supabase JS. The CI workflow runs typecheck, unit tests, build, local Supabase startup and database tests.
+- GitHub Pages remains the declared hosting target. This review did not change hosting, workflows, secrets or project settings, and did not verify a new public deployment.
+- Guest/local functionality and repository content can still exist independently of the paused remote service. UI availability alone must not be treated as evidence of cloud persistence.
+
+## Operational truth rules
+
+- Use **implemented in code** for repository-backed integration.
+- Use **remote inactive** only when confirmed by a current project lookup.
+- Use **cloud verified** only after successful live Auth, read/write, isolation and failure-path checks.
+- Never infer applied migrations, live RLS, production availability or deployment success from source files or a green local CI run.
+- Restoring the Supabase project, applying migrations, changing credentials or enabling paid capacity requires explicit approval.
